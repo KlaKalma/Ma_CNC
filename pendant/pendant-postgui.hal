@@ -1,4 +1,4 @@
-# pendant-postgui.hal -- la console Axis pilote le pendant
+# pendant-postgui.hal -- ce que le pendant prend a la console Axis
 #
 # Charge en POSTGUI dans LC10E.ini :
 #     POSTGUI_HALFILE = pendant/pendant-postgui.hal
@@ -6,36 +6,18 @@
 # Les pins `axisui.*` sont creees par le GUI Axis : elles n'existent PAS au
 # moment ou les HALFILE normaux sont lus. D'ou ce fichier separe.
 #
-#   axisui.jog.x / .y / .z    axe selectionne dans le panneau Manual d'Axis
 #   axisui.jog.increment      increment choisi dans la liste deroulante, en
 #                             unites machine (mm). Vaut 0 en mode "Continuous".
+#
+# L'AXE n'est plus choisi dans Axis mais au volant du pendant (mode CNC) :
+# voir pendant.hal. Les boutons d'axe du panneau Manual n'agissent plus sur
+# la molette.
 
-loadrt and2 names=and2.pend-x,and2.pend-y,and2.pend-z
 loadrt comp names=comp.pend-inc
 loadrt mux2 names=mux2.pend-scale
 
-addf and2.pend-x     servo-thread
-addf and2.pend-y     servo-thread
-addf and2.pend-z     servo-thread
 addf comp.pend-inc   servo-thread
 addf mux2.pend-scale servo-thread
-
-# ---------------------------------------------------------------------
-# Autorisation de jog = axe selectionne dans la console ET liaison vivante.
-# Un seul bouton d'axe peut etre actif a la fois dans Axis, donc un seul
-# jog-enable monte : pas besoin d'arbitrage supplementaire.
-# ---------------------------------------------------------------------
-net pendant-online => and2.pend-x.in0
-net pendant-online => and2.pend-y.in0
-net pendant-online => and2.pend-z.in0
-
-net pendant-sel-x <= axisui.jog.x => and2.pend-x.in1
-net pendant-sel-y <= axisui.jog.y => and2.pend-y.in1
-net pendant-sel-z <= axisui.jog.z => and2.pend-z.in1
-
-net pendant-en-x <= and2.pend-x.out => axis.x.jog-enable joint.0.jog-enable
-net pendant-en-y <= and2.pend-y.out => axis.y.jog-enable joint.1.jog-enable
-net pendant-en-z <= and2.pend-z.out => axis.z.jog-enable joint.2.jog-enable
 
 # ---------------------------------------------------------------------
 # Increment par cran = celui choisi dans la console.
@@ -61,3 +43,11 @@ net pendant-jog-scale => axis.z.jog-scale
 net pendant-jog-scale => joint.0.jog-scale
 net pendant-jog-scale => joint.1.jog-scale
 net pendant-jog-scale => joint.2.jog-scale
+
+# ---------------------------------------------------------------------
+# Position affichee a l'ecran du pendant = celle du DRO d'Axis
+# (POSITION_OFFSET = RELATIVE, POSITION_FEEDBACK = ACTUAL).
+# ---------------------------------------------------------------------
+net pendant-pos-x <= halui.axis.x.pos-relative => pendant.pos-x
+net pendant-pos-y <= halui.axis.y.pos-relative => pendant.pos-y
+net pendant-pos-z <= halui.axis.z.pos-relative => pendant.pos-z

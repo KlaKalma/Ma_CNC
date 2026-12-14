@@ -1,13 +1,14 @@
-# pendant.hal -- raccordement du pendant USB (encodeur MPG)
+# pendant.hal -- raccordement du pendant USB (pendant STM32)
 #
 # Charge en HALFILE dans LC10E.ini (section [HAL]) :
 #     HALFILE = pendant/pendant.hal
 #     POSTGUI_HALFILE = pendant/pendant-postgui.hal
 #
-# Ce fichier ne fait que le cablage independant du GUI : chargement du
-# composant et distribution du compteur de crans. La SELECTION de l'axe et
-# l'INCREMENT viennent de la console Axis, donc de pins `axisui.*` qui
-# n'existent qu'apres le demarrage du GUI -> voir pendant-postgui.hal.
+# En mode CNC du pendant, le volant haptique choisit l'axe et la molette le
+# deplace. Ce fichier fait le cablage independant du GUI : chargement du
+# composant, distribution des crans de molette et autorisations de jog.
+# L'INCREMENT et la position renvoyee a l'ecran viennent de pins `axisui.*` /
+# `halui.*` qui n'existent qu'apres le demarrage du GUI -> pendant-postgui.hal.
 #
 # Cablage sur DEUX jeux de pins, volontairement :
 #   axis.<L>.jog-*   mode monde (teleop) -- exige la machine referencee
@@ -36,8 +37,9 @@ setp joint.1.jog-vel-mode 0
 setp joint.2.jog-vel-mode 0
 
 # ---------------------------------------------------------------------
-# Compteur de crans -> tous les axes. Seul celui dont jog-enable est vrai
-# bouge ; l'autorisation est donnee dans pendant-postgui.hal.
+# Crans de molette -> tous les axes. Seul celui dont jog-enable est vrai
+# bouge. pendant-hal.py n'accumule les crans qu'en mode CNC : ailleurs la
+# molette change le mode de l'ecran et ne doit rien deplacer.
 # ---------------------------------------------------------------------
 net pendant-counts <= pendant.counts
 net pendant-counts => axis.x.jog-counts
@@ -47,9 +49,14 @@ net pendant-counts => joint.0.jog-counts
 net pendant-counts => joint.1.jog-counts
 net pendant-counts => joint.2.jog-counts
 
-# Watchdog de liaison : retombe si le cable est arrache ou la carte muette
-# plus de 0.5 s. Consomme dans pendant-postgui.hal.
-net pendant-online <= pendant.online
+# ---------------------------------------------------------------------
+# Autorisation de jog = axe choisi au volant. pendant-hal.py ne monte
+# jog-<axe> qu'en mode CNC ET liaison vivante (watchdog 0.5 s), et jamais
+# plus d'un a la fois.
+# ---------------------------------------------------------------------
+net pendant-en-x <= pendant.jog-x => axis.x.jog-enable joint.0.jog-enable
+net pendant-en-y <= pendant.jog-y => axis.y.jog-enable joint.1.jog-enable
+net pendant-en-z <= pendant.jog-z => axis.z.jog-enable joint.2.jog-enable
 
 # Rappel securite : l'E-stop reste cable sur EtherCAT. Rien de la chaine
 # USB n'intervient dans l'arret d'urgence.

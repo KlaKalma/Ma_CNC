@@ -9,7 +9,12 @@
 #   udevadm info -a -n /dev/ttyACM0 | grep -m2 'idVendor\|idProduct'
 # puis ne garder que la ligne correspondant a TA carte.
 
-# Arduino UNO R4 WiFi  <- carte installee (le port serie est expose par
+# Pendant STM32 (WeAct G474, pendant/stm32/haptique)  <- carte installee.
+# USB natif du G474, descripteurs du firmware : "Klak" / "Pendant CNC" / KP1.
+# Le numero de serie evite de prendre pour le pendant une autre carte ST en CDC.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{serial}=="KP1", SYMLINK+="pendant", MODE="0666"
+
+# Arduino UNO R4 WiFi  <- ancienne carte (le port serie est expose par
 # l'ESP32-S3, qui enumere comme "UNO WiFi R4 CMSIS-DAP")
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="1002", SYMLINK+="pendant", MODE="0666"
 

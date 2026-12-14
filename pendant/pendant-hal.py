@@ -2,24 +2,42 @@
 """
 pendant-hal.py -- composant HAL userspace pour le pendant USB (Ma_CNC)
 
-Lit les trames serie emises par pendant.ino et les expose en pins HAL.
+Pendant STM32 (pendant/stm32/haptique) : volant haptique + molette + ecran.
+En mode CNC, le volant haptique choisit l'axe (3 crans X / Y / Z) et la
+molette le deplace. L'ecran du pendant affiche la position de l'axe choisi.
 
-    loadusr -W ./pendant/pendant-hal.py --device /dev/pendant
+    loadusr -Wn pendant ./pendant/pendant-hal.py --device /dev/pendant
+
+Protocole (lignes de texte, port serie virtuel) :
+    carte -> hote, toutes les 20 ms :
+        P mode cran molette axe_um broche jog_pct crc
+    hote -> carte :
+        A axe_um          position de l'axe choisi, en um, pour l'ecran
+
+En mode CNC (mode == --mode-cnc), `cran` vaut l'indice de l'axe choisi :
+0 = X, 1 = Y, 2 = Z ; toute autre valeur = aucun axe.
 
 Pins exposees :
-    pendant.counts   (s32, out)   compteur de crans encodeur, accumule cote
-                                  hote -> a cabler sur axis.N.jog-counts
+    pendant.counts   (s32, out)   crans de molette, accumules cote hote, et
+                                  SEULEMENT en mode CNC -> axis.N.jog-counts
+    pendant.jog-x/y/z (bit, out)  axe choisi au volant, et liaison vivante,
+                                  et mode CNC -> axis.N.jog-enable
+    pendant.cnc      (bit, out)   le pendant est en mode CNC
+    pendant.mode     (s32, out)   mode de l'ecran (diagnostic)
+    pendant.cran     (s32, out)   cran du volant (diagnostic)
     pendant.online   (bit, out)   true tant que des trames arrivent ; retombe
                                   apres --timeout secondes de silence
     pendant.rx-count (s32, out)   nombre de trames recues (diagnostic)
+    pendant.pos-x/y/z (float, in) position affichee par Axis, en mm, renvoyee
+                                  a l'ecran pour l'axe choisi
 
 SECURITE : l'USB n'est pas temps reel. Ce composant ne porte AUCUNE fonction
-de securite. L'E-stop reste cable sur le bus EtherCAT. La pin `online` sert
+de securite. L'E-stop reste cable sur le bus EtherCAT. `online` sert
 uniquement a inhiber le jog si le pendant est debranche en cours d'usage.
 
-Le compteur HAL est un accumulateur local alimente par les DELTAS du compteur
-de la carte : un reboot de l'Arduino ou un rebranchement ne provoque donc
-jamais de saut de jog.
+Le compteur HAL est un accumulateur local alimente par les DELTAS de la
+molette : un reboot de la carte, un rebranchement ou un passage par un autre
+mode (ou la molette sert a changer de mode) ne provoque jamais de saut de jog.
 """
 
 import argparse
@@ -29,6 +47,8 @@ import time
 
 import hal
 import serial
+
+AXES = "xyz"
 
 
 def parse_args():
@@ -41,6 +61,8 @@ def parse_args():
                    help="nom du composant HAL (defaut: pendant)")
     p.add_argument("--timeout", type=float, default=0.5,
                    help="secondes de silence avant online=false (defaut: 0.5)")
+    p.add_argument("--mode-cnc", type=int, default=8,
+                   help="numero du mode CNC dans le firmware (defaut: 8)")
     p.add_argument("--verbose", action="store_true",
                    help="trace les trames sur stderr")
     return p.parse_args()
@@ -52,16 +74,25 @@ class Pendant:
         self.port = None
         self.buf = b""
         self.last_rx = 0.0
-        self.last_dev_count = None   # None = pas encore synchronise
+        self.last_molette = None     # None = pas encore synchronise
         self.counts = 0
         self.rx_count = 0
+        self.mode = -1
+        self.cran = 0
         self.next_open_attempt = 0.0
+        self.sent_um = None
+        self.next_send = 0.0
 
         self.h = hal.component(args.name)
         self.h.newpin("counts", hal.HAL_S32, hal.HAL_OUT)
         self.h.newpin("online", hal.HAL_BIT, hal.HAL_OUT)
         self.h.newpin("rx-count", hal.HAL_S32, hal.HAL_OUT)
-        # Pins boutons / potentiometre : voir README.md section "Suite".
+        self.h.newpin("cnc", hal.HAL_BIT, hal.HAL_OUT)
+        self.h.newpin("mode", hal.HAL_S32, hal.HAL_OUT)
+        self.h.newpin("cran", hal.HAL_S32, hal.HAL_OUT)
+        for a in AXES:
+            self.h.newpin("jog-" + a, hal.HAL_BIT, hal.HAL_OUT)
+            self.h.newpin("pos-" + a, hal.HAL_FLOAT, hal.HAL_IN)
         self.h.ready()
 
     # -- liaison serie ------------------------------------------------
@@ -76,23 +107,15 @@ class Pendant:
         try:
             self.port = serial.Serial(self.args.device, self.args.baud,
                                       timeout=0)
+            self.port.reset_input_buffer()
         except (OSError, serial.SerialException) as e:
             print("pendant: ouverture %s impossible: %s"
                   % (self.args.device, e), file=sys.stderr)
-            self.port = None
-            return False
-
-        # Le Pro Micro/Leonardo se reinitialise a l'ouverture du port : on
-        # laisse le bootloader passer avant de dialoguer.
-        time.sleep(2.0)
-        self.buf = b""
-        self.last_dev_count = None    # resynchronisation sans saut
-        try:
-            self.port.reset_input_buffer()
-            self.port.write(b"V?")
-        except (OSError, serial.SerialException):
             self.close_port()
             return False
+        self.buf = b""
+        self.last_molette = None      # resynchronisation sans saut
+        self.sent_um = None
         self.last_rx = time.time()
         print("pendant: connecte sur %s" % self.args.device, file=sys.stderr)
         return True
@@ -104,37 +127,31 @@ class Pendant:
             except Exception:
                 pass
         self.port = None
-        self.last_dev_count = None
+        self.last_molette = None
+        self.mode = -1
 
     # -- trames -------------------------------------------------------
 
     def handle_line(self, line):
         line = line.strip()
-        if not line or line.startswith("#"):
-            if self.args.verbose and line:
-                print("pendant: %s" % line, file=sys.stderr)
+        if not line.startswith("P "):
             return
-        if not line.startswith("S "):
-            return
-
         parts = line.split()
-        if len(parts) < 4:
+        if len(parts) < 8:
             return
         try:
-            dev_count = int(parts[1])
-            # btn / pot lus mais pas encore exposes -- voir README.md
-            int(parts[2], 16)
-            int(parts[3])
+            mode, cran, molette = int(parts[1]), int(parts[2]), int(parts[3])
         except ValueError:
             return
 
-        if self.last_dev_count is None:
-            # Premiere trame apres connexion : on adopte la reference sans
-            # appliquer de delta.
-            self.last_dev_count = dev_count
-        else:
-            self.counts += dev_count - self.last_dev_count
-            self.last_dev_count = dev_count
+        # La molette ne deplace l'axe qu'en mode CNC : ailleurs elle sert a
+        # changer de mode. On suit sa valeur sans appliquer le delta.
+        if self.last_molette is not None and mode == self.args.mode_cnc \
+                and self.mode == self.args.mode_cnc:
+            self.counts += molette - self.last_molette
+        self.last_molette = molette
+        self.mode = mode
+        self.cran = cran
 
         self.rx_count += 1
         self.last_rx = time.time()
@@ -157,6 +174,22 @@ class Pendant:
             if len(self.buf) > 512:      # ligne aberrante : on jette
                 self.buf = b""
 
+    def send_position(self, axe):
+        """Renvoie a l'ecran la position de l'axe choisi, sur changement ou
+        toutes les 0,5 s (une ligne perdue ne laisse pas l'ecran faux)."""
+        um = int(round(self.h["pos-" + AXES[axe]] * 1000.0))
+        now = time.time()
+        if um == self.sent_um and now < self.next_send:
+            return
+        try:
+            self.port.write(b"A %d\n" % um)
+        except (OSError, serial.SerialException) as e:
+            print("pendant: ecriture perdue: %s" % e, file=sys.stderr)
+            self.close_port()
+            return
+        self.sent_um = um
+        self.next_send = now + 0.5
+
     # -- boucle -------------------------------------------------------
 
     def run(self):
@@ -176,9 +209,19 @@ class Pendant:
                           % self.args.timeout, file=sys.stderr)
                     self.close_port()
 
+                cnc = online and self.mode == self.args.mode_cnc
+                axe = self.cran if cnc and 0 <= self.cran < len(AXES) else -1
+                if axe >= 0:
+                    self.send_position(axe)
+
                 self.h["counts"] = self.counts
                 self.h["online"] = online
                 self.h["rx-count"] = self.rx_count
+                self.h["cnc"] = cnc
+                self.h["mode"] = self.mode
+                self.h["cran"] = self.cran
+                for i, a in enumerate(AXES):
+                    self.h["jog-" + a] = (i == axe)
 
                 time.sleep(0.005)
         except KeyboardInterrupt:

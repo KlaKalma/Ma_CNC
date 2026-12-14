@@ -16,9 +16,16 @@
  * centre, broche, butees, libre, debug (A angle, M molette, C cran, E erreurs CRC). Au bord de
  * l'ecran, un point suit le moteur.
  *
+ * Mode CNC (8), pour les essais de la machine : le volant choisit l'axe sur 3 crans
+ * X / Y / Z, la molette deplace l'axe choisi (jog compte par le Pi). Tant que MODE_FIXE
+ * vaut E_CNC, la carte demarre dans ce mode et la molette ne change plus de mode.
+ *
  * Liaison USB, port serie virtuel, en lignes de texte :
  *   la carte envoie toutes les 20 ms : P mode cran molette axe_um broche jog_pct crc
+ *     en mode CNC, cran = axe choisi (0 X, 1 Y, 2 Z), -1 si le moteur est coupe
  *   elle recoit : A axe_um, la position de l'axe
+ *                 B, saute au bootloader systeme pour reflasher en DFU
+ *                    (./flash_pi.sh depuis le Pi, sans ST-Link ni BOOT0)
  *
  * Pilotage par le debogueur : ecrire duree_s (0 = sans limite) puis commande.
  *   1 calage, 2 cogging, 3 calage + cogging (moteur libre, sans y toucher)
@@ -1140,6 +1147,7 @@ static void executer(uint32_t c, uint32_t *fin)
     case 14: p = profil_retour_centre(30.0f, 8.0f); break;
     case 15: p = profil_borne(10, 27.0f, 1.05f, 8.0f, 1.5f); break;
     case 16: p = profil_base(); break;
+    case 18: p = profil_borne(3, 40.0f, 1.05f, 8.0f, 1.5f); break;
     case 17:
       p = profil_crans(24, 0.0f, 1.0f);
       p.continu = 1;
@@ -1158,7 +1166,7 @@ static void executer(uint32_t c, uint32_t *fin)
 
 /* --- Interface ----------------------------------------------------------- */
 
-typedef enum { E_AXE, E_MENU, E_INTER, E_RETOUR, E_BROCHE, E_BUTEES, E_LIBRE, E_DEBUG } Ecran;
+typedef enum { E_AXE, E_MENU, E_INTER, E_RETOUR, E_BROCHE, E_BUTEES, E_LIBRE, E_DEBUG, E_CNC } Ecran;
 
 typedef struct {
   uint32_t commande;
@@ -1183,6 +1191,7 @@ static const ModeUi MODES[] = {
   { 15, "But\xE9" "es",   "10 crans",       200, 120, 255, 121.5f, 13.5f, 121.5f, -121.5f, 27.0f, 10 },
   { 16, "Libre",          "Sans cran",      120, 220, 230,  0.0f,  0.0f,  0.0f,    0.0f,  0.0f,  0 },
   { 11, "Debug",          "",               170, 170, 170,  0.0f,  0.0f,  0.0f,    0.0f,  0.0f,  0 },
+  { 18, "CNC",            "",               255,  90,  70, 60.0f,  0.0f, 60.0f,  -40.0f, 40.0f,  3 },
 };
 #define NB_MODES ((int32_t)(sizeof(MODES) / sizeof(MODES[0])))
 
@@ -1191,6 +1200,8 @@ static const char *const MENU[] = {
 };
 #define NB_MENU ((int32_t)(sizeof(MENU) / sizeof(MENU[0])))
 
+/* Mode impose quel que soit la molette ; -1 = choix du mode a la molette. */
+#define MODE_FIXE        E_CNC
 #define MOLETTE_PAR_MODE 5
 #define MODE_STABLE_MS   150U
 #define PAS_AXE_UM       10
@@ -1582,11 +1593,17 @@ static void afficher_limite(const ModeUi *m, float x, float rel)
   }
 }
 
-static void dessiner_axe(const ModeUi *m)
+/* Axe choisi en mode CNC : X a gauche, Y en haut, Z a droite, vus depuis l'ecran. */
+static int32_t axe_cnc(void)
+{
+  return (phase == 3U) ? 1 + ecran_sens * cran : -1;
+}
+
+static void dessiner_axe(const ModeUi *m, const char *lettre)
 {
   char t[16];
   memset(zone_, 0, sizeof(zone_));
-  texte(&P72, "X", 75.0f, 42.0f, 1.0f, 0, m->r, m->g, m->b, 0);
+  texte(&P72, lettre, 75.0f, 42.0f, 1.0f, 0, m->r, m->g, m->b, 0);
   texte_mm(axe_um, t);
   texte(&P30, t, 75.0f, 100.0f, 1.0f, 0, 255, 255, 255, 1);
   texte(&P18, "mm", 75.0f, 128.0f, 1.0f, 0, 150, 150, 150, 0);
@@ -1631,7 +1648,10 @@ static void gerer_modes(uint32_t maintenant, uint32_t *fin)
   const int32_t c = molette_crans + MOLETTE_PAR_MODE / 2;
   const int32_t reste = ((c % MOLETTE_PAR_MODE) + MOLETTE_PAR_MODE) % MOLETTE_PAR_MODE;
   const int32_t q = (c - reste) / MOLETTE_PAR_MODE + mode_ecart;
-  const int32_t voulu = ((q % NB_MODES) + NB_MODES) % NB_MODES;
+  int32_t voulu = ((q % NB_MODES) + NB_MODES) % NB_MODES;
+  if (MODE_FIXE >= 0) {
+    voulu = MODE_FIXE;
+  }
   if (voulu != mode_voulu_) {
     mode_voulu_ = voulu;
     mode_t_ = maintenant;
@@ -1694,9 +1714,17 @@ static void afficher(uint32_t maintenant)
       cran_prec_ = cr;
       cle = (uint32_t)axe_um;
       if (cle != cle_zone_) {
-        dessiner_axe(m);
+        dessiner_axe(m, "X");
       }
       break;
+    case E_CNC: {
+      const int32_t a = axe_cnc();
+      cle = ((uint32_t)axe_um << 2) | (uint32_t)(a & 3);
+      if (cle != cle_zone_) {
+        dessiner_axe(m, (a == 0) ? "X" : (a == 1) ? "Y" : "Z");
+      }
+      break;
+    }
     case E_MENU: {
       const float cible = menu_base_ + (float)ecran_sens * rel / p_.largeur;
       menu_pos_ += 0.4f * (cible - menu_pos_);
@@ -1801,7 +1829,7 @@ static void usb_envoyer_etat(void)
   char *b = t;
   *b++ = 'P';
   b = ajouter_entier(b, (int32_t)mode_ui);
-  b = ajouter_entier(b, cran);
+  b = ajouter_entier(b, (mode_ui == E_CNC) ? axe_cnc() : cran);
   b = ajouter_entier(b, molette_crans);
   b = ajouter_entier(b, axe_um);
   b = ajouter_entier(b, broche_tr_min);
@@ -1813,8 +1841,70 @@ static void usb_envoyer_etat(void)
   }
 }
 
+/* Saute au bootloader systeme (DFU sur l'USB) pour reflasher depuis le Pi. Le pont est
+ * coupe et ses 6 entrees forcees bas en sortie : sans resistance de rappel sur le PCB,
+ * le TMC6300 ne doit pas les voir flotter. Les GPIO ne sont donc pas remis a zero. */
+static void sauter_bootloader(void)
+{
+  __disable_irq();
+  mode_ = M_COUPE;
+  pont_coupe();
+  GPIO_InitTypeDef g = {0};
+  g.Mode = GPIO_MODE_OUTPUT_PP;
+  g.Speed = GPIO_SPEED_FREQ_LOW;
+  for (int i = 0; i < NB_PWM; i++) {
+    HAL_GPIO_WritePin(SORTIES[i].port, SORTIES[i].broche, GPIO_PIN_RESET);
+    g.Pin = SORTIES[i].broche;
+    HAL_GPIO_Init(SORTIES[i].port, &g);
+  }
+
+  /* L'hote voit la carte partir, puis le bootloader se presente a sa place. */
+  USB->BCDR &= ~USB_BCDR_DPPU;
+  const uint32_t debut = DWT->CYCCNT;
+  while (DWT->CYCCNT - debut < SystemCoreClock / 50U) {   /* 20 ms */
+  }
+
+  for (uint32_t i = 0; i < 8U; i++) {
+    NVIC->ICER[i] = 0xFFFFFFFFU;
+    NVIC->ICPR[i] = 0xFFFFFFFFU;
+  }
+  __HAL_RCC_TIM1_FORCE_RESET();
+  __HAL_RCC_TIM2_FORCE_RESET();
+  __HAL_RCC_SPI1_FORCE_RESET();
+  __HAL_RCC_SPI3_FORCE_RESET();
+  __HAL_RCC_USB_FORCE_RESET();
+  __HAL_RCC_DMA1_FORCE_RESET();
+  __HAL_RCC_DMAMUX1_FORCE_RESET();
+  __HAL_RCC_TIM1_RELEASE_RESET();
+  __HAL_RCC_TIM2_RELEASE_RESET();
+  __HAL_RCC_SPI1_RELEASE_RESET();
+  __HAL_RCC_SPI3_RELEASE_RESET();
+  __HAL_RCC_USB_RELEASE_RESET();
+  __HAL_RCC_DMA1_RELEASE_RESET();
+  __HAL_RCC_DMAMUX1_RELEASE_RESET();
+
+  HAL_RCC_DeInit();        /* retour sur HSI 16 MHz, comme apres un reset */
+  SysTick->CTRL = 0;       /* HAL_RCC_DeInit l'a relance */
+  SysTick->LOAD = 0;
+  SysTick->VAL = 0;
+  SCB->ICSR = SCB_ICSR_PENDSTCLR_Msk;
+
+  __HAL_RCC_SYSCFG_CLK_ENABLE();
+  __HAL_SYSCFG_REMAPMEMORY_SYSTEMFLASH();
+  const uint32_t base = 0x1FFF0000U;   /* memoire systeme du G474 */
+  SCB->VTOR = base;
+  __set_MSP(*(volatile uint32_t *)base);
+  __enable_irq();
+  ((void (*)(void))(*(volatile uint32_t *)(base + 4U)))();
+  while (1) {
+  }
+}
+
 static void usb_traiter_ligne(const char *l)
 {
+  if (l[0] == 'B' && l[1] == 0) {
+    sauter_bootloader();
+  }
   if (l[0] != 'A' || l[1] != ' ') {
     return;
   }
@@ -1857,6 +1947,15 @@ static void usb_recevoir(void)
 
 int main(void)
 {
+  /* Lance par le bootloader apres un flash DFU ("leave") : il saute ici sans reset,
+   * memoire systeme encore projetee en 0, vecteurs et PLL a lui. Un vrai reset repart
+   * proprement de la flash. */
+  __HAL_RCC_SYSCFG_CLK_ENABLE();
+  if ((SYSCFG->MEMRMP & SYSCFG_MEMRMP_MEM_MODE) != 0U
+      || (SCB->VTOR != 0U && SCB->VTOR != FLASH_BASE)) {
+    NVIC_SystemReset();
+  }
+
   HAL_Init();
 
   cause_reset = RCC->CSR;
