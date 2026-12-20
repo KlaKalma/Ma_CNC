@@ -7,6 +7,10 @@
 # --- Composants ---
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
+# Detection des moteurs non branches (cf. axes_absents.hal). AVANT lcec : une fois
+# lcec charge, le maitre EtherCAT ne traite plus les SDO tant que les threads ne
+# tournent pas, et `halcmd start` n'arrive qu'apres tous les HALFILE.
+loadusr -w ./scripts/axes_absents.py /tmp/axes_absents.hal
 loadusr -W lcec_conf ethercat-conf.xml
 loadrt lcec
 loadrt cia402 count=3

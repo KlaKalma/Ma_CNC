@@ -1,0 +1,12 @@
+# axes_absents.hal -- simule automatiquement les axes dont le moteur n'est pas branche
+#
+# Charge dans LC10E.ini juste APRES LC10E.hal. En tete de LC10E.hal (avant lcec),
+# scripts/axes_absents.py lit le code d'erreur de chaque variateur LC10E et genere
+# /tmp/axes_absents.hal ; ce fichier l'applique une fois les nets crees. Les
+# variateurs en 0x7305 (codeur absent) sont simules : jamais actives, frein garde
+# serre, l'axe bouge a l'ecran seulement, et Axis affiche un message a chaque mise
+# en marche. Rien a faire en branchant un moteur : il est repris au demarrage suivant.
+#
+# Voir ce qui a ete decide : cat /tmp/axes_absents.hal
+
+source /tmp/axes_absents.hal
