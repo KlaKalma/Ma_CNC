@@ -97,6 +97,15 @@ Pins de santé exploitables : `lcec.state-op`, `lcec.slaves-responding`,
 pour les LC10E. `<sdoConfig>`/`<initCmds>` pour les paramètres persistants.
 
 - Les `pdoEntry` non mappés côté variateur → slave bloqué en PREOP/SAFEOP.
+- LC10E en `PREOP E` au hasard au démarrage, « Datagram queued », `UNMATCHED` :
+  c'est une course entre le thread servo (`ecrt_master_send`) et le thread noyau
+  `EtherCAT-OP` quand ils tournent sur deux cœurs différents. Le maître 1.6.8
+  réécrit **toujours** le mapping des LC10E (SII « Enable PDO Configuration »),
+  même avec `configPdos="false"`. Ce réglage ne change donc rien : garder `"true"`.
+  Correctif : épingler EtherCAT-OP sur le cœur du servo (`scripts/ethercat_op.py`).
+  Ne remets jamais 0x1C12/0x1C13 à 0 (vieux contournement de 2025, nuisible ici).
+  Pour diagnostiquer : `ethercat debug 1` le temps d'un `ethercat state -p N
+  PREOP` puis `OP`, et comparer avec un module Beckhoff.
 - Les paddings (`idx="0x0000"`) sont obligatoires pour l'alignement.
 - Pars toujours de la sortie réelle de `ethercat cstruct -p N` et
   `ethercat pdos -p N`, jamais d'un XML de forum.

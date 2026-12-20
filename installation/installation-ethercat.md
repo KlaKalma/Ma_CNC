@@ -538,6 +538,49 @@ Bien que ce soit un **workaround** et non une solution élégante :
 
 ---
 
+### 11.5 Mise à jour 2026-12-21 : vraie cause et correctif (remplace 11.3)
+
+Le symptôme est revenu avec 3 variateurs (11, 12, 13) : à chaque lancement de
+LinuxCNC, un variateur différent restait en `PREOP E`. Le script 11.3 visait
+toujours les esclaves `0 1`, qui sont l'EK1100 et l'EL2024 depuis l'ajout du rail,
+et il ne s'exécutait qu'à la main.
+
+**Cause, mesurée et confirmée dans le code du maître** (`/usr/src/ethercat-dkms-1.6.8`) :
+- À chaque démarrage, le maître écrit tout le mapping PDO de chaque LC10E (une
+  vingtaine de SDO par variateur), car leur SII déclare « Enable PDO Assign /
+  Configuration: yes » et `fsm_pdo.c` écrit alors **toujours** (« always write PDO
+  mapping »). C'est vrai **même avec `configPdos="false"`** : le maître écrit
+  alors la copie lue au scan au lieu du XML. On reste donc sur `"true"`, pour que
+  ce soit le XML de référence qui s'écrive, 60FD de X compris.
+- Il y a une course entre deux threads. `ecrt_master_send()` (thread servo,
+  `lcec.write-all`) marque le datagramme du maître comme « injecté » **avant** de
+  l'envoyer. Le thread noyau `EtherCAT-OP`, qui peut tourner sur n'importe quel
+  cœur, peut passer pendant cette fenêtre : il trouve alors son datagramme encore
+  « queued » et déclare l'échange raté (« Failed to receive … datagram: Datagram
+  queued », `UNMATCHED`, `SKIPPED`). Sur un SDO de mapping, la réponse arrive
+  ensuite et elle est rejetée (« Invalid SDO download response »). Le maître
+  marque alors le variateur `E` et ne réessaie pas : PREOP définitif.
+- Les modules Beckhoff passent sans erreur, car ils ne reçoivent aucun SDO. Mettre
+  EtherCAT-OP sur le cœur **libre** (CPU2) ne change rien, puisque les deux threads
+  restent simultanés. Le reset 0x1C12/0x1C13 n'aide pas non plus.
+
+**Correctif** : `scripts/ethercat_op.py`, lancé par `LC10E.hal` juste après
+`loadrt lcec`. Il **épingle EtherCAT-OP sur le cœur du thread servo** (CPU3). Le
+servo est en FIFO 98, donc un thread moins prioritaire du même cœur ne peut pas
+l'interrompre au milieu d'un envoi, et la fenêtre disparaît. Mesure sur Z, en
+cycles PREOP→OP : 2 cycles sur 4 en erreur avant, **0 sur 8** après. Le script
+surveille ensuite que chaque esclave du XML atteint OP. Un esclave bloqué (`E`, ou
+pas en OP 8 s après les autres) reçoit une nouvelle demande OP, 3 essais au plus.
+Ses messages sont préfixés `ethercat_op:` dans la sortie de LinuxCNC. Ne jamais
+remettre 0x1C12/0x1C13 à 0 sur un LC10E.
+
+**Verrou** : `LC10E.hal` met chaque joint en « amplifier fault » tant que son
+variateur n'est pas en OP (`lcec.0.N.slave-oper`). Sans ce verrou, LinuxCNC
+pilotait les autres axes et référençait sur une position à 0.
+
+**Rattraper un variateur bloqué sans relancer LinuxCNC**, machine arrêtée :
+`ethercat state -p <N> OP`.
+
 ## 12. Notes de version
 
 | Date | Action | Notes |
@@ -546,6 +589,7 @@ Bien que ce soit un **workaround** et non une solution élégante :
 | 2025-11-09 | Création du patch | Chemins EtherLab pour compilation LCEC |
 | 2025-11-24 | Ajout section nouveau drive | Procédure pour réinitialiser PDOs d'un nouveau servo |
 | 2025-11-27 | Ajout reset PDO automatique | Workaround pour problème aléatoire de configuration PDO |
+| 2026-12-21 | EtherCAT-OP épinglé sur le cœur servo + surveillance OP + verrou OP | Vraie cause du PREOP aléatoire : course servo/EtherCAT-OP (section 11.5) ; reset PDO retiré |
 
 ---
 

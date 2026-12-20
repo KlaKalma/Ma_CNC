@@ -13,6 +13,9 @@ loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JO
 loadusr -w ./scripts/axes_absents.py /tmp/axes_absents.hal
 loadusr -W lcec_conf ethercat-conf.xml
 loadrt lcec
+# EtherCAT-OP epingle sur le coeur du servo + surveillance que tous les esclaves
+# atteignent OP (relance si bloque). Tache de fond, cf. scripts/ethercat_op.py.
+loadusr ./scripts/ethercat_op.py
 loadrt cia402 count=3
 loadrt pid names=pid.x,pid.y,pid.z
 
@@ -61,12 +64,28 @@ net z-opmode-display lcec.0.13.opmode-display       => cia402.2.opmode-display
 net z-target-vel     cia402.2.drv-target-velocity  => lcec.0.13.target-velocity
 net z-drv-target-pos cia402.2.drv-target-position  => lcec.0.13.target-position
 
+# --- Defaut d'ampli = defaut variateur OU variateur pas en OP EtherCAT ---
+# Un variateur reste parfois en PREOP au demarrage (cf. ethercat-conf.xml) : ses
+# entrees valent alors 0 et LinuxCNC piloterait les autres axes sans lui. Avec ce
+# verrou, la machine refuse de se mettre en marche ("amplifier fault") tant que les
+# 3 variateurs ne sont pas en OP. lut5 et non or2+not : or2 est deja charge par
+# debug.hal. Fonction 0xB : out = in-0 OU NON in-1.
+loadrt lut5 names=lut5.x-ampf,lut5.y-ampf,lut5.z-ampf
+addf lut5.x-ampf servo-thread
+addf lut5.y-ampf servo-thread
+addf lut5.z-ampf servo-thread
+setp lut5.x-ampf.function 0xB
+setp lut5.y-ampf.function 0xB
+setp lut5.z-ampf.function 0xB
+
 # --- PID + Enable ── Axe X ---
 net x-enable  joint.0.amp-enable-out => pid.x.enable cia402.0.enable
 net x-pos-cmd joint.0.motor-pos-cmd  => pid.x.command
 net x-pos-fb  cia402.0.pos-fb        => pid.x.feedback joint.0.motor-pos-fb
 net x-vel-cmd pid.x.output           => cia402.0.velocity-cmd
-net x-fault   cia402.0.drv-fault     => joint.0.amp-fault-in
+net x-fault   cia402.0.drv-fault     => lut5.x-ampf.in-0
+net x-oper    lcec.0.11.slave-oper     => lut5.x-ampf.in-1
+net x-amp-fault lut5.x-ampf.out       => joint.0.amp-fault-in
 # --- Fins de course matérielles X (lues sur le drive via 0x60FD, capteurs NO actif-haut) ---
 # Bits de fonction P-OT/N-OT : vrai = limite atteinte (cohérent avec l'overtravel drive)
 net x-pos-lim lcec.0.11.din-pot       => joint.0.pos-lim-sw-in
@@ -82,7 +101,9 @@ net y-enable  joint.1.amp-enable-out => pid.y.enable cia402.1.enable
 net y-pos-cmd joint.1.motor-pos-cmd  => pid.y.command
 net y-pos-fb  cia402.1.pos-fb        => pid.y.feedback joint.1.motor-pos-fb
 net y-vel-cmd pid.y.output           => cia402.1.velocity-cmd
-net y-fault   cia402.1.drv-fault     => joint.1.amp-fault-in
+net y-fault   cia402.1.drv-fault     => lut5.y-ampf.in-0
+net y-oper    lcec.0.12.slave-oper     => lut5.y-ampf.in-1
+net y-amp-fault lut5.y-ampf.out       => joint.1.amp-fault-in
 net y-home    joint.1.home-sw-in     <= cia402.1.stat-homed
 net y-home-index joint.1.index-enable <=> cia402.1.home
 
@@ -91,7 +112,9 @@ net z-enable  joint.2.amp-enable-out => pid.z.enable cia402.2.enable
 net z-pos-cmd joint.2.motor-pos-cmd  => pid.z.command
 net z-pos-fb  cia402.2.pos-fb        => pid.z.feedback joint.2.motor-pos-fb
 net z-vel-cmd pid.z.output           => cia402.2.velocity-cmd
-net z-fault   cia402.2.drv-fault     => joint.2.amp-fault-in
+net z-fault   cia402.2.drv-fault     => lut5.z-ampf.in-0
+net z-oper    lcec.0.13.slave-oper     => lut5.z-ampf.in-1
+net z-amp-fault lut5.z-ampf.out       => joint.2.amp-fault-in
 net z-home    joint.2.home-sw-in     <= cia402.2.stat-homed
 net z-home-index joint.2.index-enable <=> cia402.2.home
 

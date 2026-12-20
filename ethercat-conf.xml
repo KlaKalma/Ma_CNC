@@ -62,6 +62,15 @@
     <!-- pos.9  : EL1008 #2  (à configurer — sécurités) -->
     <!-- pos.10 : EL1008 #3  (à configurer) -->
 
+    <!-- configPdos="true" sur les 3 LC10E. Le maitre IgH 1.6.8 reecrit de toute facon le
+         mapping PDO des LC10E a chaque demarrage (SII "Enable PDO Configuration: yes"),
+         meme avec "false" (il recopie alors ce qu'il a lu au scan) : autant qu'il ecrive
+         CE fichier, qui fait reference (60FD sur X). Les echecs de ces SDO ("Datagram
+         queued", variateur en PREOP E) venaient d'une course entre le thread servo et
+         EtherCAT-OP : corrigee par scripts/ethercat_op.py (lance par LC10E.hal), qui
+         epingle EtherCAT-OP sur le coeur du servo et relance un esclave bloque.
+         Voir installation/installation-ethercat.md section 11.5. -->
+
     <!-- ── LC10E X — pos.11 — Joint 0 ───────────────────────────── -->
     <slave idx="11" type="generic" vid="00000766" pid="00000402" configPdos="true">
       <dcConf assignActivate="300" sync0Cycle="*1" sync0Shift="0"/>

@@ -97,6 +97,10 @@ vérifier lequel des deux est le plus récent.
 | `pyvcp_panel.hal` | Connexions HAL vers PyVCP (chargé en POSTGUI) |
 | `docs/beckhoff_io_mapping.md` | **Mapping complet I/O Beckhoff** |
 | `LC10E_parameters.csv` | Paramètres du variateur LC10E |
+| `JOURNAL.md` | **Journal des modifications**, bloc « À VALIDER » en tête |
+| `ADR/` | Décisions argumentées (ADR-001 : EtherCAT-OP sur le cœur servo) |
+| `PROCEDURES/` | Fiches : reset codeur absolu, variateur bloqué en PREOP |
+| `scripts/ethercat_op.py` | Lancé par LC10E.hal : épingle EtherCAT-OP, surveille le passage en OP |
 
 ## Période EtherCAT / servo : 1 ms (NE PAS repasser à 500 µs)
 
@@ -111,6 +115,20 @@ configs de référence (forum Lichuan, omrg5, el8_original 4-servos, generic-com
 tournent à **1 ms**. Deux valeurs à garder synchronisées :
 - `ethercat-conf.xml` : `appTimePeriod="1000000"`
 - `LC10E.ini` : `SERVO_PERIOD = 1000000`
+
+## Variateur bloqué en PREOP au démarrage (corrigé le 2026-12-21)
+
+Symptôme : `ethercat slaves` montre un LC10E en `PREOP E`, un variateur différent à
+chaque lancement, et LinuxCNC pilotait quand même les autres axes. Cause : une course
+dans le maître IgH 1.6.8 entre le thread servo (`ecrt_master_send`) et le thread noyau
+`EtherCAT-OP` quand ils tournent sur deux cœurs différents. Elle fait échouer les ~20
+SDO de mapping que le maître écrit **toujours** sur les LC10E à chaque démarrage, même
+avec `configPdos="false"`, d'où le `"true"`. Le variateur est alors marqué E, sans nouvel
+essai. Correctif : `scripts/ethercat_op.py` (lancé par LC10E.hal) épingle EtherCAT-OP
+sur le cœur du servo et relance un esclave bloqué. Un verrou HAL met aussi le joint en
+défaut tant que `lcec.0.N.slave-oper` est faux. Détails dans
+`installation/installation-ethercat.md` §11.5. **Ne jamais remettre 0x1C12/0x1C13 à
+0 sur un LC10E.** Rattrapage à chaud, machine arrêtée : `ethercat state -p N OP`.
 
 ## Chaîne HAL (thread servo, 1 ms)
 
@@ -141,6 +159,35 @@ En cas d'erreur au démarrage de LinuxCNC, toujours vérifier :
 cat /tmp/linuxcnc.report
 ```
 Le rapport contient les messages de debug HAL/PyVCP et la trace d'arrêt. Les erreurs PyVCP (ex: `Duplicate pin name`) apparaissent dans la section "Debug file information".
+
+## ⚠️ Moteur débranché = codeur absolu à réinitialiser (Er.731 / Er.733)
+
+**Débrancher un moteur fait FORCÉMENT perdre le multi-tours de son codeur, même avec
+la pile** : la pile est sur le câble, côté variateur ; en débranchant le moteur, le
+codeur n'est plus alimenté par la pile. Constaté sur Z le 2026-12-21, en rebranchant son moteur.
+
+Symptôme : `Joint N amplifier fault` dans Axis, `0x603F = 0x7305` (défaut codeur,
+code CiA402 trop vague), alarme variateur **Er.731** (pile) puis **Er.733**
+(comptage multi-tours). Un reset de défaut seul ne suffit pas.
+
+Remède, **au panneau du variateur** concerné :
+1. `P0D-20 = 2` (reset défaut + remise à zéro du multi-tours)
+2. `P0D-01 = 1` (reset défaut)
+
+Ou par le bus, LinuxCNC lancé : `scripts/reset_codeur.sh <slave>` (11 = X, 12 = Y,
+13 = Z). Il lit l'alarme, ne fait rien s'il n'y a pas de défaut, et demande confirmation.
+Les deux objets (`0x200D:21` et `0x200D:02`) sont en écriture dans tous les états
+EtherCAT (vérifié). Ce sont des commandes ponctuelles : la règle « SDO non
+persistant » n'a pas d'importance ici.
+
+Conséquence : la position absolue est perdue. Sur **X** (`HOME_ABSOLUTE_ENCODER`), il
+faut **refaire la calibration d'origine** (section Homing). Y/Z se référencent sur
+place, il n'y a rien d'autre à faire.
+
+Lire l'alarme réelle d'un LC10E (pas seulement 603F) : paramètre `Pgg-yy` = objet
+`0x20gg`, sous-index `yy+1`. Alarme courante P0B-34 :
+`ethercat upload -p <slave> 0x200B 35 --type uint16` (0x6733 = Er.733).
+Historique de défauts dans `0x200B:46` et `0x200B:52`.
 
 ## Décision critique : mode CSV
 
