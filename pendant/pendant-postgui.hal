@@ -13,30 +13,17 @@
 # voir pendant.hal. Les boutons d'axe du panneau Manual n'agissent plus sur
 # la molette.
 
-loadrt comp names=comp.pend-inc
-loadrt mux2 names=mux2.pend-scale
-
-addf comp.pend-inc   servo-thread
-addf mux2.pend-scale servo-thread
-
 # ---------------------------------------------------------------------
-# Increment par cran = celui choisi dans la console.
-#
-# Piege : en mode "Continuous", axisui.jog.increment vaut 0. Branche tel quel,
-# jog-scale tomberait a 0 et la molette n'aurait plus AUCUN effet, sans erreur
-# ni message. On bascule donc sur une valeur de repli quand l'increment est nul.
+# Increment par cran = celui choisi dans la console, applique par
+# pendant-hal.py (pendant.scale) : il le remplace par 0,1 mm en mode
+# "Continuous" (increment 0 -> jog-scale 0 -> molette sans effet, sans
+# erreur ni message) et par 1 um pendant les ronds. Le composant ordonne
+# lui-meme les changements d'echelle et de counts, ce que deux composants
+# separes ne pourraient pas garantir.
 # ---------------------------------------------------------------------
-setp comp.pend-inc.in0 0.0000001
-net pendant-jog-inc <= axisui.jog.increment
-net pendant-jog-inc => comp.pend-inc.in1
-net pendant-jog-inc => mux2.pend-scale.in1
+net pendant-jog-inc <= axisui.jog.increment => pendant.increment
 
-net pendant-inc-valid <= comp.pend-inc.out => mux2.pend-scale.sel
-
-# Repli quand la console est en "Continuous"
-setp mux2.pend-scale.in0 0.100
-
-net pendant-jog-scale <= mux2.pend-scale.out
+net pendant-jog-scale <= pendant.scale
 net pendant-jog-scale => axis.x.jog-scale
 net pendant-jog-scale => axis.y.jog-scale
 net pendant-jog-scale => axis.z.jog-scale
@@ -51,3 +38,11 @@ net pendant-jog-scale => joint.2.jog-scale
 net pendant-pos-x <= halui.axis.x.pos-relative => pendant.pos-x
 net pendant-pos-y <= halui.axis.y.pos-relative => pendant.pos-y
 net pendant-pos-z <= halui.axis.z.pos-relative => pendant.pos-z
+
+# ---------------------------------------------------------------------
+# Case "Ronds" du panneau : X et Y decrivent un cercle mene par le volant
+# (en pendant, 100 crans/tour) et la molette. Rayon : setp pendant.rayon <mm>
+# (pris a l'entree), vitesse maxi : setp pendant.vmax <mm/s>.
+# ---------------------------------------------------------------------
+net pendant-ronds     <= pyvcp.ronds        => pendant.ronds
+net pendant-ronds-on  <= pendant.ronds-actif => pyvcp.ronds-actif

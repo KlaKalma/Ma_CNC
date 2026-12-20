@@ -35,36 +35,33 @@ franchement plutôt que de contourner par une bibliothèque.
 ### Le pendant tel qu'il existe aujourd'hui
 
 `pendant/pendant-hal.py`, composant HAL userspace Python sur série USB
-(115200 bauds, `/dev/pendant` via règle udev `99-pendant.rules`), firmware
-`pendant.ino`. Il expose **trois pins seulement** :
-
-```
-pendant.counts     (s32, out)   compteur d'encodeur absolu
-pendant.online     (bit, out)   watchdog de liaison, retombe après 0,5 s de silence
-pendant.rx-count   (s32, out)   diagnostic de trafic
-```
+(`/dev/pendant` via règle udev `99-pendant.rules`), firmware
+`pendant/stm32/haptique` (WeAct G474). Le protocole (lignes `P …` de la carte,
+`A`/`M`/`B` de l'hôte) et la liste des pins sont dans l'en-tête de
+`pendant-hal.py` : c'est la référence, ne la recopie pas ici.
 
 Câblage : `pendant/pendant.hal` (indépendant du GUI) et
-`pendant/pendant-postgui.hal` (dépend des pins `axisui.*`).
+`pendant/pendant-postgui.hal` (dépend des pins `axisui.*` et `pyvcp.*`).
 
-**Trois pièges déjà documentés dans ces fichiers — respecte-les :**
+**Pièges déjà documentés dans ces fichiers — respecte-les :**
 
 1. `loadusr -Wn pendant ./pendant/pendant-hal.py` — le `-Wn <nom>` est
    obligatoire. Avec `-W`, LinuxCNC attendrait un composant nommé
    `pendant-hal.py` qui n'existe jamais : tout le reste du fichier HAL serait
    ignoré **en silence**, jog mort et démarrage bloqué avant `milltask`, sans le
    moindre message.
-2. Le compteur est distribué **à la fois** sur `axis.<L>.jog-*` (mode monde) et
-   `joint.N.jog-*` (mode joint, disponible avant référencement). LinuxCNC
+2. Les compteurs sont distribués **à la fois** sur `axis.<L>.jog-*` (mode monde)
+   et `joint.N.jog-*` (mode joint, disponible avant référencement). LinuxCNC
    n'écoute que le jeu correspondant au mode courant, donc les deux restent
    connectés en permanence. Sans ça, la molette serait inerte avant Home All.
 3. En mode « Continuous », `axisui.jog.increment` vaut **0**. Branché tel quel,
    `jog-scale` tomberait à 0 et la molette n'aurait aucun effet, sans erreur.
-   D'où le `comp.pend-inc` + `mux2.pend-scale` avec repli à 0,100 mm.
-
-L'autorisation de jog est `axisui.jog.<axe>` **ET** `pendant.online` (via
-`and2.pend-*`). Un seul bouton d'axe pouvant être actif dans Axis, un seul
-`jog-enable` monte : pas d'arbitrage supplémentaire nécessaire.
+   `pendant-hal.py` applique un repli à 0,100 mm (`pendant.scale`).
+4. motion multiplie le **delta** de `jog-counts` par le `jog-scale` lu à la même
+   période servo. Changer l'échelle et les counts dans la même passe peut
+   appliquer un delta à l'ancienne échelle (×100 entre 0,1 mm et 1 µm). Échelle
+   et counts sortent donc du **même** composant, qui ne change jamais les deux
+   dans la même passe. Ne pas remettre un `mux2` séparé sur `jog-scale`.
 
 ### Le pendant tel qu'il est prévu — pas encore réalisé
 

@@ -200,7 +200,7 @@ trame, `Z` remet le compteur à zéro, `V` affiche la bannière.
 
 ```
 halcmd show pin pendant
-watch pendant.counts pendant.online pendant.rx-count
+watch pendant.counts-x pendant.online pendant.rx-count pendant.mode
 ```
 
 `rx-count` doit augmenter en permanence (battement de cœur) même molette à

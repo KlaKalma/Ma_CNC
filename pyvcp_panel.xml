@@ -76,6 +76,19 @@
     </labelframe>
 
     <!-- ============================================================ -->
+    <!-- RONDS — X et Y suivent un cercle mene par le volant du pendant -->
+    <!--   (en pendant, 100 crans/tour) et par la molette.              -->
+    <!--   Rayon : halcmd setp pendant.rayon <mm>, pris a l'entree.     -->
+    <!-- ============================================================ -->
+    <labelframe text="Ronds (volant + molette)">
+        <hbox>
+            <checkbutton><halpin>"ronds"</halpin><text>"Ronds X/Y"</text></checkbutton>
+            <led><halpin>"ronds-actif"</halpin><on_color>"green"</on_color><off_color>"grey"</off_color><size>14</size></led>
+            <label><text>" en cours"</text></label>
+        </hbox>
+    </labelframe>
+
+    <!-- ============================================================ -->
     <!-- AXE X — LC10E pos.110                                          -->
     <!-- ============================================================ -->
     <labelframe text="Axe X — LC10E (pos.10)">

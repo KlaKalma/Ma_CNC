@@ -24,6 +24,8 @@
  *   la carte envoie toutes les 20 ms : P mode cran molette axe_um broche jog_pct crc
  *     en mode CNC, cran = axe choisi (0 X, 1 Y, 2 Z), -1 si le moteur est coupe
  *   elle recoit : A axe_um, la position de l'axe
+ *                 M n, impose le mode n de l'ecran (0 Axe = volant en pendant 100 crans,
+ *                      8 CNC) ; M -1 rend la main a MODE_FIXE / a la molette
  *                 B, saute au bootloader systeme pour reflasher en DFU
  *                    (./flash_pi.sh depuis le Pi, sans ST-Link ni BOOT0)
  *
@@ -1223,6 +1225,7 @@ static int point_blanc_ = 0;              /* limite de broche visible : 0 aucune
 static float blanc_x_ = 0.0f, blanc_y_ = 0.0f;
 static int32_t etiquette_[NB_ETIQUETTES];
 static int32_t mode_voulu_ = 0, mode_charge_ = -1;
+static volatile int32_t mode_force_ = -1;   /* mode impose par le Pi (commande M) ; -1 = aucun */
 static uint32_t mode_t_ = 0;
 static int32_t cran_prec_ = 0;
 static float menu_pos_ = 0.0f, menu_base_ = 0.0f;
@@ -1649,7 +1652,9 @@ static void gerer_modes(uint32_t maintenant, uint32_t *fin)
   const int32_t reste = ((c % MOLETTE_PAR_MODE) + MOLETTE_PAR_MODE) % MOLETTE_PAR_MODE;
   const int32_t q = (c - reste) / MOLETTE_PAR_MODE + mode_ecart;
   int32_t voulu = ((q % NB_MODES) + NB_MODES) % NB_MODES;
-  if (MODE_FIXE >= 0) {
+  if (mode_force_ >= 0) {
+    voulu = mode_force_;
+  } else if (MODE_FIXE >= 0) {
     voulu = MODE_FIXE;
   }
   if (voulu != mode_voulu_) {
@@ -1900,29 +1905,41 @@ static void sauter_bootloader(void)
   }
 }
 
-static void usb_traiter_ligne(const char *l)
+/* Lit un entier signe qui termine la ligne. Rend 0 si la ligne est mal formee. */
+static int lire_entier(const char *p, int32_t *v)
 {
-  if (l[0] == 'B' && l[1] == 0) {
-    sauter_bootloader();
-  }
-  if (l[0] != 'A' || l[1] != ' ') {
-    return;
-  }
-  const char *p = l + 2;
   const int neg = (*p == '-');
   p += neg;
   if (*p < '0' || *p > '9') {
-    return;
+    return 0;
   }
-  int32_t v = 0;
+  int32_t x = 0;
   for (; *p >= '0' && *p <= '9'; p++) {
-    v = v * 10 + (*p - '0');
+    x = x * 10 + (*p - '0');
   }
   if (*p != 0) {
+    return 0;
+  }
+  *v = neg ? -x : x;
+  return 1;
+}
+
+static void usb_traiter_ligne(const char *l)
+{
+  int32_t v;
+  if (l[0] == 'B' && l[1] == 0) {
+    sauter_bootloader();
+  }
+  if (l[1] != ' ' || !lire_entier(l + 2, &v)) {
     return;
   }
-  axe_um = neg ? -v : v;
-  usb_recues++;
+  if (l[0] == 'A') {
+    axe_um = v;
+    usb_recues++;
+  } else if (l[0] == 'M' && v >= -1 && v < NB_MODES) {
+    mode_force_ = v;
+    usb_recues++;
+  }
 }
 
 static void usb_recevoir(void)
