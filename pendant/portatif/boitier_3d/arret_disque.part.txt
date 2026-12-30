@@ -1,0 +1,12 @@
+partdown 3
+part "Disque jaune d'arrêt" {
+  material "ABS"
+  color "#f2c318"
+  bought
+  designation "Étiquette ronde jaune Ø22, 48 mm"
+  sketch plan on xy { c = circle(d: 48 mm) - circle(d: 24.4 mm) }
+  disque = extrude(plan, 1 mm)
+  bord = chamfer(edges(disque.end, disque.side(c.rim)), 0.4 mm)
+  frame dessus = place(origin: [0, 0, 1 mm], z: [0, 0, 1])
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

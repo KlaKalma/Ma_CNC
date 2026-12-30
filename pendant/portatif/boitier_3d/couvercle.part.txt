@@ -1,0 +1,55 @@
+partdown 3
+part "Couvercle arrière" {
+  // why: carries the circuit board, so the whole back opens with the electronics in view.
+  material "PETG"
+  color "#dcdad3"
+  made by print(walls: 4, infill: 30%)
+  or made by mill, material "6061-T6"
+
+  param ep = 5 mm in 5..6 mm "Épaisseur"
+  param largeur = 252 mm in 252..256 mm "Largeur"
+  param hauteur = 212 mm in 212..216 mm "Hauteur"
+  param carte_x = -5 mm in -8..0 mm "Centre de la carte, X"
+  param carte_y = 43 mm in 42..46 mm "Centre de la carte, Y"
+  param entretoise = 5 mm in 4..6 mm "Hauteur sous la carte"
+
+  let carte_pts = [[carte_x - 65 mm, carte_y - 40 mm], [carte_x + 65 mm, carte_y - 40 mm], [carte_x - 65 mm, carte_y + 40 mm], [carte_x + 65 mm, carte_y + 40 mm]]
+
+  // Plate, its inner face at z = -60.
+  sketch plan on xy(-60 mm) { contour = rect(largeur, hauteur, corner: 16 mm) }
+  plaque = extrude(plan, ep, down: true)
+  bord = fillet(edges(plaque.end, plaque.sides), 2.5 mm)
+
+  // Lip that centres the cover in the shell and keeps splashes out of the seam.
+  sketch levre_plan on xy(-60.5 mm) {
+    l = rect(245.4 mm, 205.4 mm, corner: 12.7 mm) - rect(241 mm, 201 mm, corner: 10.5 mm) - repeat(rect(15 mm, 15 mm), at: [[-117 mm, 97 mm], [117 mm, 97 mm], [-117 mm, -97 mm], [117 mm, -97 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-117 mm, -6 mm], [117 mm, -6 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-46 mm, 97 mm], [46 mm, 97 mm], [-46 mm, -97 mm], [46 mm, -97 mm]]) - rect(22 mm, 12 mm, center: [-92 mm, 100 mm])
+  }
+  levre = extrude(levre_plan, 3.5 mm)
+
+  // Low ribs behind the push buttons, where the cradle pushes on the back.
+  sketch nervures_plan on xy(-60.5 mm) {
+    n = rect(200 mm, 3 mm, center: [0, -37.5 mm]) + rect(200 mm, 3 mm, center: [0, -68.5 mm]) + rect(80 mm, 3 mm, center: [0, -92 mm]) + rect(3 mm, 86 mm, center: [-34 mm, -51 mm]) + rect(3 mm, 86 mm, center: [34 mm, -51 mm]) + rect(3 mm, 86 mm, center: [0, -51 mm]) + rect(3 mm, 60 mm, center: [-80 mm, -53 mm]) + rect(3 mm, 60 mm, center: [80 mm, -53 mm])
+  }
+  nervures = extrude(nervures_plan, 5.5 mm)
+
+  // Four posts under the board, for M3 heat-set inserts.
+  sketch plots_plan on xy(-60.5 mm) { p = repeat(circle(d: 8 mm), at: carte_pts) }
+  plots = extrude(plots_plan, entretoise + 0.5 mm)
+  inserts_carte = hole(plots.end, at: carte_pts, d: 4 mm, depth: 7 mm)
+
+  // Tie bridges: a cable tie here takes a tug on either cable before the board does.
+  sketch ponts_plan on xy(-60.5 mm) { p = rect(9 mm, 11 mm, center: [-92 mm, 82 mm]) + rect(9 mm, 10 mm, center: [22 mm, 94.5 mm]) }
+  ponts = extrude(ponts_plan, 6 mm)
+  sketch passage_plan on yz { t = rect(5 mm, 2.2 mm, center: [82 mm, -57.6 mm]) + rect(5 mm, 2.2 mm, center: [94.5 mm, -57.6 mm]) }
+  passages = cut(passage_plan)
+
+  vis = hole(plaque.end, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
+  vis_glissiere = hole(plaque.end, at: [[-22 mm, 84 mm], [22 mm, 84 mm], [-22 mm, 53 mm], [22 mm, 53 mm], [-22 mm, 22 mm], [22 mm, 22 mm]], d: 4.5 mm)
+
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_carte = place(origin: [carte_x, carte_y, -60 mm + entretoise], z: [0, 0, 1])
+  frame f_vis_carte = axis(inserts_carte, at: plots.end)
+  frame f_vis = axis(vis, at: vis.counterbore_floor)
+  frame f_vis_glis = axis(vis_glissiere, at: plaque.start)
+  frame print_bed = place(plaque.end, at: [0, 0])
+}

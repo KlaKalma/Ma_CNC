@@ -1,0 +1,63 @@
+partdown 3
+part "Berceau" {
+  // why: prints on its foot without supports, and bolts either to a table or to a wall.
+  material "PETG"
+  color "#3b4045"
+  made by print(walls: 5, infill: 35%)
+  or made by weld as "Tôle soudée", material "1018 steel"
+
+  param angle = 20 deg in 10..35 deg "Inclinaison"
+  param largeur = 130 mm in 110..160 mm "Largeur du dos"
+  param jeu = 0.35 mm in 0.2..0.6 mm "Jeu de la queue d'aronde"
+  param h_butee = 40 mm in 34..60 mm "Hauteur de la butée"
+  param bas = 32 mm in 28..36 mm "Demi-largeur de la glissière"
+  param conicite = 4 mm in 3..6 mm "Élargissement de la glissière"
+  param prof_glis = 10 mm in 9..14 mm "Épaisseur de la glissière"
+  param d_fix = 6.6 mm in 5.5..9 mm "Trous de fixation (M6)"
+
+  let s = sin(angle)
+  let c = cos(angle)
+  let haut = 96 mm
+  let dos = 62 mm
+  let ztop = h_butee + haut * c
+  let f = 17 mm
+
+  // Side view of the wedge: foot, vertical back, leaning front.
+  sketch profil on yz(-largeur / 2) {
+    p = polygon([[-h_butee * s / c, 0], [dos, 0], [dos, ztop], [haut * s, ztop]], corner: [0.1 mm, 0.1 mm, 3 mm, 3 mm])
+  }
+  coin = extrude(profil, largeur)
+
+  // why: arms reach out to the pendant's side posts. Pushed in the middle, the 4 mm back cover would bend.
+  frame glace = place(origin: [0, 0, h_butee], z: [0, -c, s], x: [1, 0, 0])
+  sketch bras_plan on glace { b = polygon([[-60 mm, 26 mm], [60 mm, 26 mm], [118 mm, 84 mm], [118 mm, 103 mm], [-118 mm, 103 mm], [-118 mm, 84 mm]], corner: [0.1 mm, 0.1 mm, 4 mm, 6 mm, 6 mm, 4 mm]) }
+  bras = extrude(bras_plan, f, down: true)
+
+  // Two bays open to the back lighten it and leave three full ribs. Their roofs slope, so they print without supports.
+  let y0 = -h_butee * s / c + f / c
+  sketch baie_plan on yz(-6 mm) {
+    b = polygon([[y0 + 9 mm * s / c, 9 mm], [dos + 5 mm, 9 mm], [dos + 5 mm, ztop - 7 mm], [dos - 2 mm, ztop - 7 mm], [y0 + (ztop - 44 mm) * s / c, ztop - 44 mm]], corner: [5 mm, 0.1 mm, 0.1 mm, 0.1 mm, 5 mm])
+  }
+  baie_g = cut(baie_plan, depth: largeur / 2 - 14 mm)
+  baie_d = mirror(baie_g, across: yz)
+
+  // Ears for four M6 screws into a table, and four more into a wall.
+  sketch oreilles_plan on xy {
+    o = rect(largeur + 50 mm, dos + 8 mm, center: [0, (dos - 8 mm) / 2], corner: [8 mm, 8 mm, 0.1 mm, 0.1 mm])
+  }
+  oreilles = extrude(oreilles_plan, 9 mm)
+  sketch dos_plan on xz(-dos) { o = rect(largeur + 50 mm, ztop - 4 mm, center: [0, (ztop - 4 mm) / 2], corner: [0.1 mm, 0.1 mm, 14 mm, 14 mm]) - rect(largeur - 2 mm, ztop + 10 mm, center: [0, ztop / 2]) }
+  oreilles_dos = extrude(dos_plan, 9 mm)
+  vis_table = hole(oreilles.end, at: mirrored([[largeur / 2 + 13 mm, 6 mm], [largeur / 2 + 13 mm, 38 mm]], across: y), d: d_fix, counterbore_d: 12 mm, counterbore_depth: 1 mm)
+  vis_mur = hole(oreilles_dos.end, at: mirrored([[largeur / 2 + 13 mm, 26 mm], [largeur / 2 + 13 mm, 60 mm]], across: y), d: d_fix, counterbore_d: 12 mm, counterbore_depth: 1 mm)
+
+  // Dovetail slot, open at the top, with its floor as the stop.
+  frame fond = place(origin: [0, (prof_glis + jeu) * c, h_butee - (prof_glis + jeu) * s], z: [0, -c, s], x: [1, 0, 0])
+  let pente = conicite / 90 mm
+  sketch entree_plan on glace { t = polygon([[-bas - jeu, 0], [bas + jeu, 0], [bas + jeu + pente * 110 mm, 110 mm], [-bas - jeu - pente * 110 mm, 110 mm]]) }
+  sketch fond_plan on fond { t = polygon([[-bas - 8 mm - jeu, 0], [bas + 8 mm + jeu, 0], [bas + 8 mm + jeu + pente * 110 mm, 110 mm], [-bas - 8 mm - jeu - pente * 110 mm, 110 mm]]) }
+  rainure = cut(loft: [entree_plan, fond_plan])
+
+  frame rail = place(origin: [0, 0, h_butee], z: [0, s, c], x: [1, 0, 0])
+  frame print_bed = place(oreilles.start, at: [0, 0])
+}

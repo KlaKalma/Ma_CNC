@@ -1,0 +1,10 @@
+partdown 3
+assembly "Pendant CNC et son berceau" {
+  use berceau = part("berceau.part")
+  use pendant = assembly("pendant.asm")
+
+  // Lifts straight up along the sloping face, and stops on the cradle's floor.
+  joint poser = prismatic(berceau.rail, pendant.glissiere.talon, limit: 0..100 mm, at: 0 mm, same_way: true)
+  pose pose_berceau = [poser: 0 mm]
+  pose en_main = [poser: 100 mm]
+}

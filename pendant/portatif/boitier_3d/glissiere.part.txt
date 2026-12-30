@@ -1,0 +1,35 @@
+partdown 3
+part "Glissière" {
+  // why: a dovetail, not a lip, holds the pendant in the cradle, so pulling on the mushroom can't tip it out.
+  material "PETG"
+  color "#3b4045"
+  made by print(walls: 5, infill: 60%)
+  or made by mill, material "6061-T6"
+
+  param bas = 32 mm in 28..36 mm "Demi-largeur en bas"
+  param conicite = 4 mm in 3..6 mm "Élargissement vers le haut"
+  param ep = 10 mm in 9..14 mm "Épaisseur"
+  let pts = [[-22 mm, -84 mm], [22 mm, -84 mm], [-22 mm, -53 mm], [22 mm, -53 mm], [-22 mm, -22 mm], [22 mm, -22 mm]]
+
+  // Narrower at the bottom and toward the cover, so it finds its way in and then holds.
+  sketch cote_couvercle on xy(-65 mm) { t = polygon([[-bas, -98 mm], [bas, -98 mm], [bas + conicite, -8 mm], [-bas - conicite, -8 mm]]) }
+  sketch cote_berceau on xy(-65 mm - ep) { t = polygon([[-bas - 8 mm, -98 mm], [bas + 8 mm, -98 mm], [bas + conicite + 8 mm, -8 mm], [-bas - conicite - 8 mm, -8 mm]]) }
+  queue = loft([cote_berceau, cote_couvercle])
+  entree = chamfer(edges(queue.start, queue.sides), 1 mm)
+
+  // M4 screws from inside the pendant into captive nuts.
+  sketch trous_plan on xy(-65 mm) { t = repeat(circle(d: 4.5 mm), at: pts) }
+  trous = cut(trous_plan)
+  sketch ecrous_plan on queue.start { e = repeat(ngon(6, across: 7.3 mm), at: [[-22 mm, 84 mm], [22 mm, 84 mm], [-22 mm, 53 mm], [22 mm, 53 mm], [-22 mm, 22 mm], [22 mm, 22 mm]]) }
+  ecrous = cut(ecrous_plan, depth: 6 mm)
+
+  frame e0 = place(origin: [-22 mm, -84 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame e1 = place(origin: [22 mm, -84 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame e2 = place(origin: [-22 mm, -53 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame e3 = place(origin: [22 mm, -53 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame e4 = place(origin: [-22 mm, -22 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame e5 = place(origin: [22 mm, -22 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame talon = place(origin: [0, -98 mm, -65 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(queue.start, at: [0, 0])
+}

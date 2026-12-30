@@ -1,0 +1,75 @@
+partdown 3
+part "Écran rond 1,28 pouce" {
+  // Outline 40.4 x 37.5 from the maker's page; thicknesses and connector place are estimated.
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d3f8f"
+  mass 9 g
+  bought
+  designation "Waveshare 1.28inch LCD Module, GC9A01, 240×240"
+  sketch carte_plan on xy(-1.8 mm) { c = circle(d: 37.5 mm) + rect(40.4 mm, 17 mm, corner: 3 mm) - circle(d: 2 mm, center: [18.4 mm, 0]) - circle(d: 2 mm, center: [-18.4 mm, 0]) }
+  carte = extrude(carte_plan, 1.6 mm, down: true)
+  sketch verre_plan on xy(-1.8 mm) { v = circle(d: 35.6 mm) }
+  verre = extrude(verre_plan, 1.8 mm)
+  color verre "#0b0d10"
+  sketch con_plan on xy(-3.4 mm) { c = rect(19 mm, 4.6 mm, center: [0, -12 mm]) - rect(16.4 mm, 2 mm, center: [0, -12.4 mm]) }
+  connecteur = extrude(con_plan, 4.5 mm, down: true)
+  color connecteur "#ece9e0"
+  sketch puces on xy(-3.4 mm) { a = rect(3 mm, 3 mm, center: [-6 mm, 3 mm]) + rect(4 mm, 1.6 mm, center: [4 mm, 5 mm]) }
+  composants = extrude(puces, 1 mm, down: true)
+  color composants "#1b1d1f"
+  // Sample picture: an axis letter in a gauge of clicks.
+  sketch jauge on verre.end {
+    j0 = polygon([[-8.830 mm, -9.823 mm], [-10.372 mm, -11.661 mm], [-9.683 mm, -12.240 mm], [-8.140 mm, -10.401 mm]])
+    j1 = polygon([[-9.961 mm, -8.673 mm], [-11.716 mm, -10.310 mm], [-11.102 mm, -10.968 mm], [-9.347 mm, -9.331 mm]])
+    j2 = polygon([[-10.944 mm, -7.395 mm], [-12.885 mm, -8.805 mm], [-12.356 mm, -9.534 mm], [-10.415 mm, -8.123 mm]])
+    j3 = polygon([[-11.763 mm, -6.006 mm], [-13.862 mm, -7.169 mm], [-13.426 mm, -7.957 mm], [-11.327 mm, -6.793 mm]])
+    j4 = polygon([[-12.407 mm, -4.528 mm], [-14.633 mm, -5.427 mm], [-14.295 mm, -6.261 mm], [-12.070 mm, -5.362 mm]])
+    j5 = polygon([[-12.867 mm, -2.982 mm], [-15.185 mm, -3.603 mm], [-14.952 mm, -4.472 mm], [-12.634 mm, -3.851 mm]])
+    j6 = polygon([[-13.134 mm, -1.391 mm], [-15.511 mm, -1.725 mm], [-15.386 mm, -2.617 mm], [-13.009 mm, -2.283 mm]])
+    j7 = polygon([[-13.206 mm, 0.220 mm], [-15.605 mm, 0.178 mm], [-15.590 mm, -0.722 mm], [-13.190 mm, -0.680 mm]])
+    j8 = polygon([[-13.081 mm, 1.827 mm], [-15.468 mm, 2.078 mm], [-15.562 mm, 1.183 mm], [-13.175 mm, 0.932 mm]])
+    j9 = polygon([[-12.760 mm, 3.408 mm], [-15.099 mm, 3.948 mm], [-15.301 mm, 3.071 mm], [-12.963 mm, 2.531 mm]])
+    j10 = polygon([[-12.250 mm, 4.938 mm], [-14.505 mm, 5.758 mm], [-14.813 mm, 4.913 mm], [-12.558 mm, 4.092 mm]])
+    j11 = polygon([[-11.557 mm, 6.394 mm], [-13.695 mm, 7.483 mm], [-14.104 mm, 6.681 mm], [-11.966 mm, 5.592 mm]])
+    j12 = polygon([[-10.692 mm, 7.754 mm], [-12.681 mm, 9.096 mm], [-13.185 mm, 8.350 mm], [-11.195 mm, 7.008 mm]])
+    j13 = polygon([[-9.667 mm, 9.000 mm], [-11.478 mm, 10.574 mm], [-12.069 mm, 9.895 mm], [-10.257 mm, 8.320 mm]])
+    j14 = polygon([[-8.498 mm, 10.111 mm], [-10.104 mm, 11.894 mm], [-10.773 mm, 11.292 mm], [-9.167 mm, 9.508 mm]])
+    j15 = polygon([[-7.203 mm, 11.071 mm], [-8.579 mm, 13.037 mm], [-9.316 mm, 12.521 mm], [-7.940 mm, 10.555 mm]])
+    j16 = polygon([[-5.800 mm, 11.866 mm], [-6.926 mm, 13.985 mm], [-7.721 mm, 13.563 mm], [-6.594 mm, 11.444 mm]])
+    j17 = polygon([[-4.310 mm, 12.485 mm], [-5.170 mm, 14.725 mm], [-6.011 mm, 14.403 mm], [-5.151 mm, 12.162 mm]])
+    j18 = polygon([[-2.757 mm, 12.917 mm], [-3.337 mm, 15.245 mm], [-4.211 mm, 15.028 mm], [-3.630 mm, 12.699 mm]])
+    j19 = polygon([[-1.162 mm, 13.156 mm], [-1.455 mm, 15.539 mm], [-2.348 mm, 15.429 mm], [-2.055 mm, 13.047 mm]])
+    j20 = polygon([[0.450 mm, 13.200 mm], [0.450 mm, 15.600 mm], [-0.450 mm, 15.600 mm], [-0.450 mm, 13.200 mm]])
+    j21 = polygon([[2.055 mm, 13.047 mm], [2.348 mm, 15.429 mm], [1.455 mm, 15.539 mm], [1.162 mm, 13.156 mm]])
+    j22 = polygon([[3.630 mm, 12.699 mm], [4.211 mm, 15.028 mm], [3.337 mm, 15.245 mm], [2.757 mm, 12.917 mm]])
+    j23 = polygon([[5.151 mm, 12.162 mm], [6.011 mm, 14.403 mm], [5.170 mm, 14.725 mm], [4.310 mm, 12.485 mm]])
+    j24 = polygon([[6.594 mm, 11.444 mm], [7.721 mm, 13.563 mm], [6.926 mm, 13.985 mm], [5.800 mm, 11.866 mm]])
+    j25 = polygon([[7.940 mm, 10.555 mm], [9.316 mm, 12.521 mm], [8.579 mm, 13.037 mm], [7.203 mm, 11.071 mm]])
+    j26 = polygon([[9.167 mm, 9.508 mm], [10.773 mm, 11.292 mm], [10.104 mm, 11.894 mm], [8.498 mm, 10.111 mm]])
+  }
+  arc_on = extrude(jauge, 0.05 mm)
+  color arc_on "#ff8a3c"
+  sketch jauge2 on verre.end {
+    j27 = polygon([[10.257 mm, 8.320 mm], [12.069 mm, 9.895 mm], [11.478 mm, 10.574 mm], [9.667 mm, 9.000 mm]])
+    j28 = polygon([[11.195 mm, 7.008 mm], [13.185 mm, 8.350 mm], [12.681 mm, 9.096 mm], [10.692 mm, 7.754 mm]])
+    j29 = polygon([[11.966 mm, 5.592 mm], [14.104 mm, 6.681 mm], [13.695 mm, 7.483 mm], [11.557 mm, 6.394 mm]])
+    j30 = polygon([[12.558 mm, 4.092 mm], [14.813 mm, 4.913 mm], [14.505 mm, 5.758 mm], [12.250 mm, 4.938 mm]])
+    j31 = polygon([[12.963 mm, 2.531 mm], [15.301 mm, 3.071 mm], [15.099 mm, 3.948 mm], [12.760 mm, 3.408 mm]])
+    j32 = polygon([[13.175 mm, 0.932 mm], [15.562 mm, 1.183 mm], [15.468 mm, 2.078 mm], [13.081 mm, 1.827 mm]])
+    j33 = polygon([[13.190 mm, -0.680 mm], [15.590 mm, -0.722 mm], [15.605 mm, 0.178 mm], [13.206 mm, 0.220 mm]])
+    j34 = polygon([[13.009 mm, -2.283 mm], [15.386 mm, -2.617 mm], [15.511 mm, -1.725 mm], [13.134 mm, -1.391 mm]])
+    j35 = polygon([[12.634 mm, -3.851 mm], [14.952 mm, -4.472 mm], [15.185 mm, -3.603 mm], [12.867 mm, -2.982 mm]])
+    j36 = polygon([[12.070 mm, -5.362 mm], [14.295 mm, -6.261 mm], [14.633 mm, -5.427 mm], [12.407 mm, -4.528 mm]])
+    j37 = polygon([[11.327 mm, -6.793 mm], [13.426 mm, -7.957 mm], [13.862 mm, -7.169 mm], [11.763 mm, -6.006 mm]])
+    j38 = polygon([[10.415 mm, -8.123 mm], [12.356 mm, -9.534 mm], [12.885 mm, -8.805 mm], [10.944 mm, -7.395 mm]])
+    j39 = polygon([[9.347 mm, -9.331 mm], [11.102 mm, -10.968 mm], [11.716 mm, -10.310 mm], [9.961 mm, -8.673 mm]])
+    j40 = polygon([[8.140 mm, -10.401 mm], [9.683 mm, -12.240 mm], [10.372 mm, -11.661 mm], [8.830 mm, -9.823 mm]])
+  }
+  arc_off = extrude(jauge2, 0.05 mm)
+  color arc_off "#3a4048"
+  sketch lettre on verre.end { x = text("X", height: 10 mm, font: bold, at: [0, -3.4 mm], align: center)
+    p = text("0,01 mm", height: 2.2 mm, font: sans, at: [0, -9.4 mm], align: center) }
+  texte = extrude(lettre, 0.05 mm)
+  color texte "#f4f6f8"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

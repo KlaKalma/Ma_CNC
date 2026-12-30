@@ -1,0 +1,91 @@
+partdown 3
+part "Coque" {
+  // why: prints with its back rim on the bed and no supports, since the ledge under the face grows at 45 degrees.
+  material "PETG"
+  color "#dcdad3"
+  made by print(walls: 4, infill: 25%)
+  or made by print(process: "SLS"), material "PA12"
+
+  param largeur = 252 mm in 252..256 mm "Largeur hors tout"
+  param hauteur = 212 mm in 212..216 mm "Hauteur hors tout"
+  param prof = 60 mm in 60..80 mm "Profondeur sans le couvercle"
+  param paroi = 3 mm in 2.4..5 mm "Épaisseur des parois"
+  param jeu = 0.3 mm in 0.1..0.6 mm "Jeu autour de la façade"
+  param ep_facade = 4 mm in 3..6 mm "Épaisseur de la façade"
+  param cable_usb_x = -92 mm in -94..-90 mm "Position du câble USB"
+
+  let vis_pts = [[-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm], [-114 mm, -6 mm], [114 mm, -6 mm], [-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm]]
+  let ix = largeur / 2 - paroi
+  let iy = hauteur / 2 - paroi
+
+  // Outer block, front rim at z = 0.
+  sketch dehors on xy(-prof) { contour = rect(largeur, hauteur, corner: 16 mm) }
+  bloc = extrude(dehors, prof)
+  arrondi_avant = fillet(edges(bloc.end, bloc.sides), 3.5 mm)
+
+  // Recess that takes the face plate flush.
+  sketch feuillure_plan on xy { contour = rect(240 mm + 2 * jeu, 200 mm + 2 * jeu, corner: 10 mm + jeu) }
+  feuillure = cut(feuillure_plan, depth: ep_facade)
+
+  // Opening behind the face, which leaves a 3 mm ledge all round.
+  sketch jour_plan on xy { contour = rect(234 mm, 194 mm, corner: 7 mm) }
+  jour = cut(jour_plan, depth: 9 mm)
+
+  // Main cavity, joined to the ledge by a 45 degree slope.
+  sketch pente_a on xy(-8 mm) { contour = rect(234 mm, 194 mm, corner: 7 mm) }
+  sketch pente_b on xy(-8 mm - (ix - 117 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
+  pente = cut(loft: [pente_a, pente_b])
+  sketch cavite_plan on xy(-8 mm - (ix - 117 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
+  cavite = cut(cavite_plan, depth: prof)
+
+  // Full-height posts tied into the walls carry both the face and the back cover.
+  sketch colonnes_plan on xy(-prof) {
+    c1 = rect(11 mm, 11 mm, center: [115 mm, 95 mm], corner: [4 mm, 0.1 mm, 0.1 mm, 0.1 mm])
+    c2 = rect(11 mm, 11 mm, center: [-115 mm, 95 mm], corner: [0.1 mm, 4 mm, 0.1 mm, 0.1 mm])
+    c3 = rect(11 mm, 11 mm, center: [-115 mm, -95 mm], corner: [0.1 mm, 0.1 mm, 4 mm, 0.1 mm])
+    c4 = rect(11 mm, 11 mm, center: [115 mm, -95 mm], corner: [0.1 mm, 0.1 mm, 0.1 mm, 4 mm])
+    lat = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [(ix + 1 mm + 109.5 mm) / 2, -6 mm])
+    lat2 = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [-(ix + 1 mm + 109.5 mm) / 2, -6 mm])
+    haut = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, (iy + 1 mm + 89.5 mm) / 2]), at: [[-46 mm, 0], [46 mm, 0]])
+    bas = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, -(iy + 1 mm + 89.5 mm) / 2]), at: [[-46 mm, 0], [46 mm, 0]])
+  }
+  colonnes = extrude(colonnes_plan, prof - ep_facade)
+
+  // Holes for M3 heat-set inserts, front for the face, back for the cover.
+  inserts_avant = hole(colonnes.end, at: vis_pts, d: 4 mm, depth: 8 mm)
+  inserts_arriere = hole(colonnes.start, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm]], d: 4 mm, depth: 8 mm)
+
+  // Thicker patches where the grips bolt on, so four M4 screws spread their pull.
+  sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(100 mm, 34 mm, center: [2 mm, -33 mm], corner: 4 mm) - rect(14 mm, 40 mm, center: [-6 mm, -33 mm]) }
+  renfort_gauche = extrude(renfort_g_plan, 2.5 mm)
+  renfort_droit = mirror(renfort_gauche, across: yz)
+  frame cote_g = place(origin: [-largeur / 2, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cote_d = place(origin: [largeur / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch vis_plan on yz(-118 mm) { v = repeat(circle(d: 4.5 mm), at: [[-40 mm, -22 mm], [44 mm, -22 mm], [-40 mm, -42 mm], [44 mm, -42 mm]]) }
+  trous_poignee_g = cut(vis_plan, depth: 10 mm)
+  trous_poignee_d = mirror(trous_poignee_g, across: yz)
+
+  // USB cable: a notch open to the back, so the plug passes without being cut off.
+  sketch encoche_plan on xz(-100 mm) { e = rect(14 mm, 17 mm, center: [cable_usb_x, -52.5 mm]) }
+  encoche_usb = cut(encoche_plan, depth: 10 mm)
+
+  // Clearance hole for the M16 gland of the 24 V and stop cable.
+  sketch pe_plan on xz(-100 mm) { t = circle(d: 16.4 mm, center: [22 mm, -30 mm]) }
+  trou_presse_etoupe = cut(pe_plan, depth: 10 mm)
+
+  frame avant = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame avant_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame f_bride = place(origin: [cable_usb_x, 0, 0], z: [0, 0, 1])
+  frame f_inserts_av = axis(inserts_avant, at: colonnes.end)
+  frame f_inserts_ar = axis(inserts_arriere, at: colonnes.start)
+  frame vg0 = place(origin: [-121 mm, -40 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vg1 = place(origin: [-121 mm, 44 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vg2 = place(origin: [-121 mm, -40 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vg3 = place(origin: [-121 mm, 44 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vd0 = place(origin: [121 mm, -40 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vd1 = place(origin: [121 mm, 44 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vd2 = place(origin: [121 mm, -40 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vd3 = place(origin: [121 mm, 44 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, -prof], z: [0, 0, -1])
+  frame f_presse_etoupe = place(origin: [22 mm, hauteur / 2, -30 mm], z: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Condensateur chimique" {
+  material "Aluminium" (density: 2000 kg/m3)
+  color "#23315f"
+  bought
+  designation "Condensateur chimique radial Ø{d:mm} × {h:mm}"
+  param d = 10 mm in 5..10 mm "Diamètre"
+  param h = 13 mm in 11..16 mm "Hauteur"
+  sketch plan on xy { c = circle(d: d) }
+  corps = extrude(plan, h)
+  adouci = fillet(edges(corps.end, corps.sides), 0.6 mm)
+  creux = hole(corps.end, at: [0, 0], d: d * 0.78, depth: 0.2 mm)
+  color creux.floor "#cfd3d6"
+  // Pale stripe on the minus side.
+  sketch bande_plan on xy(0.6 mm) { b = circle(d: d + 0.08 mm) & rect(d, d * 0.42, center: [d * 0.86, 0]) }
+  bande = extrude(bande_plan, h - 1.8 mm)
+  color bande "#b9c3d8"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

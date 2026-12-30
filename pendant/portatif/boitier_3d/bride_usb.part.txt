@@ -1,0 +1,21 @@
+partdown 3
+part "Bride USB" {
+  // why: fills the notch and pinches the cable, so the plug never has to pass a small hole.
+  material "PETG"
+  color "#3b4045"
+  made by print(walls: 4, infill: 100%)
+  or made by print(process: "SLS"), material "PA12"
+
+  param cable = 4.8 mm in 3..7 mm "Diamètre du câble USB"
+
+  // Seen from above the pendant: the web sits in the notch, a flange on each side.
+  sketch ame_plan on xz(-106.2 mm) { a = rect(13.6 mm, 15.8 mm, center: [0, -52.1 mm]) }
+  ame = extrude(ame_plan, 3.6 mm)
+  sketch int_plan on xz(-102.7 mm) { a = rect(19 mm, 17 mm, center: [0, -51.5 mm], corner: 1.5 mm) }
+  joue_int = extrude(int_plan, 2.4 mm)
+  sketch ext_plan on xz(-108.4 mm) { a = rect(19 mm, 17 mm, center: [0, -51.5 mm], corner: 2.5 mm) }
+  joue_ext = extrude(ext_plan, 2.2 mm)
+  sketch canal_plan on xz(-95 mm) { c = circle(d: cable - 0.2 mm, center: [0, -44 mm - cable / 2]) + rect(cable - 0.2 mm, 12 mm, center: [0, -44 mm - cable / 2 + 6 mm]) }
+  canal = cut(canal_plan, depth: 20 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,2132 @@
+{
+ "title": "Build it",
+ "about": "Imprimer, monter et câbler le pendant",
+ "show": "build",
+ "format": "4.161",
+ "inputs": [
+  "coque.paroi = 3 mm",
+  "facade.ep = 4 mm",
+  "couvercle.ep = 4 mm",
+  "couvercle.entretoise = 5 mm",
+  "glissiere.ep = 10 mm",
+  "support_haptique.entrefer = 1 mm",
+  "22.2 mm <= facade.d22 <= 23 mm",
+  "42.8 mm <= facade.volant_d <= 44 mm",
+  "4 mm <= bride_usb.cable <= 6 mm",
+  "6.4 mm <= berceau.d_fix <= 7 mm",
+  "0.2 mm <= berceau.jeu <= 0.6 mm",
+  "44 mm <= bouton_haptique.d <= 50 mm",
+  "12 mm <= bouton_haptique.haut <= 24 mm",
+  "26 mm <= poignee.saillie <= 40 mm"
+ ],
+ "before": [
+  {
+   "title": "Mesure tes organes avant d'imprimer",
+   "note": "Boutons Ø22 : {pendant.corps_cycle.arriere as length} au plus derrière la façade.\nPotentiomètre : {pendant.pot.arriere as length} au plus.\nMolette : corps Ø42,5 et goujons sur Ø{facade.volant_pcd as length}.\nÉcrans : 73 × 50,5 mm et Ø37,5 mm.\nSi une cote diffère, corrige la pièce d'abord.",
+   "do": {
+    "tool": "calipers",
+    "does": "nothing",
+    "scrap": [
+     "30 mm",
+     "50 mm",
+     "aluminium"
+    ],
+    "on": "side"
+   }
+  },
+  {
+   "title": "Vérifie le PCB à l'échelle 1",
+   "note": "Imprime son dessin à 100 %.\nPose dessus la WeAct, le TMC6300 et les connecteurs.\nNe commande que si chaque broche tombe sur son trou.",
+   "do": "paper_printer"
+  }
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, gris clair",
+   "parts": [
+    "coque.part",
+    "couvercle.part",
+    "bouton_haptique.part"
+   ],
+   "note": "Environ {parts.mass as mass}, pour : {parts}",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, gris foncé",
+   "parts": [
+    "facade.part",
+    "glissiere.part",
+    "poignee.part",
+    "berceau.part",
+    "bride_usb.part",
+    "support_haptique.part",
+    "cadre_ecran.part",
+    "cadre_rond.part"
+   ],
+   "note": "Environ {parts.mass as mass}, pour : {parts}",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, orange",
+   "parts": [
+    "capuchon.part"
+   ],
+   "note": "Environ {parts.mass as mass}, pour : {parts}",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, translucide naturel",
+   "parts": [
+    "diffuseur.part"
+   ],
+   "note": "Environ {parts.mass as mass}, pour : {parts}",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "Composants du PCB",
+   "note": "Selon la nomenclature livrée avec le PCB : résistances, condensateurs, diodes, supports DIP, barrettes, cavaliers",
+   "count": 1
+  },
+  {
+   "name": "Connecteurs JST XH femelles, avec contacts",
+   "note": "2 points ×3, 3 points ×5, puis un de 4, 5, 6, 8 et 9 points",
+   "count": 11
+  },
+  {
+   "name": "Câble souple blindé 4 × 0,5 mm², Ø 5 à 7 mm, 2 m",
+   "note": "24 V, 0 V et la paire de l'arrêt d'urgence",
+   "count": 1
+  },
+  {
+   "name": "Cordon USB-C de données, 2 m",
+   "note": "Câble de {bride_usb.cable as length} de diamètre. Un cordon de charge seul ne marche pas",
+   "count": 1
+  },
+  {
+   "name": "Fil souple 0,25 mm², 6 couleurs, 5 m de chaque",
+   "note": "Pour les organes de la façade"
+  },
+  {
+   "name": "Embouts de câblage 0,25 et 0,5 mm²",
+   "note": "Une quarantaine, pour les bornes à vis"
+  },
+  {
+   "name": "Serre-câbles 3,6 mm",
+   "count": 4
+  },
+  {
+   "name": "Vis M6 × 20 et rondelles",
+   "note": "Pour le berceau. Adapte la longueur à ton support",
+   "count": 4
+  },
+  {
+   "name": "Colle silicone",
+   "note": "Un point sous le capuchon"
+  }
+ ],
+ "tools": [
+  "Imprimante 3D, plateau de 256 × 256 mm au moins",
+  "Fer à souder réglable et panne pour inserts M3 et M4",
+  "Clés hexagonales 1,5, 2 et 2,5 mm",
+  "Clés plates 5,5, 10 et 21 mm",
+  "Petits tournevis plat et cruciforme",
+  "Pince à dénuder et pince coupante",
+  "Pince à sertir JST XH, ou fils déjà sertis",
+  "Multimètre",
+  "Pied à coulisse"
+ ],
+ "ownTools": {
+  "multimetre": {
+   "like": "awl",
+   "does": "nothing",
+   "pieces": [
+    {
+     "at": [
+      0,
+      0,
+      "6 mm * hop(beat)"
+     ],
+     "pieces": [
+      {
+       "rod": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         "18 mm"
+        ]
+       ],
+       "d": "1.6 mm",
+       "color": "steel"
+      },
+      {
+       "round": [
+        [
+         "2.5 mm",
+         "18 mm"
+        ],
+        [
+         "5 mm",
+         "26 mm"
+        ],
+        [
+         "5 mm",
+         "95 mm"
+        ],
+        [
+         "2.5 mm",
+         "105 mm"
+        ]
+       ],
+       "color": "#c8252b"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "flexible": [
+  "pendant.presse_etoupe",
+  "pendant.pot",
+  "pendant.corps_cycle",
+  "pendant.corps_pause",
+  "pendant.corps_origine",
+  "pendant.corps_axe",
+  "pendant.corps_sel1",
+  "pendant.corps_sel2",
+  "pendant.corps_arret"
+ ],
+ "steps": [
+  {
+   "title": "Soude les composants bas de la carte",
+   "note": "D'abord résistances, diodes et condensateurs céramique.\nBague des diodes comme sur le dessin.\nPuis les supports DIP, encoche alignée, et RN1, RN2, point sur la broche 1.",
+   "moves": [
+    {
+     "on": "pendant.carte.carte",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "does": "nothing",
+    "body": "pendant.carte.carte",
+    "at": [
+     [
+      "15.00 mm",
+      "32.13 mm",
+      "159.21 mm"
+     ],
+     [
+      "19.00 mm",
+      "32.13 mm",
+      "159.21 mm"
+     ],
+     [
+      "23.00 mm",
+      "32.13 mm",
+      "159.21 mm"
+     ],
+     [
+      "27.00 mm",
+      "32.13 mm",
+      "159.21 mm"
+     ],
+     [
+      "31.00 mm",
+      "32.13 mm",
+      "159.21 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Soude connecteurs, borniers et alimentation",
+   "note": "Tourne chaque connecteur comme sur le dessin.\nCondensateurs chimiques : patte longue sur le +.\nPour les barrettes femelles, enfiche le module le temps de souder : elles restent droites.",
+   "moves": [
+    {
+     "add": [
+      "pendant.carte.j_codeur",
+      "pendant.carte.j_led",
+      "pendant.carte.j_rond",
+      "pendant.carte.j_lcd",
+      "pendant.carte.j_molette",
+      "pendant.carte.j_pot",
+      "pendant.carte.j_axe",
+      "pendant.carte.j_sel1",
+      "pendant.carte.j_sel2",
+      "pendant.carte.j_b1",
+      "pendant.carte.j_b2",
+      "pendant.carte.j_b3",
+      "pendant.carte.j_lampe",
+      "pendant.carte.j_ext",
+      "pendant.carte.phases",
+      "pendant.carte.born",
+      "pendant.carte.cap1",
+      "pendant.carte.cap2",
+      "pendant.carte.reg"
+     ],
+     "on": "pendant.carte.carte",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "pendant.carte.j_codeur",
+     "pendant.carte.j_led",
+     "pendant.carte.j_rond",
+     "pendant.carte.j_lcd",
+     "pendant.carte.j_molette",
+     "pendant.carte.j_pot",
+     "pendant.carte.j_axe",
+     "pendant.carte.j_sel1",
+     "pendant.carte.j_sel2",
+     "pendant.carte.j_b1",
+     "pendant.carte.j_b2",
+     "pendant.carte.j_b3",
+     "pendant.carte.j_lampe",
+     "pendant.carte.j_ext",
+     "pendant.carte.phases",
+     "pendant.carte.born",
+     "pendant.carte.cap1",
+     "pendant.carte.cap2",
+     "pendant.carte.reg"
+    ],
+    "on": "pendant.carte.carte",
+    "trim": true
+   }
+  },
+  {
+   "title": "Teste l'alimentation sans les modules",
+   "note": "WeAct, TMC6300 et circuits DIP retirés, JP1 ouvert.\nMets 24 V sur J1.\nMesure entre GND et +5V : 4,9 à 5,1 V.\nPuis +3V3_LCD : 3,2 à 3,4 V.\nAu-dessus de 5,5 V, coupe : les modules seraient détruits.",
+   "do": {
+    "tool": "multimetre",
+    "body": "pendant.carte.carte",
+    "at": [
+     [
+      "-43.00 mm",
+      "33.50 mm",
+      "162.97 mm"
+     ],
+     [
+      "-31.00 mm",
+      "32.81 mm",
+      "161.09 mm"
+     ],
+     [
+      "3.00 mm",
+      "37.60 mm",
+      "174.24 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Enfiche les circuits et les modules",
+   "note": "Coupe le 24 V.\nAligne les encoches, puis enfonce bien droit.\nWeAct : USB côté bord de carte. TMC6300 : même sens que le dessin.\nUn module à l'envers peut être détruit.\nCavalier JP2 sur 5V pour une molette 5 V.",
+   "moves": [
+    {
+     "add": [
+      "pendant.carte.u165a",
+      "pendant.carte.u165b",
+      "pendant.carte.u125",
+      "pendant.carte.uln"
+     ],
+     "on": "pendant.carte.carte",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "pendant.carte.weact",
+      "pendant.carte.tmc"
+     ],
+     "on": "pendant.carte.carte",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Pose les inserts de la façade",
+   "note": "Façade retournée sur un chiffon.\nFer à environ 240 °C.\nEnfonce droit, sans forcer, jusqu'au ras du bossage.\nLaisse refroidir avant de visser.",
+   "moves": [
+    {
+     "on": "pendant.facade",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "pendant.ins_hap",
+      "pendant.ins_ecr"
+     ],
+     "on": "pendant.facade",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Monte l'écran rond",
+   "note": "Branche son câble et retire le film.\nPose l'écran, puis le cadre.\n2 vis M3 × {pendant.vis_rond.longueur / 1 mm}, à peine serrées : la vitre casse.",
+   "moves": [
+    {
+     "add": "pendant.ecran_rond",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.cadre_rond",
+     "on": "pendant.ecran_rond",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_rond",
+     "on": "pendant.cadre_rond",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte l'écran 2,8 pouces",
+   "note": "Même geste, câble branché d'abord.\n4 vis M3 × {pendant.vis_28.longueur / 1 mm}, serrées en croix et sans forcer.",
+   "moves": [
+    {
+     "add": "pendant.ecran_28",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.cadre_28",
+     "on": "pendant.ecran_28",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_28",
+     "on": "pendant.cadre_28",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Soude trois fils à l'anneau LED",
+   "note": "5V, GND et DIN, 20 cm chacun.\nPas DOUT : l'anneau resterait éteint.\nPose l'anneau, LED vers le haut, fils dans la fente du support.",
+   "moves": [
+    {
+     "on": "pendant.support",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.anneau",
+     "on": "pendant.support",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Visse le moteur et sa carte codeur",
+   "note": "Fils du moteur dans la fente.\nCarte codeur dessous, puce vers l'aimant.\n4 vis M2.5 × {pendant.vis_moteur.longueur / 1 mm} à travers les deux. Pas plus long : 4 mm de filet au maximum.\nLe moteur doit tourner sans que l'aimant frotte.",
+   "moves": [
+    {
+     "add": [
+      "pendant.stator",
+      "pendant.rotor"
+     ],
+     "on": "pendant.support",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.capteur",
+     "on": "pendant.support",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_moteur",
+     "on": "pendant.capteur",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fixe le bloc haptique à la façade",
+   "note": "Diffuseur dans l'ouverture ronde, collerette derrière.\nPuis le bloc moteur, fente vers le haut.\n3 vis M3 × {pendant.vis_support.longueur / 1 mm}.",
+   "moves": [
+    {
+     "add": "pendant.diffuseur",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.support",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_support",
+     "on": "pendant.support",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Visse le bouton haptique",
+   "note": "4 vis M2.5 × {pendant.vis_bouton.longueur / 1 mm} dans le rotor. Pas plus long : 3 mm de filet au maximum.\nFais tourner : rien ne doit frotter sur le diffuseur.\nCapuchon sur un point de silicone, pour pouvoir le retirer.",
+   "moves": [
+    {
+     "add": "pendant.bouton",
+     "on": "pendant.rotor",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_bouton",
+     "on": "pendant.bouton",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pendant.capuchon",
+     "on": "pendant.bouton",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Monte la molette",
+   "note": "Visse d'abord 4 fils de 25 cm : VCC, A, B, 0V.\nPasse-la par l'avant, repère vers le haut, joint contre la façade.\n3 écrous M3 et rondelles derrière.",
+   "moves": [
+    {
+     "add": [
+      "pendant.molette",
+      "pendant.roue",
+      "pendant.maneton"
+     ],
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.ecrous_molette",
+     "on": "pendant.molette",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Monte boutons, sélecteurs et arrêt d'urgence",
+   "note": "Sépare la tête de son embase.\nTête par l'avant, ergot vers le haut. Embase par l'arrière, puis serre ses vis.\nÉtiquette jaune sous l'arrêt.\nChaque organe ne doit plus tourner à la main.",
+   "moves": [
+    {
+     "add": [
+      "pendant.corps_cycle",
+      "pendant.tete_cycle",
+      "pendant.corps_pause",
+      "pendant.tete_pause",
+      "pendant.corps_origine",
+      "pendant.tete_origine"
+     ],
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "pendant.corps_axe",
+      "pendant.levier_axe",
+      "pendant.corps_sel1",
+      "pendant.levier_sel1",
+      "pendant.corps_sel2",
+      "pendant.levier_sel2"
+     ],
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.disque_arret",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "pendant.corps_arret",
+      "pendant.tete_arret"
+     ],
+     "on": "pendant.disque_arret",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Monte le potentiomètre",
+   "note": "Retire son bouton et sa bague.\nCorps par l'arrière, cadran et bague devant.\nRemets le bouton, trait au milieu du cadran à mi-course.",
+   "moves": [
+    {
+     "add": "pendant.cadran",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.pot",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.bouton_pot",
+     "on": "pendant.pot",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Pose les inserts de la coque",
+   "note": "8 inserts M3 devant, 8 derrière.\nMême méthode : droit, sans forcer, au ras.",
+   "moves": [
+    {
+     "on": "pendant.coque",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.ins_av",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "pendant.ins_ar",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Pose les inserts des poignées",
+   "note": "4 inserts M4 par poignée, sur la face plate.",
+   "moves": [
+    {
+     "on": "pendant.poignee_d",
+     "up": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "pendant.ins_poignees[0]",
+      "pendant.ins_poignees[1]",
+      "pendant.ins_poignees[2]",
+      "pendant.ins_poignees[3]"
+     ],
+     "on": "pendant.poignee_d",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "on": "pendant.poignee_g",
+     "up": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "pendant.ins_poignees[4]",
+      "pendant.ins_poignees[5]",
+      "pendant.ins_poignees[6]",
+      "pendant.ins_poignees[7]"
+     ],
+     "on": "pendant.poignee_g",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Visse les poignées depuis l'intérieur",
+   "note": "Coque encore vide, 8 vis M4 × {pendant.vis_poignees.longueur / 1 mm}.\nCôté rond de la poignée vers la paume.",
+   "moves": [
+    {
+     "add": "pendant.poignee_d",
+     "on": "pendant.coque",
+     "from": "+x",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "pendant.vis_poignees[4]",
+      "pendant.vis_poignees[5]",
+      "pendant.vis_poignees[6]",
+      "pendant.vis_poignees[7]"
+     ],
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "slide": [
+      "60 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pendant.poignee_g",
+     "on": "pendant.coque",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "pendant.vis_poignees[0]",
+      "pendant.vis_poignees[1]",
+      "pendant.vis_poignees[2]",
+      "pendant.vis_poignees[3]"
+     ],
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "slide": [
+      "-60 mm",
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte le presse-étoupe",
+   "note": "Corps par l'extérieur, contre-écrou à l'intérieur.\nLaisse le chapeau desserré.",
+   "moves": [
+    {
+     "add": "pendant.presse_etoupe",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.342,
+      0.9397
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Pose la façade dans la coque",
+   "note": "Fais passer les câbles vers l'arrière.\nLa façade affleure tout autour.\n8 vis M3 × {pendant.vis_facade.longueur / 1 mm}, en croix.",
+   "moves": [
+    {
+     "add": "pendant.facade",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_facade",
+     "on": "pendant.facade",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte la glissière sur le couvercle",
+   "note": "6 écrous M4 dans leurs logements, un point de colle s'ils tombent.\nCôté étroit vers le bas du pendant.\n6 vis M4 × {pendant.vis_glissiere.longueur / 1 mm} depuis l'intérieur.",
+   "moves": [
+    {
+     "on": "pendant.glissiere",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.ecrous_glis",
+     "on": "pendant.glissiere",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "on": "pendant.couvercle",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.glissiere",
+     "on": "pendant.couvercle",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_glissiere",
+     "on": "pendant.couvercle",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fixe la carte sur le couvercle",
+   "note": "4 inserts M3 dans les plots.\nUSB de la WeAct vers l'encoche du câble.\n4 vis M3 × {pendant.vis_carte.longueur / 1 mm}.",
+   "moves": [
+    {
+     "add": "pendant.ins_carte",
+     "on": "pendant.couvercle",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "pendant.carte.carte",
+     "on": "pendant.couvercle",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_carte",
+     "on": "pendant.carte.carte",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Raccorde le 24 V et l'arrêt d'urgence",
+   "note": "Armoire hors tension.\nCâble 4 fils par le presse-étoupe, puis serre son chapeau.\n24 V et 0 V sur J1.\nLes 2 autres fils vont droit au contact NF de l'arrêt (21-22), jamais par la carte ni l'USB.\nDans l'armoire, relie-les à ta chaîne d'arrêt.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.8 mm",
+     "from": [
+      [
+       "pendant.presse_etoupe",
+       "-1.5 mm",
+       "-1.5 mm",
+       "-9 mm"
+      ],
+      [
+       "pendant.presse_etoupe",
+       "1.5 mm",
+       "-1.5 mm",
+       "-9 mm"
+      ]
+     ],
+     "via": [
+      [
+       "30.00 mm",
+       "25.53 mm",
+       "209.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.born",
+       "-2.54 mm",
+       "-5 mm",
+       "3 mm"
+      ],
+      [
+       "pendant.carte.born",
+       "2.54 mm",
+       "-5 mm",
+       "3 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": [
+      "white",
+      "yellow"
+     ],
+     "d": "1.8 mm",
+     "from": [
+      [
+       "pendant.presse_etoupe",
+       "-1.5 mm",
+       "1.5 mm",
+       "-9 mm"
+      ],
+      [
+       "pendant.presse_etoupe",
+       "1.5 mm",
+       "1.5 mm",
+       "-9 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.corps_arret",
+       "10 mm",
+       "14.5 mm",
+       "-51 mm"
+      ],
+      [
+       "pendant.corps_arret",
+       "10 mm",
+       "-14.5 mm",
+       "-51 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pose le câble USB et sa bride",
+   "note": "Passe la fiche par l'encoche et branche-la sur la WeAct.\nBride autour du câble, puis dans l'encoche.\nAttache chaque câble à son pont du couvercle : c'est lui qui prend les tractions.",
+   "moves": [
+    {
+     "add": "pendant.bride",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": "black",
+     "d": "4 mm",
+     "from": [
+      "pendant.bride",
+      0,
+      "100.2 mm",
+      "-46.4 mm"
+     ],
+     "via": [
+      [
+       "-98.00 mm",
+       "39.54 mm",
+       "212.91 mm"
+      ]
+     ],
+     "to": [
+      "pendant.carte.weact",
+      "-32 mm",
+      0,
+      "14.2 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Câble moteur, codeur et anneau LED",
+   "note": "Moteur sur J2, ordre libre.\nCodeur sur J3, broche à broche : VCC, CSN, CLK, DO, GND. Compte les positions, pas les fils.\nAnneau sur J7 : 5V, DIN, GND.",
+   "wires": [
+    {
+     "color": [
+      "yellow",
+      "red",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      "pendant.stator",
+      0,
+      "21.6 mm",
+      "1.5 mm"
+     ],
+     "via": [
+      [
+       "pendant.support",
+       0,
+       "22 mm",
+       "-11 mm"
+      ],
+      [
+       "pendant.support",
+       0,
+       "22 mm",
+       "-19 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.phases",
+       "-5.08 mm",
+       "-5 mm",
+       "3 mm"
+      ],
+      [
+       "pendant.carte.phases",
+       "5.08 mm",
+       "-5 mm",
+       "3 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "white",
+      "green",
+      "blue",
+      "black"
+     ],
+     "d": "0.8 mm",
+     "from": [
+      [
+       "pendant.capteur",
+       "-2.5 mm",
+       "-13 mm",
+       "-5.3 mm"
+      ],
+      [
+       "pendant.capteur",
+       "2.5 mm",
+       "-13 mm",
+       "-5.3 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-60.00 mm",
+       "17.75 mm",
+       "191.05 mm"
+      ],
+      [
+       "-25.00 mm",
+       "22.37 mm",
+       "197.88 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_codeur",
+       "-5.0 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_codeur",
+       "5.0 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "green",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      "pendant.anneau",
+      0,
+      "29.4 mm",
+      "-0.4 mm"
+     ],
+     "via": [
+      [
+       "pendant.support",
+       0,
+       "29.4 mm",
+       "-18 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_led",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_led",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Câble les deux écrans",
+   "note": "Écran rond sur J4, écran 2,8 pouces sur J5.\nSuis les noms imprimés, pas les couleurs.\nIsole les fils MISO et TP_ de l'écran 2,8 pouces : ils ne servent pas.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "blue",
+      "yellow",
+      "orange",
+      "green",
+      "white",
+      "purple"
+     ],
+     "d": "0.8 mm",
+     "from": [
+      [
+       "pendant.ecran_rond",
+       "-7 mm",
+       "-12.4 mm",
+       "-8 mm"
+      ],
+      [
+       "pendant.ecran_rond",
+       "7 mm",
+       "-12.4 mm",
+       "-8 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_rond",
+       "-8.75 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_rond",
+       "8.75 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black",
+      "blue",
+      "yellow",
+      "orange",
+      "green",
+      "white",
+      "purple"
+     ],
+     "d": "0.8 mm",
+     "from": [
+      [
+       "pendant.ecran_28",
+       "30.6 mm",
+       "-7 mm",
+       "-8.5 mm"
+      ],
+      [
+       "pendant.ecran_28",
+       "30.6 mm",
+       "7 mm",
+       "-8.5 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_lcd",
+       "-10 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_lcd",
+       "7.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Câble la molette et le potentiomètre",
+   "note": "Molette sur J6 : VCC, A, B, 0V.\nPotentiomètre sur J8 : borne flèche sur CURS, Z1 sur GND, Z2 sur 3V3.\nS'il va à l'envers, inverse Z1 et Z2.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "green",
+      "white",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.molette",
+       "11.7 mm",
+       0,
+       "-10 mm"
+      ],
+      [
+       "pendant.molette",
+       "-11.7 mm",
+       0,
+       "-10 mm"
+      ],
+      [
+       "pendant.molette",
+       "-3.9 mm",
+       0,
+       "-10 mm"
+      ],
+      [
+       "pendant.molette",
+       "3.9 mm",
+       0,
+       "-10 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_molette",
+       "-3.75 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_molette",
+       "3.75 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "yellow",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.pot",
+       "-8 mm",
+       "-7 mm",
+       "-46 mm"
+      ],
+      [
+       "pendant.pot",
+       "8 mm",
+       "-7 mm",
+       "-46 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_pot",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_pot",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Câble les boutons et sélecteurs",
+   "note": "CYCLE sur BP1, PAUSE sur BP2, ORIGINE sur BP3 : bloc vert, contact NO (13-14).\nAXE sur J9 : un contact NO pour X, un pour Z, commun au milieu. Y ne ferme rien.\nSÉL. 1 sur J10 et SÉL. 2 sur J11 : bloc vert sur ON, bloc rouge sur OFF, commun au milieu.",
+   "wires": [
+    {
+     "color": [
+      "blue",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_cycle",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_cycle",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-8.00 mm",
+       "16.63 mm",
+       "138.25 mm"
+      ],
+      [
+       "2.00 mm",
+       "13.64 mm",
+       "144.66 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_b1",
+       "-1.25 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_b1",
+       "1.25 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_pause",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_pause",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "12.00 mm",
+       "13.55 mm",
+       "141.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_b2",
+       "-1.25 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_b2",
+       "1.25 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_origine",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_origine",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "24.00 mm",
+       "13.55 mm",
+       "141.50 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_b3",
+       "-1.25 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_b3",
+       "1.25 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black",
+      "white"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_axe",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_axe",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_axe",
+       "10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-22.00 mm",
+       "7.47 mm",
+       "92.63 mm"
+      ],
+      [
+       "20.00 mm",
+       "21.92 mm",
+       "135.26 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_axe",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_axe",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black",
+      "white"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_sel1",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_sel1",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_sel1",
+       "10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "12.00 mm",
+       "7.47 mm",
+       "92.63 mm"
+      ],
+      [
+       "33.00 mm",
+       "20.97 mm",
+       "134.11 mm"
+      ],
+      [
+       "38.00 mm",
+       "11.59 mm",
+       "139.02 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_sel1",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_sel1",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black",
+      "white"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_sel2",
+       "-10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_sel2",
+       "-10 mm",
+       "-14.5 mm",
+       "-50 mm"
+      ],
+      [
+       "pendant.corps_sel2",
+       "10 mm",
+       "14.5 mm",
+       "-50 mm"
+      ]
+     ],
+     "via": [
+      [
+       "40.00 mm",
+       "7.47 mm",
+       "92.63 mm"
+      ],
+      [
+       "46.00 mm",
+       "21.92 mm",
+       "135.26 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_sel2",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_sel2",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Câble les quatre voyants 24 V",
+   "note": "Vérifie « 24 V » sur chaque bloc LED.\nJ15 : 24V sur la borne X1 de chaque bloc.\nV1 CYCLE, V2 PAUSE, V3 ORIGINE et V4 arrêt, sur les bornes X2.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "green"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_cycle",
+       0,
+       "12 mm",
+       "-48.5 mm"
+      ],
+      [
+       "pendant.corps_cycle",
+       0,
+       "-12 mm",
+       "-48.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-12.00 mm",
+       "15.09 mm",
+       "139.87 mm"
+      ],
+      [
+       "5.00 mm",
+       "12.78 mm",
+       "148.16 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_lampe",
+       "-5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_lampe",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "yellow"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_pause",
+       0,
+       "12 mm",
+       "-48.5 mm"
+      ],
+      [
+       "pendant.corps_pause",
+       0,
+       "-12 mm",
+       "-48.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "10.00 mm",
+       "11.67 mm",
+       "142.18 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_lampe",
+       "-2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_lampe",
+       0,
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "orange"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_origine",
+       0,
+       "12 mm",
+       "-48.5 mm"
+      ],
+      [
+       "pendant.corps_origine",
+       0,
+       "-12 mm",
+       "-48.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "32.00 mm",
+       "12.61 mm",
+       "141.84 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_lampe",
+       0,
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_lampe",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "white"
+     ],
+     "d": "1 mm",
+     "from": [
+      [
+       "pendant.corps_arret",
+       0,
+       "12 mm",
+       "-49.5 mm"
+      ],
+      [
+       "pendant.corps_arret",
+       0,
+       "-12 mm",
+       "-49.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "70.00 mm",
+       "29.37 mm",
+       "176.18 mm"
+      ]
+     ],
+     "to": [
+      [
+       "pendant.carte.j_lampe",
+       "2.5 mm",
+       0,
+       "7 mm"
+      ],
+      [
+       "pendant.carte.j_lampe",
+       "5.0 mm",
+       0,
+       "7 mm"
+      ]
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contrôle à l'ohmmètre, hors tension",
+   "note": "Entre 24 V et 0 V : pas de court-circuit.\nEntre 0 V et le châssis de chaque organe : rien.\nPaire de l'arrêt : 0 Ω au repos, ouverte une fois enfoncé.\nAucun fil de l'arrêt relié à la carte.",
+   "do": {
+    "tool": "multimetre",
+    "body": "pendant.carte.born",
+    "at": [
+     [
+      "-68.00 mm",
+      "18.97 mm",
+      "158.15 mm"
+     ],
+     [
+      "-68.00 mm",
+      "17.26 mm",
+      "153.45 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Flashe et essaie, couvercle ouvert",
+   "note": "Le firmware doit suivre le brochage de ce PCB : la molette, entre autres, a changé de broches.\nMets 24 V, branche l'USB.\nRefais la calibration du moteur.\nEssaie chaque bouton, la molette, les écrans et les LED, moteurs de la CN coupés.",
+   "do": "laptop"
+  },
+  {
+   "title": "Ferme le couvercle",
+   "note": "Range les fils loin de la lèvre et du moteur.\n8 vis M3 × {pendant.vis_couvercle.longueur / 1 mm}, en croix.\nS'il force, rouvre : un fil est pincé.",
+   "moves": [
+    {
+     "add": "pendant.couvercle",
+     "on": "pendant.coque",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "pendant.vis_couvercle",
+     "on": "pendant.couvercle",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fixe le berceau",
+   "note": "Sur une table par ses 4 trous du bas, ou au mur par ceux du dos.\n4 vis M6 avec rondelles, dans du solide.\nGarde {berceau.haut as length} libres au-dessus pour sortir le pendant.",
+   "moves": [
+    {
+     "on": "berceau",
+     "up": "+z"
+    }
+   ],
+   "do": {
+    "tool": "wrench",
+    "does": "fasten",
+    "on": "berceau.vis_table"
+   }
+  },
+  {
+   "title": "Pose le pendant et essaie l'arrêt",
+   "note": "Glisse-le vers le bas jusqu'à la butée.\nMoteurs coupés, enfonce l'arrêt : LinuxCNC doit passer en arrêt d'urgence.\nDéverrouille, puis débranche le câble : même résultat attendu.\nSinon, n'utilise pas la machine.",
+   "moves": [
+    {
+     "add": "pendant.glissiere",
+     "on": "berceau",
+     "from": [
+      0,
+      0.342,
+      0.9397
+     ],
+     "slide": [
+      "0 mm",
+      "34.2 mm",
+      "93.97 mm"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "WeAct STM32G474 (longue)" {
+  // 61.42 x 18.24, rows 15.24 apart, from the maker's drawing. Stands on female headers.
+  material "FR4" (density: 1850 kg/m3)
+  color "#1c1e20"
+  mass 14 g
+  bought
+  designation "WeAct STM32G474CEU6 Core Board (longue) + 2 barrettes femelles 1×24"
+  // Female headers soldered to the main board, and the module's own pins.
+  sketch barr_plan on xy { b = rect(61 mm, 2.5 mm, center: [0, 7.62 mm]) + rect(61 mm, 2.5 mm, center: [0, -7.62 mm]) }
+  barrettes = extrude(barr_plan, 11 mm)
+  color barrettes "#232629"
+  sketch carte_plan on xy(11 mm) { c = rect(61.42 mm, 18.24 mm, corner: 0.8 mm) }
+  carte = extrude(carte_plan, 1.6 mm)
+  color carte "#15181a"
+  sketch broches_plan on xy(12.6 mm) { p = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-29.21 mm, 7.62 mm], to: [29.21 mm, 7.62 mm], count: 24)) + repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-29.21 mm, -7.62 mm], to: [29.21 mm, -7.62 mm], count: 24)) }
+  broches = extrude(broches_plan, 1.4 mm)
+  color broches "#d9b65a"
+  sketch usb_plan on yz(-31.8 mm) { u = slot(from: [-2.9 mm, 14.2 mm], to: [2.9 mm, 14.2 mm], width: 3.2 mm) - slot(from: [-2.9 mm, 14.2 mm], to: [2.9 mm, 14.2 mm], width: 2.6 mm) }
+  usb = extrude(usb_plan, 7.4 mm)
+  color usb "#cfd3d6"
+  sketch puce_plan on xy(12.6 mm) { m = turn(rect(7 mm, 7 mm), 45 deg) }
+  puce = extrude(puce_plan, 0.9 mm)
+  color puce "#2b2e31"
+  sketch poussoirs_plan on xy(12.6 mm) { a = rect(3 mm, 4 mm, center: [-12.3 mm, 0]) + rect(4 mm, 3 mm, center: [14.6 mm, 3.4 mm]) + rect(4 mm, 3 mm, center: [14.6 mm, -3.4 mm]) }
+  poussoirs = extrude(poussoirs_plan, 1.6 mm)
+  color poussoirs "#c9cfe2"
+  sketch leds_plan on xy(12.6 mm) { a = rect(0.8 mm, 1.6 mm, center: [-21.4 mm, 3.2 mm]) + rect(0.8 mm, 1.6 mm, center: [-8.8 mm, 0]) }
+  leds = extrude(leds_plan, 0.6 mm)
+  color leds "#3f8fe0"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

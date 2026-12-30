@@ -1,0 +1,21 @@
+partdown 3
+part "Pilote TMC6300" {
+  // 15.24 x 20.32, rows 12.7 apart, from SparkFun's board file.
+  material "FR4" (density: 1850 kg/m3)
+  color "#b3231f"
+  mass 4 g
+  bought
+  designation "Carte TMC6300 (format SparkFun) + 2 barrettes femelles 1×8"
+  sketch barr_plan on xy { b = rect(2.5 mm, 20.3 mm, center: [6.35 mm, 0]) + rect(2.5 mm, 20.3 mm, center: [-6.35 mm, 0]) }
+  barrettes = extrude(barr_plan, 11 mm)
+  color barrettes "#232629"
+  sketch carte_plan on xy(11 mm) { c = rect(15.24 mm, 20.32 mm) }
+  carte = extrude(carte_plan, 1.6 mm)
+  sketch broches_plan on xy(12.6 mm) { p = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, 0], count: [2, 8], step: [12.7 mm, 2.54 mm])) }
+  broches = extrude(broches_plan, 1.4 mm)
+  color broches "#d9b65a"
+  sketch puce_plan on xy(12.6 mm) { m = rect(3 mm, 3 mm) + rect(3.2 mm, 1.6 mm, center: [-2.6 mm, -5 mm]) + rect(2 mm, 1.3 mm, center: [2.6 mm, 5 mm]) }
+  puce = extrude(puce_plan, 0.9 mm)
+  color puce "#1b1d1f"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

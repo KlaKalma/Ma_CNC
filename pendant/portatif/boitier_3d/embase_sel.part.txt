@@ -1,0 +1,30 @@
+partdown 3
+part "Embase, 1NO+1NC" {
+  // rough: XB4 family, 50 mm deep at most behind the face. To be measured on the real units.
+  material "Zinc and plastic" (density: 1900 kg/m3)
+  color "#aeb2b6"
+  mass 45 g
+  bought
+  designation ""
+  param ep = 4 mm in 1..6 mm "Épaisseur de la façade"
+  param arriere = 50 mm in 42..56 mm "Encombrement sous la face"
+  // Zinc collar that clamps the panel, with its two set screws.
+  sketch collier_plan on xy(-ep) { c = rect(30 mm, 34 mm, corner: 5 mm) }
+  collier = extrude(collier_plan, 10 mm, down: true)
+  sketch bloc_plan on xy(-ep - 9.5 mm) { b = rect(9.4 mm, 40 mm, center: [-10 mm, 0], corner: 1 mm) }
+  bloc_g = extrude(bloc_plan, arriere - ep - 9.5 mm, down: true)
+  sketch bloc2_plan on xy(-ep - 9.5 mm) { b = rect(9.4 mm, 40 mm, center: [10 mm, 0], corner: 1 mm) }
+  bloc_d = extrude(bloc2_plan, arriere - ep - 9.5 mm, down: true)
+  sketch led_plan on xy(-ep - 9.5 mm) { b = rect(9.4 mm, 36 mm, corner: 1 mm) }
+  bloc_led = extrude(led_plan, 7 mm, down: true)
+  alesage = hole(collier.start, at: [0, 0], d: 22 mm, depth: 9.2 mm)
+  sketch rainure_plan on xy(-ep) { r = rect(3.2 mm, 13 mm, center: [0, 6.3 mm]) }
+  rainure = cut(rainure_plan, depth: 9.2 mm)
+  vis_collier = hole(collier.front, at: [10 mm, -ep - 5 mm], d: 4 mm, depth: 4 mm)
+  // Screw terminals, reached from behind.
+  puits = hole(bloc_g.end + bloc_d.end, at: [[-10 mm, 14.5 mm], [-10 mm, -14.5 mm], [10 mm, 14.5 mm], [10 mm, -14.5 mm]], d: 6.6 mm, depth: 4 mm)
+  color bloc_g "#3d8f57"
+  color bloc_d "#b8383a"
+  color bloc_led "#3a3e42"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

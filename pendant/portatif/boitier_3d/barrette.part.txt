@@ -1,0 +1,19 @@
+partdown 3
+part "Barrette 2,54 mm" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#232629"
+  bought
+  designation "Barrette mâle 1×{broches}, 2,54 mm"
+  param broches: count = 3 in 2..8 "Broches"
+  param cavalier: count = 0 in 0..1 "Cavalier posé (1 = oui)"
+  let lg = broches * 2.54 mm
+  sketch base_plan on xy { b = rect(lg, 2.5 mm) }
+  base = extrude(base_plan, 2.5 mm)
+  sketch br_plan on xy(2 mm) { p = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-lg / 2 + 1.27 mm, 0], to: [lg / 2 - 1.27 mm, 0], count: broches)) }
+  br = extrude(br_plan, 6.5 mm)
+  color br "#d9b65a"
+  sketch cav_plan on xy(1 mm) { c = rect(4.9 mm, 2.4 mm, center: [-lg / 2 + 2.54 mm, 0]) }
+  cav = extrude(cav_plan, [0.5 mm, 7.1 mm][cavalier])
+  color cav "#2f62c4"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Registre d'entrées 74HC165" {
+  material "Epoxy" (density: 1900 kg/m3)
+  color "#26292c"
+  bought
+  designation "74HC165N, DIP-16, avec son support"
+  param broches: count = 16 in 16..16 "Broches"
+  let lg = broches / 2 * 2.54 mm
+  sketch support_plan on xy { s = rect(lg, 10.2 mm) }
+  support = extrude(support_plan, 4 mm)
+  color support "#1a1c1e"
+  sketch corps_plan on xy(4.4 mm) { c = rect(lg - 1 mm, 6.4 mm) - circle(d: 1.6 mm, center: [-lg / 2 + 0.5 mm, 0]) }
+  corps = extrude(corps_plan, 3.4 mm)
+  sketch pattes_plan on xy(4 mm) { p = repeat(rect(1.2 mm, 0.6 mm), at: row(from: [-lg / 2 + 1.27 mm, 3.7 mm], to: [lg / 2 - 1.27 mm, 3.7 mm], count: broches / 2)) + repeat(rect(1.2 mm, 0.6 mm), at: row(from: [-lg / 2 + 1.27 mm, -3.7 mm], to: [lg / 2 - 1.27 mm, -3.7 mm], count: broches / 2)) + rect(lg - 2 mm, 5 mm) }
+  pattes = extrude(pattes_plan, 2 mm)
+  color pattes "#cfd3d6"
+  sketch marque_plan on corps.end { t = text("74HC165N", height: 1.7 mm, font: bold, at: [0, -0.8 mm], align: center) }
+  marque = extrude(marque_plan, 0.04 mm)
+  color marque "#d9d9d4"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

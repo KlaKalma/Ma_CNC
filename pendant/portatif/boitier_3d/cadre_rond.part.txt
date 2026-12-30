@@ -1,0 +1,20 @@
+partdown 3
+part "Cadre de l'écran rond" {
+  // why: grips the board by its edge, since the maker's mounting holes aren't known.
+  material "PETG"
+  color "#3b4045"
+  made by print(walls: 3, infill: 40%)
+  sketch plan on xy(-6.4 mm) { c = circle(d: 41.5 mm) + rect(44 mm, 20.6 mm, corner: 3 mm) + slot(from: [-26.2 mm, 0], to: [26.2 mm, 0], width: 8 mm) }
+  corps = extrude(plan, 6.2 mm)
+  sketch log_plan on xy(-0.2 mm) { c = circle(d: 38.1 mm) + rect(41.2 mm, 18.4 mm, corner: 2.4 mm) }
+  logement = cut(log_plan, depth: 3.2 mm)
+  sketch jour_plan on xy { c = circle(d: 33 mm) + rect(21 mm, 9 mm, center: [0, -12.5 mm], corner: 1 mm) }
+  jour = cut(jour_plan)
+  // The bosses of the face plate land in these two steps.
+  sketch pas_plan on xy(-0.2 mm) { c = circle(d: 8.6 mm, center: [-26.2 mm, 0]) + circle(d: 8.6 mm, center: [26.2 mm, 0]) }
+  pas = cut(pas_plan, depth: 4.1 mm)
+  vis = hole(corps.start, at: [[-26.2 mm, 0], [26.2 mm, 0]], d: 3.4 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_vis = axis(vis, at: corps.start)
+  frame print_bed = place(corps.start, at: [0, 0])
+}

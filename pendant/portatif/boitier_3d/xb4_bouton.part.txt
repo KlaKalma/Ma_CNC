@@ -1,0 +1,19 @@
+partdown 3
+part "Tête de bouton Ø22" {
+  // rough: outside sizes of the XB4 family. Clones differ by a few mm.
+  material "Zinc and plastic" (density: 1900 kg/m3)
+  color "#b9bdc1"
+  mass 40 g
+  bought
+  designation "Bouton-poussoir XB4 Ø22 lumineux, LED 24 V, 1NO"
+  param ep = 4 mm in 1..6 mm "Épaisseur serrée"
+  // Chrome bezel in front, barrel through the panel.
+  sketch lunette_plan on xz { p = polygon([[0, 0], [14.5 mm, 0], [14.5 mm, 2 mm], [13 mm, 3.6 mm], [10.9 mm, 3.6 mm], [10.9 mm, 2.8 mm], [0, 2.8 mm]]) }
+  lunette = revolve(lunette_plan, axis: y)
+  sketch fut_plan on xy { c = circle(d: 21.8 mm) + rect(2.8 mm, 11.8 mm, center: [0, 5.9 mm]) }
+  fut = extrude(fut_plan, ep + 9 mm, down: true)
+  sketch poche_plan on xy(5 mm) { c = circle(d: 20.9 mm) }
+  poche = cut(poche_plan, depth: 8.4 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tete = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

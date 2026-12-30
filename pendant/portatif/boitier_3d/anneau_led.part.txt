@@ -1,0 +1,17 @@
+partdown 3
+part "Anneau 24 LED" {
+  // Usual 24-LED ring: 65.6 outside, 52.3 inside.
+  material "FR4" (density: 1850 kg/m3)
+  color "#202326"
+  bought
+  designation "Anneau 24 LED WS2812B, Ø65,6 / 52,3 mm"
+  sketch plan on xy { a = circle(d: 65.6 mm) - circle(d: 52.3 mm) }
+  carte = extrude(plan, 1.6 mm)
+  sketch led_plan on xy(1.6 mm) { l = spin(rect(5 mm, 5 mm, center: [29.4 mm, 0], corner: 0.3 mm), count: 24) }
+  leds = extrude(led_plan, 1.5 mm)
+  color leds "#f4f3ee"
+  sketch oeil_plan on xy(3.1 mm) { l = spin(circle(d: 3.4 mm, center: [29.4 mm, 0]), count: 24) }
+  yeux = extrude(oeil_plan, 0.05 mm)
+  color yeux "#ffb27a"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

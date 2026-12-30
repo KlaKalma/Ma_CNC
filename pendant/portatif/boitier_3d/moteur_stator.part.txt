@@ -1,0 +1,20 @@
+partdown 3
+part "Stator du moteur 2804" {
+  // Sizes from the maker's drawing; the windings are simplified.
+  material "6061-T6"
+  color "#33363a"
+  mass 21 g
+  bought
+  designation "Moteur gimbal 2804, 7 paires de pôles"
+  sketch base_plan on xy { b = circle(d: 34.5 mm) - circle(d: 12.4 mm) }
+  base = extrude(base_plan, 3.8 mm)
+  coin = chamfer(edges(base.start, base.side(b.rim), convex), 0.5 mm)
+  vis = hole(base.start, at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg), thread: "M2.5", depth: 3.4 mm)
+  sketch noyau_plan on xy(3.8 mm) { n = circle(d: 14 mm) - circle(d: 12.4 mm) + spin(rect(8 mm, 3 mm, center: [10 mm, 0]), count: 12) - circle(d: 12.4 mm) }
+  noyau = extrude(noyau_plan, 7 mm)
+  color noyau "#b4652f"
+  sketch fils_plan on xy(0.6 mm) { f = rect(5 mm, 5 mm, center: [0, 18.4 mm]) }
+  fils = extrude(fils_plan, 1.8 mm)
+  color fils "#7a2220"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Bouton haptique" {
+  material "PETG"
+  color "#dcdad3"
+  made by print(walls: 4, infill: 40%)
+  or made by turn then drill, material "6061-T6"
+  param d = 48 mm in 44..50 mm "Diamètre"
+  param haut = 16 mm in 12..24 mm "Hauteur au-dessus de la façade"
+  param z_rotor = 5.5 mm in 4..7 mm "Dessus du rotor"
+  sketch plan on xy(0.8 mm) { c = circle(d: d) - spin(circle(d: 3.4 mm, center: [d / 2 + 0.9 mm, 0]), count: 36) }
+  corps = extrude(plan, haut - 0.8 mm)
+  dessus = chamfer(edges(corps.end, corps.sides), 1 mm)
+  logement = hole(corps.start, at: [0, 0], d: 36.6 mm, depth: z_rotor - 0.8 mm)
+  creux = hole(corps.end, at: [0, 0], d: 34.3 mm, depth: 3 mm)
+  // Four M2.5 screws into the rotor, 3 mm of thread at most.
+  vis = hole(creux.floor, at: ring(center: [0, 0], d: 16 mm, count: 4), d: 2.8 mm, counterbore_d: 5.2 mm, counterbore_depth: haut - 3 mm - z_rotor - 2.6 mm)
+  frame siege = place(origin: [0, 0, z_rotor], z: [0, 0, 1])
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_vis = axis(vis, at: vis.counterbore_floor)
+  frame print_bed = place(corps.end, at: [0, 0])
+}

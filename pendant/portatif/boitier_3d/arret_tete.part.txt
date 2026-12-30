@@ -1,0 +1,17 @@
+partdown 3
+part "Champignon d'arrêt" {
+  // rough: usual Ø40 lit mushroom, its height estimated.
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#d0211f"
+  bought
+  designation ""
+  sketch profil on xz { p = path([0, 1 mm], line([9.6 mm, 1 mm]), line([9.6 mm, 13 mm]), line([19 mm, 14.5 mm]), line([20 mm, 16.5 mm]), line([20 mm, 20.5 mm]), arc([13.5 mm, 26.4 mm], radius: 7 mm, way: ccw), arc([0, 28 mm], radius: 60 mm, way: ccw)) }
+  tete = revolve(profil, axis: y)
+  // Arrows: turn to release.
+  sketch fleches_plan on xy(28.4 mm) {
+    a = spin(stroke([10.8 mm, 0], arc([5.4000 mm, 9.3531 mm], radius: 10.8 mm, way: ccw), width: 1.8 mm) + polygon([[3.2 mm, 10.7 mm], [7.4 mm, 12.6 mm], [5 mm, 6.8 mm]]), count: 3)
+  }
+  fleches = cut(fleches_plan, depth: 1.7 mm)
+  color fleches "#f7f4ee"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

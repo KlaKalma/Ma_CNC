@@ -1,0 +1,10 @@
+partdown 3
+part "Écrou M4" {
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#d2d5d8"
+  bought
+  designation "ISO 4032 M4"
+  sketch p on xy { e = ngon(6, across: 7 mm) - circle(d: 4.1 mm) }
+  ecrou = extrude(p, 3.2 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
