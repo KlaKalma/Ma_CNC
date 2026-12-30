@@ -48,9 +48,9 @@ for n in range(2,7):   # connecteurs XH chinois : pas 2,54 mm, trou 1,1 mm (acce
     s+=rect("F.Fab",a,-2.35,c,3.4,0.1)+rect("F.CrtYd",a-.2,-2.75,c+.2,3.8,0.05)+rect("F.SilkS",a-.1,-2.45,c+.1,3.5,0.12)+line("F.SilkS",a+.8,2.75,c-.8,2.75,0.12)+line("F.SilkS",a+.8,-0.2,a+.8,2.75,0.12)+line("F.SilkS",c-.8,-0.2,c-.8,2.75,0.12)+line("F.SilkS",a-.4,-2.75,a+.9,-2.75,0.12)+line("F.SilkS",a-.4,-2.75,a-.4,-1.4,0.12)+MOD(K3+f"Connector_JST.3dshapes/JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical.wrl")+")\n"
     open(f"pendant.pretty/XH_2.54_1x{n:02d}.kicad_mod","w").write(s)
 # ---- projet : classes de nets et regles
-PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK","SR_DOUT","LV_SER","LV_CLK","LV_RCK","H_LED","H_SER","H_CLK","H_RCK"]; AR=["AU_A","AU_B"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","VOY6","VOY7","VOY_AU","JOG_VCC"]
+PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK","SR_CLK_M","SR_DOUT","LV_SER","LV_CLK","LV_RCK","H_LED","H_SER","H_CLK","H_RCK"]; AR=["AU_A","AU_B"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK_M","ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","VOY6","VOY7","VOY_AU","JOG_VCC"]
 def cls(n,w,c,v,d): return {"bus_width":12,"clearance":c,"diff_pair_gap":0.25,"diff_pair_via_gap":0.25,"diff_pair_width":0.2,"line_style":0,"microvia_diameter":0.3,"microvia_drill":0.1,"name":n,"pcb_color":"rgba(0, 0, 0, 0.000)","schematic_color":"rgba(0, 0, 0, 0.000)","track_width":w,"via_diameter":v,"via_drill":d,"wire_width":6}
-pro={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":0.2,"min_via_diameter":0.6,"min_through_hole_diameter":0.3,"min_hole_to_hole":0.25,"min_copper_edge_clearance":0.4,"min_silk_clearance":0.0,"min_text_height":0.7,"min_text_thickness":0.08,"min_resolved_spokes":1}}},
+pro={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":0.2,"min_via_diameter":0.6,"min_through_hole_diameter":0.3,"min_hole_to_hole":0.25,"min_copper_edge_clearance":0.4,"min_silk_clearance":0.0,"min_text_height":0.8,"min_text_thickness":0.08,"min_resolved_spokes":1}}},
  "meta":{"filename":"pendant.kicad_pro","version":1},
  "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4),cls("Moteur",1.2,0.3,1.2,0.6),cls("Hachage",0.3,0.26,0.8,0.4),cls("Rapide",0.3,0.26,0.8,0.4),cls("Analogique",0.3,0.26,0.8,0.4),cls("Codeurs",0.3,0.26,0.8,0.4),cls("Arret",1.2,0.3,1.2,0.6)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
  "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]+[{"netclass":k,"pattern":n} for k,l in(("Moteur",MO),("Hachage",HA),("Rapide",RA),("Analogique",AN),("Codeurs",CO),("Arret",AR)) for n in l]}}
@@ -63,6 +63,9 @@ open("pendant.kicad_dru","w").write("""(version 1)
 (rule "Moteur loin du codeur et de l'analogique"
   (constraint clearance (min 0.5mm))
   (condition "A.NetClass == 'Moteur' && (B.NetClass == 'Codeurs' || B.NetClass == 'Analogique') && B.NetName != '*/SENSE'"))
+(rule "Boucle d'arret : AU A loin de AU B"
+  (constraint clearance (min 1.5mm))
+  (condition "A.NetName == '/Alimentation et arret/AU_A' && B.NetName == '/Alimentation et arret/AU_B'"))
 (rule "Boucle d'arret : piste large"
   (constraint track_width (min 1.0mm))
   (condition "A.NetClass == 'Arret'"))
@@ -105,6 +108,8 @@ for ref,d in C.items():
         n=d["nets"].get(p.GetNumber())
         if n: p.SetNet(net(n))
     f.Value().SetVisible(False)
+    for g_ in f.GraphicalItems():
+        if g_.GetClass()=='MGRAPHIC' and g_.GetLayer()==pcbnew.F_SilkS and 0<g_.GetWidth()<MM(.15): g_.SetWidth(MM(.15))
     r=f.Reference(); r.SetTextSize(VECTOR2I(MM(0.8),MM(0.8))); r.SetTextThickness(MM(0.13))
     if ref.startswith("TP"): r.SetVisible(False)
 b.BuildListOfNets()
@@ -118,6 +123,11 @@ seg(R,0,W-R,0);seg(W,R,W,H-R);seg(W-R,H,R,H);seg(0,H-R,0,R)
 arc(0,R,k,k,R,0);arc(W-R,0,W-k,k,W,R);arc(W,H-R,W-k,H-k,W-R,H);arc(R,H,k,H-k,0,H-R)
 for i,(x,y) in enumerate(HOLES):
     f=pcbnew.FootprintLoad(LIB+"MountingHole.pretty","MountingHole_3.2mm_M3"); f.SetFPIDAsString("pendant:MountingHole_3.2mm_M3"); f.SetReference(f"H{i+1}"); f.SetValue("M3"); b.Add(f); f.SetPosition(P(x,y)); f.Reference().SetVisible(False); f.Value().SetVisible(False)
+for i,(x,y) in enumerate(HOLES):   # pas de cuivre sous la tete des vis
+    z=pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False); z.SetZoneName(f"VIS_H{i+1}")
+    l=pcbnew.LSET(); [l.AddLayer(q) for q in(pcbnew.F_Cu,pcbnew.In1_Cu,pcbnew.In2_Cu,pcbnew.B_Cu)]; z.SetLayerSet(l); o=z.Outline(); o.NewOutline()
+    for k_ in range(24): o.Append(MM(OX+x+3.4*math.cos(k_*math.pi/12)),MM(OY+y+3.4*math.sin(k_*math.pi/12)))
+    b.Add(z)
 # 4 couches : signaux / masse / 5 V et 24 V / signaux
 b.SetCopperLayerCount(4); b.SetLayerType(pcbnew.In1_Cu,pcbnew.LT_POWER); b.SetLayerType(pcbnew.In2_Cu,pcbnew.LT_POWER)
 FULL=((0.5,0.5),(W-0.5,0.5),(W-0.5,H-0.5),(0.5,H-0.5))

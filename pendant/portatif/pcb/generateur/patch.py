@@ -76,7 +76,7 @@ def route(net):
         if len(G)<2: return
         A=G[0]; Bs=set().union(*G[1:]); d0=min(math.hypot(a[0]-c[0],a[1]-c[1]) for a in list(A)[:400] for c in list(Bs)[:4000]); best=None
         for w in LW.get(net,(.3,)):
-            r=cherche(net,w,.3 if w>.35 else .26,A,Bs)
+            r=cherche(net,w,.3 if w>.35 else .28,A,Bs)
             if r and (not best or r[0]<best[1][0]*.5): best=(w,r)
             if best and best[1][0]<2*d0+100: break
         if not best: print("pas de chemin",net); return

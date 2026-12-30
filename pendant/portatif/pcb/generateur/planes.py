@@ -2,7 +2,7 @@ import pcbnew,collections,math,sys
 b=pcbnew.LoadBoard(sys.argv[1]); mm=pcbnew.ToMM
 A=167*89
 Z={}
-for z in b.Zones():
+for z in [q_ for q_ in b.Zones() if not q_.GetIsRuleArea()]:
     p=z.GetFilledPolysList(z.GetLayer()); Z.setdefault((b.GetLayerName(z.GetLayer()),z.GetNetname()),p); print(b.GetLayerName(z.GetLayer()),z.GetNetname(),"morceaux",p.OutlineCount(),"aire %.0f mm2 = %.0f %%"%(p.Area()/1e12,100*p.Area()/1e12/A))
 c=collections.Counter(); L=collections.Counter(); hors=collections.Counter(); nv=0; split=set()
 g=Z[("In1.Cu","GND")]; p5=Z[("In2.Cu","+5V")]; p24=Z[("In2.Cu","+24V")]

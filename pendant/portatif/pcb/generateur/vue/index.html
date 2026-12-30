@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte du pendant en couleurs</title>
+<meta name="claude:search" content="Plan coloré du circuit imprimé d'un pendant CNC, sur ses 4 couches. On choisit une fonction (24 V, moteur, codeur, écrans, boutons, arrêt d'urgence) pour n'éclairer que ses pistes, et on affiche les couches empilées, éclatées ou une par une. Dessiné comme un plan de métro : une couleur par fonction sur une carte blanche.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9edea,#15191b);--ink:light-dark(#14191c,#eef1ef);--soft:light-dark(#4b565c,#aab4b8);--pan:light-dark(#fff,#20262a);--line:light-dark(#c3cac8,#3b454a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 48px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+p{margin:0;max-width:68ch}
+button{font:600 15px/1.2 Overpass,"Segoe UI",sans-serif;color:var(--ink);background:var(--pan);border:1.5px solid var(--line);border-radius:22px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid #0a5be0;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>La carte du pendant, couche par couche</h1>
+<p>Une couleur = une fonction. Choisis une fonction pour n'éclairer que ses pistes, et touche un composant pour savoir à quoi il sert.</p>
+
+<style>
+.barre{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.boite{background:light-dark(#f7f9f8,#dfe5e2);border-radius:14px;overflow:auto;padding:14px}
+.scene{position:relative;width:calc(100%*var(--z,1));aspect-ratio:172/94;transition:padding .5s}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .5s,opacity .3s}
+.fond{fill:#fff;stroke:#1c2226;stroke-width:.35}
+.piste{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.plan,.via,.past{fill:currentColor}.trou circle{fill:#fff}
+.nomc{display:none}
+.nc{color:#c5cacd}
+.c rect{fill:transparent;stroke:#1c2226;stroke-width:.2;cursor:pointer}
+.c text{font-family:Overpass,sans-serif;font-weight:700;fill:#1c2226;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:.7;stroke-linejoin:round}
+.c.sel rect{stroke-width:.9;fill:#ffe60055}
+.f,.c{transition:opacity .25s}
+/* empile */
+.vue-pile .fond{fill:none;stroke:none}.vue-pile #l4 .fond{fill:#fff;stroke:#1c2226}
+.vue-pile .plan{opacity:.07}.vue-pile #l3 .plan{opacity:.16}.vue-pile #l4 .piste{opacity:.55}.vue-pile #l2,.vue-pile .gnd .plan{opacity:.0}
+/* une seule couche */
+.vue-l1 .scene svg,.vue-l2 .scene svg,.vue-l3 .scene svg,.vue-l4 .scene svg{opacity:0;pointer-events:none}
+.vue-l1 #l1,.vue-l2 #l2,.vue-l3 #l3,.vue-l4 #l4{opacity:1!important}
+.vue-l1 #comp,.vue-l2 #comp,.vue-l3 #comp,.vue-l4 #comp{opacity:.8!important;pointer-events:auto!important}
+.vue-l1 .plan,.vue-l4 .plan{opacity:.22}.vue-l2 .plan{opacity:.45}.vue-l3 .plan{opacity:.6}
+/* eclate */
+.vue-ecl .scene{aspect-ratio:auto;height:calc(var(--w)*.875)}
+.vue-ecl .scene svg{height:auto;aspect-ratio:172/94;inset:auto;left:0;top:calc(var(--w)*-.14)}
+.vue-ecl .fond{fill:#fffffff0}
+.vue-ecl .plan{opacity:.3}.vue-ecl #l3 .plan{opacity:.6}.vue-ecl #l2 .plan{opacity:.5}
+.vue-ecl #comp{display:none}
+.vue-ecl #l1{transform:translateY(calc(var(--w)*0)) scale(.86) matrix(1,0,-.42,.5,0,0)}
+.vue-ecl #l2{transform:translateY(calc(var(--w)*.205)) scale(.86) matrix(1,0,-.42,.5,0,0)}
+.vue-ecl #l3{transform:translateY(calc(var(--w)*.41)) scale(.86) matrix(1,0,-.42,.5,0,0)}
+.vue-ecl #l4{transform:translateY(calc(var(--w)*.615)) scale(.86) matrix(1,0,-.42,.5,0,0)}
+.etq{display:none;position:absolute;left:0;color:#14191c;font-size:15px;line-height:1.15;font-weight:600;width:21%}.etq b{display:block;font-size:clamp(24px,4vw,44px);line-height:1;font-weight:800}.vue-ecl .etq{display:block}
+@media(max-width:600px){.etq{font-size:13px}}
+/* fonction choisie */
+.filtre .f{opacity:.06}.filtre .f.on{opacity:1}.filtre .c{opacity:.16}.filtre .c.on{opacity:1}
+.filtre.vue-pile .f.on .plan{opacity:.28}.filtre.vue-pile .gnd.on .plan{opacity:.16}.filtre.vue-pile #l2{opacity:1}
+.duo{display:grid;gap:14px;margin-top:14px}
+.info{min-height:7.5em}
+.info h2{font-size:22px;line-height:1.15;margin:0 0 6px;font-weight:800;display:flex;gap:10px;align-items:center}
+.info h2 i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--k,var(--ink))}
+.info p+p{margin-top:8px;color:var(--soft)}
+#fonctions{display:flex;flex-wrap:wrap;gap:8px}
+#fonctions button{display:flex;align-items:center;gap:9px;padding-left:9px}
+#fonctions i{width:26px;height:26px;border-radius:50%;background:var(--k);flex:none}
+@media(min-width:900px){.duo{grid-template-columns:3fr 2fr;gap:32px}}
+</style>
+<div class="barre" id="couches" role="group" aria-label="Couches"></div>
+<div class="boite" id="boite" tabindex="0" aria-label="Plan de la carte"><div class="scene" id="scene"><p id="attente" style="color:#14191c;padding:24px">Chargement du plan…</p></div></div>
+<div class="barre" style="margin-bottom:0"><button id="moins">Dézoomer</button><button id="plus">Zoomer</button></div>
+<div class="duo">
+<div id="fonctions" role="group" aria-label="Fonctions"></div>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+
+<style>
+.bas{margin-top:34px;border-top:6px solid var(--ink);padding-top:18px}
+.bas h2{font-size:24px;line-height:1.1;margin:0 0 12px;font-weight:800}
+.bas ol{list-style:none;margin:0;padding:0;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.bas li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.bas b{font-size:40px;line-height:1;font-weight:800}
+.bas small{display:block;font-size:15px;color:var(--soft)}
+</style>
+<section class="bas">
+<h2>À quoi sert chaque couche</h2>
+<ol>
+<li><b>1</b><span>Dessus<small>Composants et une partie des pistes. La masse remplit tout le vide entre elles.</small></span></li>
+<li><b>2</b><span>Masse<small>Une plaque de cuivre presque pleine. Chaque signal a son retour juste en dessous, ce qui limite les parasites.</small></span></li>
+<li><b>3</b><span>Alimentations<small>Deux grandes surfaces, 5 V et 24 V, à la place de longues pistes. Le coin en bas à gauche, sous l'arrêt d'urgence, est de la masse.</small></span></li>
+<li><b>4</b><span>Dessous<small>L'autre moitié des pistes, et encore de la masse. Ici elle est vue par transparence, depuis le dessus.</small></span></li>
+</ol>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), B=document.body;
+const F=[
+["v24","24 V","#8a4b1f","Il arrive de l'armoire par J1, traverse le fusible FU1 et la diode D1, puis alimente deux choses : le convertisseur PS1 et les voyants (J15 et J27)."],
+["v5","5 V","#f08a00","PS1 le fabrique à partir du 24 V. Il alimente le moteur, l'anneau LED et la molette. Il passe par D3 pour alimenter la STM32 et le grand écran."],
+["v33","3,3 V","#d9b400","Il a deux sources. La carte STM32 alimente les puces des boutons et le codeur. U7 alimente l'écran rond."],
+["gnd","Masse","#8b949a","C'est le retour commun de tout le courant. Elle occupe la couche 2 entière et le vide des couches 1 et 4."],
+["au","Arrêt d'urgence","#e00b0b","Le courant entre par J1, traverse le bouton branché sur J20 et ressort par J1. Il n'y a ni puce ni USB sur ce trajet. R13, R14 et R15 lisent l'état de la boucle, seulement pour l'afficher."],
+["mot","Moteur haptique","#7a2bc4","La STM32 envoie six commandes au TMC6300 (U2). Il découpe le 5 V vers les trois fils du moteur, sur J2. SENSE et DIAG reviennent vers la STM32 : le courant et les défauts."],
+["cod","Codeur du moteur","#00a3b8","Trois fils vers J3. La STM32 y lit l'angle du moteur 50 000 fois par seconde. Rien d'autre ne partage ces pistes, pour ne jamais faire attendre le moteur."],
+["ecr","Écrans","#0a5be0","Les deux écrans partagent l'horloge et les données. Chacun a son fil CS, qui lui dit quand écouter."],
+["btn","Boutons et pavé","#0f8f49","Un bouton appuyé relie son entrée à la masse. Quatre puces 74HC165 (U3, U4, U8, U9) lisent toutes les entrées en même temps, puis les envoient à la STM32 l'une après l'autre sur un seul fil."],
+["lum","Voyants et LED","#e5368a","U5 passe les signaux de 3,3 V à 5 V. U6 relie un voyant à la masse pour l'allumer. L'anneau LED reçoit toutes ses couleurs par un seul fil, sur J7."],
+["mol","Molette et potentiomètre","#7f9200","La molette envoie deux signaux décalés, A et B, que la STM32 compte sans aide du programme. Le potentiomètre donne une tension de 0 à 3,3 V."],
+["lien","2e STM32","#4d5a63","Deux fils vers J17, gardés pour ajouter une deuxième STM32 plus tard."]];
+const L=[["pile","Empilées"],["ecl","4 couches éclatées"],["l1","1 Dessus"],["l2","2 Masse"],["l3","3 Alims"],["l4","4 Dessous"]];
+const st=document.createElement('style'); st.textContent=F.map(f=>`.${f[0]}{color:${f[2]}}`).join(''); document.head.append(st);
+$('couches').innerHTML=L.map(l=>`<button id="v-${l[0]}" data-v="${l[0]}">${l[1]}</button>`).join('');
+$('fonctions').innerHTML=F.map(f=>`<button id="f-${f[0]}" data-f="${f[0]}" style="--k:${f[2]}"><i></i>${f[1]}</button>`).join('')+'<button id="f-tout" data-f="">Tout afficher</button>';
+let vue='pile',fo='',z=1;
+const info=(t,a,b,k)=>{const h=document.createElement('h2'),i=document.createElement('i');i.style.setProperty('--k',k||'currentColor');h.append(i,t);const p=[a,b].filter(Boolean).map(x=>{const e=document.createElement('p');e.textContent=x;return e});$('info').replaceChildren(h,...p)};
+const taille=()=>$('scene').style.setProperty('--w',$('scene').clientWidth+'px');
+const maj=()=>{
+  B.className='vue-'+vue+(fo?' filtre':'');
+  document.querySelectorAll('#couches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vue));
+  document.querySelectorAll('#fonctions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fo));
+  document.querySelectorAll('.f').forEach(e=>e.classList.toggle('on',e.classList.contains(fo)));
+  document.querySelectorAll('.c').forEach(e=>{e.classList.toggle('on',e.dataset.f.split(' ').includes(fo));e.classList.remove('sel')});
+  $('boite').style.setProperty('--z',z); taille();
+  const f=F.find(x=>x[0]===fo);
+  if(f) info(f[1],f[3],'',f[2]); else info('Toute la carte','La STM32, au centre, commande tout. Le 24 V entre en bas à gauche, les écrans et la molette se branchent en haut, les boutons en bas, les voyants à droite.');
+};
+$('couches').onclick=e=>{const b=e.target.closest('button');if(b){vue=b.dataset.v;maj()}};
+$('fonctions').onclick=e=>{const b=e.target.closest('button');if(b){fo=b.dataset.f===fo?'':b.dataset.f;maj()}};
+$('plus').onclick=()=>{z=Math.min(4,z*1.5);maj()}; $('moins').onclick=()=>{z=Math.max(1,z/1.5);maj()};
+$('scene').onclick=e=>{const c=e.target.closest('.c');if(!c)return;document.querySelectorAll('.c.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');const d=c.dataset,g=F.find(f=>f[0]===d.f.split(' ')[0]);info(d.r+(d.v?' : '+d.v:''),d.d,'',d.r==='U1'?'':g&&g[2])};
+new ResizeObserver(taille).observe($('boite'));
+maj();
+fetch('carte.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(s=>{
+  $('scene').innerHTML=['l4','l3','l2','l1','comp'].map(k=>`<svg id="${k}" viewBox="-2 -2 172 94" role="img" aria-label="${k}">${s[k]}</svg>`).join('')+[['1','Dessus'],['2','Masse'],['3','5 V et 24 V'],['4','Dessous']].map((e,i)=>`<div class="etq" style="top:calc(var(--w)*${(i?.04:.012)+i*.205})"><b>${e[0]}</b>${e[1]}</div>`).join(''); maj();
+}).catch(()=>{$('attente').textContent="Le plan n'a pas pu être chargé. Recharge la page."});
+}
+</script>
+</body>
+</html>

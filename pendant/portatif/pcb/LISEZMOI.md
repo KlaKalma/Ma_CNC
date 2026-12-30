@@ -1,12 +1,17 @@
-# PCB du pendant CNC, v1.5 (30/12/2026)
+# PCB du pendant CNC, v1.6 (30/12/2026)
 
 Carte 168 x 90 mm, 4 couches (signaux, masse, 5 V et 24 V, signaux), composants traversants uniquement. Trous M3 a 5 mm des bords.
 
-## Changements de la v1.5
-- Vrai projet KiCad : schema en 9 feuilles, chaque composant de la carte lie a son symbole, bibliotheques incluses, modeles 3D, empilage JLCPCB 4 couches et regles de conception.
-- Boutons et voyants passent par USART2 en mode synchrone avec DMA : le processeur ne genere plus l'horloge lui-meme.
-- La WeAct est decalee de 22 mm : la fiche USB-C a la place de passer.
-- Le moteur, le codeur, les ecrans, la molette, les LED et la liaison UART4 gardent leurs broches.
+## Changements de la v1.6
+Corrections tirees du controle de la v1.5. Le brochage de la STM32 ne change pas.
+- Boucle d'arret : la piste AU B passe plus loin des pastilles AU A (0,36 mm avant). Une regle impose 1,5 mm entre les deux.
+- C3 passe de 470 a 100 uF : 570 uF en tout sur le 5 V. Le convertisseur R-78B5.0-2.0 en accepte 820 au plus.
+- U6 (voyants) est efface tout seul a la mise sous tension par R20 et C51, pendant environ 0,1 s.
+- R21, R22 et R23 (10k vers GND) gardent l'anneau LED et les voyants stables pendant que la STM32 demarre.
+- R24 et R25 (47 ohms) amortissent les deux horloges rapides, celle du codeur et celle des registres.
+- C52 double le condensateur de sortie du regulateur des ecrans.
+- L'horloge du codeur ne longe plus le bord de la carte, et il n'y a plus de cuivre sous la tete des vis.
+- Traits et textes de la carte epaissis : 0,15 mm et 0,8 mm au moins.
 
 ## Regles de conception (dans `pendant.kicad_pro` et `pendant.kicad_dru`)
 | Classe | Piste | Ecart |
@@ -15,7 +20,7 @@ Carte 168 x 90 mm, 4 couches (signaux, masse, 5 V et 24 V, signaux), composants 
 | Alimentations 3,3 V et 5 V MCU | 0,6 mm | 0,22 mm |
 | 24 V, 5 V, moteur, boucle d'arret | 1,2 mm | 0,25 a 0,3 mm |
 
-En plus : boucle d'arret a 1,5 mm au moins du 24 V (mesure : 2,17), moteur a 0,5 mm au moins du codeur et de l'analogique, anneau de cuivre 0,15 mm au moins, trous espaces de 0,4 mm au moins, cuivre a 0,4 mm du bord au moins.
+En plus : boucle d'arret a 1,5 mm au moins du 24 V (mesure : 2,17), AU A a 1,5 mm au moins de AU B (mesure : 2,01), moteur a 0,5 mm au moins du codeur et de l'analogique, anneau de cuivre 0,15 mm au moins, trous espaces de 0,4 mm au moins, cuivre a 0,4 mm du bord au moins.
 
 ## Points de test
 Pastilles de 2,5 mm avec un trou de 1,2 mm pour caler la pointe du multimetre. Quatre points GND avec un trou de 2,2 mm, ou la pointe noire tient seule. Les cinq tensions sont en ligne au-dessus de U9, avec la valeur attendue imprimee dessous.
@@ -24,10 +29,12 @@ Pastilles de 2,5 mm avec un trou de 1,2 mm pour caler la pointe du multimetre. Q
 - `pendant.kicad_pro`, `pendant.kicad_sch` et ses 8 feuilles, `pendant.kicad_pcb`, `pendant.kicad_dru` (regles), `pendant.pretty`, `pendant.kicad_sym`, `3d/` : projet KiCad complet. Ouvrir `pendant.kicad_pro` avec KiCad 7 ou plus recent. EasyEDA Pro peut aussi l'importer (Fichier > Importer > KiCad), mais il faut alors recontroler les plans et les regles.
 - `gerbers/` : Gerbers et percage pour JLCPCB (a zipper seuls pour la commande).
 - `pendant_schema.pdf`, `gabarit_echelle_1.pdf`, `nomenclature.csv`.
+- `carte_couleurs.html` (double-clic), `carte_couleurs.png` et `carte_4_couches.png` : la carte avec une couleur par fonction, couche par couche.
 
 ## Avant de commander
-1. Imprimer `gabarit_echelle_1.pdf` a 100 % et y poser la carte WeAct, le module TMC6300, un connecteur XH et un bornier. L'empreinte TMC6300 vient des fichiers SparkFun ; un module compatible peut differer.
+1. Imprimer `gabarit_echelle_1.pdf` a 100 % et y poser la carte WeAct, le module TMC6300, un connecteur XH et un bornier. Prendre le module TMC6300 de SparkFun (ROB-21867). La carte TMC6300-BOB de Trinamic a un autre brochage et ne va pas.
 2. Verifier que le module TMC6300 se monte composants vers le haut, VIO en haut a gauche.
+3. Mesurer l'epaisseur des condensateurs ceramiques : 2,9 mm au plus, sinon ils se touchent sur la rangee des boutons.
 
 ## Connecteurs
 | Repere | Fonction | Broches |
@@ -72,6 +79,7 @@ Sur les connecteurs XH du bas de la carte, la broche 1 est a droite. Les noms so
 - La STM32 et l'USB ne sont pas dans la boucle : la couper ne depend ni du firmware, ni du Pi, ni du cordon USB.
 - La carte lit seulement l'etat de la boucle, par R13 (10k), R14 (1k) et R15 (330R), pour l'afficher a l'ecran. Elle prend environ 2 mA a 24 V.
 - Cablage prevu : l'armoire envoie +24 V sur AU A et recupere le retour sur AU B, avec le meme 0 V que l'alimentation du pendant. Avec une autre tension, la boucle marche pareil mais l'affichage de l'etat devient faux.
+- La carte lit la boucle avant le fil de retour AU B : si ce fil est coupe dans le cable, la machine s'arrete, mais l'ecran affiche encore une boucle fermee.
 - Le voyant du bouton d'arret se branche sur J15 (24V et VA).
 - Le retour AU B n'arrete rien tant qu'il n'est pas branche sur quelque chose qui coupe la machine et que LinuxCNC ne le lit pas (voir le README du dossier).
 
@@ -82,8 +90,10 @@ Cable rond, souple (multibrin) et blinde, utilise comme simple cable 8 fils, fic
 |---|---|
 | Orange | orange = +24 V, blanc-orange = 0 V |
 | Bleue | pareil, en parallele de la paire orange |
-| Verte | AU A et AU B (boucle d'arret) |
-| Marron | libre, isoler les deux fils |
+| Verte | vert = AU A, blanc-vert = 0 V |
+| Marron | marron = AU B, blanc-marron = 0 V |
+
+AU A et AU B sont dans deux paires separees, chacune avec un fil a 0 V. Si le cable est ecrase, le fil AU a donc plus de chances de toucher le 0 V, ce qui ouvre la boucle, que de toucher l'autre fil AU, ce qui cacherait l'arret. Relier les fils blanc-vert et blanc-marron au 0 V cote armoire seulement ; les isoler cote pendant.
 
 Embouts sertis sur chaque fil. Blindage a la terre cote armoire seulement. Controler chaque fil a l'ohmmetre avant de brancher. Pas de cable plat (fils trop fins).
 
@@ -91,7 +101,7 @@ Embouts sertis sur chaque fil. Blindage a la terre cote armoire seulement. Contr
 Toutes les resistances, tous les condensateurs et les 1N5819 sont dans le kit 1500 pieces ; les valeurs ont ete choisies pour cela et sont imprimees sur la carte.
 - Les 10 condensateurs de 47 nF du kit sont tous utilises. Il faut 11 condensateurs de 100 nF (10 dans le kit) et 24 de 22 nF (10 dans le kit) : prendre un sachet de chaque.
 - Condensateurs ceramiques : pas de 2,54 mm (le plus courant pour ces kits, non confirme sur le tien). Presenter un condensateur sur le gabarit avant de commander. Ils n'ont pas de sens.
-- Condensateurs chimiques C1 a C4 : patte longue (+) dans la pastille carree, cote marque +. La bande claire du boitier est le moins, cote plein du cercle imprime. Monte a l'envers sur le 24 V, C1 peut eclater.
+- Condensateurs chimiques C1 a C4, C51 et C52 : patte longue (+) dans la pastille carree, cote marque +. La bande claire du boitier est le moins, cote plein du cercle imprime. Monte a l'envers sur le 24 V, C1 peut eclater.
 - Diodes : l'anneau du composant cote K.
 - Les 22 nF servent dans cet ordre : C27 a C40 (BP3 a BP6, F1 a F6, lignes du pave), puis C41 a C50, qui ne servent que pour les entrees libres.
 
@@ -155,7 +165,16 @@ USART2 en maitre synchrone, 8 bits, CPOL = 0, CPHA = 0, dernier coup d'horloge a
 
 Contact ferme = 0, sauf AU : 1 = boucle fermee et sous tension, 0 = arret enfonce ou boucle sans tension.
 
-Voyants : ils sont dans le 5e octet envoye, dans l'ordre V7, VA, V6, V5, V4, V3, V2, V1. Bit a 1 = voyant allume. Envoyer des zeros au demarrage, sinon l'etat des voyants est quelconque.
+Voyants : ils sont dans le 5e octet envoye, dans l'ordre V7, VA, V6, V5, V4, V3, V2, V1. Bit a 1 = voyant allume. U6 est efface a la mise sous tension ; envoyer quand meme des zeros au demarrage.
+
+### Details a respecter dans le firmware
+- TIM4 compte sur 16 bits : additionner des differences signees de 16 bits, pas la valeur brute.
+- B6 et B7 sans rappel interne (GPIO_NOPULL), et 5,0 V au plus sur B6. Si la molette a des sorties actives (push-pull), mettre JP2 sur 3V3.
+- C6 : le garder a 0 pendant 1 us au moins. B5 en vitesse lente, B3 en vitesse moyenne.
+- C13 : 3 mA au plus. Elle sert de sortie a drain ouvert pour le pave.
+- Pave : ignorer la lecture si trois touches ou plus sont enfoncees, car une touche fantome peut apparaitre.
+- Essayer chaque bouton un par un au premier demarrage : un decalage d'un bit est possible selon le reglage de l'USART. Ensuite, essayer 4 Mbit/s.
+- Sur la WeAct, laisser le pont a souder SB1 ouvert. Sur le grand ecran, laisser J1 ouvert.
 
 ## Pour ne jamais freiner le moteur et le codeur
 | Fonction | Peripherique | Temps processeur |
@@ -172,7 +191,7 @@ Voyants : ils sont dans le 5e octet envoye, dans l'ordre V7, VA, V6, V5, V4, V3,
 Toutes les autres interruptions doivent avoir une priorite plus basse que celle du moteur, et aucune ne doit la masquer.
 
 ## Premiere mise sous tension
-0. Mettre des lunettes (un condensateur a l'envers peut eclater). Prevoir un fusible 1 A temporise sur le +24 V cote armoire : FU1 ne protege pas le cable.
+0. Mettre des lunettes (un condensateur a l'envers peut eclater). Controler le + et le - du 24 V au multimetre avant de brancher l'USB. Prevoir un fusible 1 A temporise sur le +24 V cote armoire : FU1 ne protege pas le cable.
 1. Sans WeAct, TMC6300 ni ecrans : amener 24 V avec une alim limitee a 200 mA. Mesurer +24V, puis +5V (5,0 V), puis 5V MCU (environ 4,7 V), puis 3V3 LCD (3,3 V).
 2. Couper, mettre la WeAct, verifier 3V3. Puis le TMC6300 et le moteur, puis les ecrans.
 3. JP1 reste ouvert en usage normal. Ferme, il alimente tout par l'USB, pour des essais sans 24 V et a courant moteur reduit.
@@ -181,6 +200,7 @@ Toutes les autres interruptions doivent avoir une priorite plus basse que celle 
 ## Limites
 - Voyants : 24 V regule. Le TPIC6C595 supporte 33 V et 100 mA par sortie au maximum.
 - Si seule l'USB est branchee, le 5 V de U5 est absent : R16 a R19 (1 k) limitent alors le courant qui entre par ses entrees. Ne pas les remplacer par des fils.
-- Rien n'a ete fabrique ni essaye. Verifie par calcul : controle DRC de KiCad 7 (0 defaut, 0 piste manquante), regles du `.kicad_dru` mesurees a part, et concordance schema/carte (467 broches, 0 ecart). Le controle ERC du schema n'a pas ete fait : le lancer dans KiCad (Inspection > Controle des regles electriques).
+- Rien n'a ete fabrique ni essaye. Verifie par calcul : controle DRC de KiCad 7 (0 defaut, 0 piste manquante), regles du `.kicad_dru` mesurees a part, et concordance schema/carte (500 broches, 0 ecart).
+- La v1.5 est passee au DRC de KiCad 10.0.9 le 30/12/2026 : 0 defaut, 0 piste manquante, 171 avertissements d'etiquettes, corriges dans la v1.6. La v1.6 reste a repasser dans KiCad 10, avec l'ERC du schema (cocher Erreurs et Avertissements avant d'enregistrer le rapport, sinon il est toujours vide).
 - Des petits composants sont volontairement places sous la carte WeAct, qui est surelevee par ses barrettes femelles. Les coucher si besoin : il reste environ 11 mm.
 - L'anneau de 24 LED peut depasser 1 A en blanc plein : limiter a environ 0,3 A dans le firmware.

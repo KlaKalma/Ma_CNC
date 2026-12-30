@@ -1,7 +1,7 @@
 """Moteur de dessin : feuilles hierarchiques KiCad 7, fils, etiquettes, jonctions."""
 import uuid,math,sys,re
 sys.path.insert(0,"/home/claude/pcb"); from sx import *; from design import C
-U=lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL,"pendant-cnc/"+s)); ROOT=U("root"); REV="1.5"; DATE="2026-12-30"
+U=lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL,"pendant-cnc/"+s)); ROOT=U("root"); REV="1.6"; DATE="2026-12-30"
 esc=lambda s: s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')
 r2=lambda v:('%.2f'%v).rstrip('0').rstrip('.') if '.' in '%.2f'%v else '%.2f'%v
 def eff(s=1.27,j="",h=False,b=False,c=None): return f'(effects (font (size {s} {s}){" bold" if b else ""}{" (color %s)"%c if c else ""}){" (justify "+j+")" if j else ""}{" hide" if h else ""})'

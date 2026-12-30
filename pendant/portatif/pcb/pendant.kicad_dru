@@ -6,6 +6,9 @@
 (rule "Moteur loin du codeur et de l'analogique"
   (constraint clearance (min 0.5mm))
   (condition "A.NetClass == 'Moteur' && (B.NetClass == 'Codeurs' || B.NetClass == 'Analogique') && B.NetName != '*/SENSE'"))
+(rule "Boucle d'arret : AU A loin de AU B"
+  (constraint clearance (min 1.5mm))
+  (condition "A.NetName == '/Alimentation et arret/AU_A' && B.NetName == '/Alimentation et arret/AU_B'"))
 (rule "Boucle d'arret : piste large"
   (constraint track_width (min 1.0mm))
   (condition "A.NetClass == 'Arret'"))

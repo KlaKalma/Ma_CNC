@@ -20,15 +20,15 @@ haut=["GND","3V3","VB","C13","NR","A0","A1","A2","A3","A4","A5","A6","A7","C4","
 WN={i+1:n for i,n in enumerate(bas+haut)}
 MAP={"GND":"GND","5V":"+5V_MCU","3V3":"+3V3",
  "A8":"UH","B13":"UL","A9":"VH","B14":"VL","A10":"WH","B15":"WL","B12":"DIAG","B11":"SENSE_ADC",
- "B3":"ENC_CLK","B4":"ENC_DO","B10":"ENC_CSN",
+ "B3":"ENC_CLK_M","B4":"ENC_DO","B10":"ENC_CSN",
  "A5":"SPI_SCK","A7":"SPI_MOSI","A4":"LCD1_CS","B0":"LCD_DC","B1":"LCD_RST","A6":"LCD_BL","C4":"LCD2_CS","B2":"CL_C2",
  "B6":"JOG_A","B7":"JOG_B","A3":"POT_ADC",
- "B5":"SR_CLK","C6":"SR_LOAD","A15":"SR_DATA","C10":"LIEN_TX","C11":"LIEN_RX",
+ "B5":"SR_CLK_M","C6":"SR_LOAD","A15":"SR_DATA","C10":"LIEN_TX","C11":"LIEN_RX",
  "A0":"LED_3V3","A2":"SR_DOUT","A1":"CL_C1","B9":"CL_C3","C13":"CL_C4"}
 add("U1","WeAct STM32G474CEU6",("pendant","WeAct_STM32G474_Long"),DX,22,0,{p:MAP[n] for p,n in WN.items() if n in MAP and p not in (45,46)},"Carte WeAct STM32G474 longue, sur 2 barrettes femelles 1x24",WN,mpn="WeAct STM32G474CEU6 Long V1.0")
 # --- TMC6300
 TN={1:"VIO",2:"UL",3:"UH",4:"VL",5:"VH",6:"WL",7:"WH",8:"VCP",9:"GND",10:"DIAG",11:"SEN",12:"W",13:"V",14:"U",15:"GND",16:"VIN"}
-add("U2","TMC6300 (module SparkFun)",("pendant","TMC6300_SparkFun"),23.5,43,0,{1:"+3V3",2:"UL",3:"UH",4:"VL",5:"VH",6:"WL",7:"WH",9:"GND",10:"DIAG",11:"SENSE",12:"MOT_W",13:"MOT_V",14:"MOT_U",15:"GND",16:"+5V"},"Driver moteur 3 phases, 2 a 11 V MAX, sur barrettes femelles 1x8",TN,mpn="ROB-21867 ou compatible")
+add("U2","TMC6300 (module SparkFun)",("pendant","TMC6300_SparkFun"),23.5,43,0,{1:"+3V3",2:"UL",3:"UH",4:"VL",5:"VH",6:"WL",7:"WH",9:"GND",10:"DIAG",11:"SENSE",12:"MOT_W",13:"MOT_V",14:"MOT_U",15:"GND",16:"+5V"},"Driver moteur 3 phases, 2 a 11 V MAX, sur barrettes femelles 1x8",TN,mpn="ROB-21867 (brochage SparkFun obligatoire)")
 # --- Registres 74HC165
 SN={1:"/PL",2:"CP",3:"D4",4:"D5",5:"D6",6:"D7",7:"/Q7",8:"GND",9:"Q7",10:"DS",11:"D0",12:"D1",13:"D2",14:"D3",15:"/CE",16:"VCC"}
 def sr(ref,x,y,ds,q,ins):
@@ -45,7 +45,7 @@ sr("U9",XG[3],57.5,"GND","CHAINE3",GR[3])
 add("U5","74HCT367N",("Package_DIP","DIP-16_W7.62mm_Socket"),86,30.4,90,{1:"GND",2:"H_LED",3:"LED_5V",4:"H_SER",5:"LV_SER",6:"H_CLK",7:"LV_CLK",8:"GND",9:"LV_RCK",10:"H_RCK",12:"GND",14:"GND",15:"GND",16:"+5V"},"3,3 V vers 5 V : anneau LED et registre des voyants",
     {1:"/OE1",2:"A1",3:"Y1",4:"A2",5:"Y2",6:"A3",7:"Y3",8:"GND",9:"Y4",10:"A4",11:"Y5",12:"A5",13:"Y6",14:"A6",15:"/OE2",16:"VCC"},mpn="CD74HCT367E ou CD74HCT365E (DIP-16)")
 # --- TPIC6C595 : registre + 8 sorties de puissance pour les voyants, 16 broches
-add("U6","TPIC6C595N",("Package_DIP","DIP-16_W7.62mm_Socket"),143.5,14.4,0,{1:"+5V",2:"LV_SER",3:"VOY1",4:"VOY2",5:"VOY3",6:"VOY4",7:"+5V",8:"GND",10:"LV_RCK",11:"VOY5",12:"VOY6",13:"VOY_AU",14:"VOY7",15:"LV_CLK",16:"GND"},"Commande des voyants 24 V (registre serie + 8 sorties 100 mA, 33 V max)",
+add("U6","TPIC6C595N",("Package_DIP","DIP-16_W7.62mm_Socket"),143.5,14.4,0,{1:"+5V",2:"LV_SER",3:"VOY1",4:"VOY2",5:"VOY3",6:"VOY4",7:"LV_CLR",8:"GND",10:"LV_RCK",11:"VOY5",12:"VOY6",13:"VOY_AU",14:"VOY7",15:"LV_CLK",16:"GND"},"Commande des voyants 24 V (registre serie + 8 sorties 100 mA, 33 V max)",
     {1:"VCC",2:"SER",3:"D0",4:"D1",5:"D2",6:"D3",7:"/CLR",8:"/G",9:"SEROUT",10:"RCK",11:"D4",12:"D5",13:"D6",14:"D7",15:"SRCK",16:"GND"},mpn="TPIC6C595N (DIP-16)")
 # --- Alimentation
 add("PS1","R-78B5.0-2.0",("Converter_DCDC","Converter_DCDC_RECOM_R-78B-2.0_THT"),41.5,71.0,0,{1:"+24V",2:"GND",3:"+5V"},"Convertisseur 24 V vers 5 V, 2 A",{1:"VIN",2:"GND",3:"VOUT"},mpn="RECOM R-78B5.0-2.0")
@@ -56,7 +56,7 @@ add("D2","P6KE30A",("Diode_THT","D_DO-15_P10.16mm_Horizontal"),17.5,60.7,0,{1:"+
 add("D3","1N5819",DIO,41.5,34.4,0,{2:"+5V",1:"+5V_MCU"},"Separe le 5 V moteur du 5 V de la carte",{1:"K",2:"A"},mpn="1N5819")
 add("C1","100uF 50V",("Capacitor_THT","CP_Radial_D8.0mm_P3.50mm"),33.5,62,0,{1:"+24V",2:"GND"},"Reservoir 24 V",mpn="100 uF 50 V radial, diam. 8, pas 3,5")
 add("C2","470uF 50V",("Capacitor_THT","CP_Radial_D10.0mm_P5.00mm"),4,54.8,0,{1:"+5V",2:"GND"},"Reservoir 5 V du moteur",mpn="470 uF 50 V radial, diam. 10, pas 5")
-add("C3","470uF 50V",("Capacitor_THT","CP_Radial_D10.0mm_P5.00mm"),121,31,0,{1:"+5V",2:"GND"},"Reservoir 5 V de l'anneau LED",mpn="470 uF 50 V radial, diam. 10, pas 5")
+add("C3","100uF 50V",("Capacitor_THT","CP_Radial_D8.0mm_P3.50mm"),121.8,31,0,{1:"+5V",2:"GND"},"Reservoir 5 V de l'anneau LED (820 uF au plus en tout sur le 5 V)",mpn="100 uF 50 V radial, diam. 8, pas 3,5")
 add("C4","10uF 50V",("Capacitor_THT","CP_Radial_D5.0mm_P2.00mm"),70.0,41.45,0,{1:"+3V3_LCD",2:"GND"},"Sortie du 3,3 V ecrans",mpn="10 uF 50 V radial, diam. 5, pas 2")
 def c(ref,x,y,rot,a,desc,val="100nF"): add(ref,val,CAP,x,y,rot,{1:a,2:"GND"},desc,mpn=val+" 50 V ceramique, pas 2,54 mm")
 c("C5",76.8,36.4,0,"+5V_MCU","Entree du 3,3 V ecrans")
@@ -91,6 +91,14 @@ r("R19","1k",106.6,35.1,0,"SR_LOAD","H_RCK","Protection entree U5")
 r("R13","10k",18,73.2,0,"AU_B","AU_LU","Lecture de l'arret : pont diviseur, haut")
 r("R14","1k",18,70.1,0,"AU_M","AU_LU","Lecture de l'arret : pont diviseur, bas")
 r("R15","330R",18,67.1,0,"AU_M","GND","Lecture de l'arret : pont diviseur, bas")
+r("R20","10k",129.6,35.6,0,"+5V","LV_CLR","Effacement de U6 a la mise sous tension")
+add("C51","10uF 50V",("Capacitor_THT","CP_Radial_D5.0mm_P2.00mm"),137.0,20.6,0,{1:"LV_CLR",2:"GND"},"Effacement de U6 a la mise sous tension",mpn="10 uF 50 V radial, diam. 5, pas 2")
+add("C52","10uF 50V",("Capacitor_THT","CP_Radial_D5.0mm_P2.00mm"),83.5,41.0,0,{1:"+3V3_LCD",2:"GND"},"Sortie du 3,3 V ecrans, en renfort de C4",mpn="10 uF 50 V radial, diam. 5, pas 2")
+r("R21","10k",48.6,18.0,0,"LED_3V3","GND","Anneau LED eteint pendant le demarrage")
+r("R22","10k",48.6,21.1,0,"SR_DOUT","GND","Voyants stables pendant le demarrage")
+r("R23","10k",48.6,24.2,0,"SR_CLK","GND","Voyants stables pendant le demarrage")
+r("R24","47R",76.0,16.9,270,"ENC_CLK","ENC_CLK_M","Serie horloge du codeur, cote STM32")
+r("R25","47R",79.5,16.9,270,"SR_CLK","SR_CLK_M","Serie horloge des registres, cote STM32")
 add("C15","1nF",CAP,33.66,16.84,0,{1:"SENSE_ADC",2:"GND"},"Filtre courant moteur",mpn="1nF 50 V ceramique, pas 2,54 mm")
 c("C19",XG[3],46.0,0,"+3V3","Decouplage U9")
 c("C18",140.2,14.4,180,"+5V","Decouplage U6","47nF")

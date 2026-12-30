@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-30T14:23:18+01:00"
+    "CreationDate": "2026-12-30T16:24:08+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "pendant",
       "GUID": "70656e64-616e-4742-9e6b-696361645f70",
-      "Revision": "1.5"
+      "Revision": "1.6"
     },
     "Size": {
       "X": 168.1,
@@ -24,8 +24,8 @@
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.2,
-      "PadToTrack": 0.2,
+      "PadToPad": 0.22,
+      "PadToTrack": 0.22,
       "TrackToTrack": 0.22,
       "MinLineWidth": 0.3,
       "TrackToRegion": 0.32,
@@ -33,8 +33,8 @@
     },
     {
       "Layers": "Inner",
-      "PadToPad": 0.2,
-      "PadToTrack": 0.2,
+      "PadToPad": 0.22,
+      "PadToTrack": 0.22,
       "TrackToTrack": 0.22,
       "TrackToRegion": 0.32,
       "RegionToRegion": 0.32

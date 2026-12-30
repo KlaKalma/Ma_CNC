@@ -114,7 +114,7 @@
         "min_microvia_drill": 0.09999999999999999,
         "min_resolved_spokes": 1,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.7,
+        "min_text_height": 0.7999999999999999,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.19999999999999998,
@@ -490,6 +490,10 @@
       },
       {
         "netclass": "Rapide",
+        "pattern": "/STM32G474/SR_CLK_M"
+      },
+      {
+        "netclass": "Rapide",
         "pattern": "SR_DOUT"
       },
       {
@@ -535,6 +539,10 @@
       {
         "netclass": "Analogique",
         "pattern": "SENSE_ADC"
+      },
+      {
+        "netclass": "Codeurs",
+        "pattern": "/STM32G474/ENC_CLK_M"
       },
       {
         "netclass": "Codeurs",

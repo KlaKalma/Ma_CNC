@@ -78,11 +78,18 @@ for k in M.P["U1"]:
     elif n=="GND": M.stub("U1",k,2.54,k="p")
     elif n=="+5V_MCU" and k=="4": p3,p4=M.at("U1",3),M.at("U1",4); M.wire(p4,(p4[0]-7.62,p4[1]),(p4[0]-7.62,p3[1]))
     elif n in("+5V_MCU","+3V3"): M.stub("U1",k,7.62,k="p")
+    elif n.endswith("_M"): M.stub("U1",k,7.62,k="l")
     else: M.stub("U1",k,7.62,k="g",sh="output" if n in outs else "input")
 for t_,k,sd in (("MOTEUR : TIM1, 25 kHz","A8",0),("CODEUR : SPI3, seul sur ce bus","B3",0),("ECRANS : SPI1 + DMA","A5",0),("BOUTONS ET VOYANTS : USART2 synchrone + DMA","B5",1),("PAVE : COLONNES","A1",1),("MOLETTE, POT, LED : TIM4, ADC1, TIM2 + DMA","B6",1),("LIAISON VERS UNE 2e STM32 : UART4","C10",1)):
     x,y=M.at("U1",num[k][0]); M.text(t_,x-62 if sd==0 else x+27,y-3.3,1.5,True,"0 70 140 1")
+M.zone("RESISTANCES SERIE DES DEUX HORLOGES",287.02,30.48,406.4,83.82)
+for i,(r_,glo) in enumerate((("R24","ENC_CLK"),("R25","SR_CLK"))):
+    yy=g(50.8+17.78*i); res(M,r_,g(345.44),yy); M.wire(M.at(r_,2),(g(365.76),yy)); M.label(C[r_]["nets"]["2"],g(365.76),yy,1,0); M.wire(M.at(r_,1),(g(325.12),yy)); M.label(glo,g(325.12),yy,-1,0,"g","output")
+M.zone("RAPPELS A 0 PENDANT LE DEMARRAGE",12.7,190.5,137.16,241.3)
+for i,(r_,glo) in enumerate((("R21","LED_3V3"),("R22","SR_DOUT"),("R23","SR_CLK"))):
+    xx=g(48.26+33.02*i); res(M,r_,xx,g(220.98),False); M.stub(r_,2,2.54,k="p"); a_=M.at(r_,1); M.wire(a_,(xx,g(210.82))); M.label(glo,xx,g(210.82),-1,0,"g","input")
 conn(M,"J17",g(368.3),cy+g(15.24),side="g")
-for p in C["J17"]["nets"]: M.stub("J17",p,{"1":7.62,"2":17.78,"3":12.7}.get(p,7.62),k="p" if C["J17"]["nets"][p] in("+5V","+3V3","GND") else "g",sh="bidirectional")
+for p in C["J17"]["nets"]: M.stub("J17",p,{"1":7.62,"2":17.78,"3":27.94}.get(p,7.62),k="p" if C["J17"]["nets"][p] in("+5V","+3V3","GND") else "g",sh="bidirectional")
 M.text("Regle suivie : la boucle du moteur tourne dans l'interruption TIM1 a 50 kHz (une toutes les 20 us), en priorite 0.\nTout le reste passe par des peripheriques materiels avec DMA, ou par le programme principal, que cette interruption peut couper a tout moment.\nLe codeur MT6701 est seul sur SPI3 : aucun autre composant ne peut occuper son bus.",15.24,254.0,1.9)
 # ============ 3 moteur
 B=Sheet("Moteur et codeur","moteur.kicad_sch","Moteur haptique 2804 (TMC6300) et codeur MT6701")
@@ -118,9 +125,11 @@ def ecran(j1,j2,x,y,cap_,rs,titre,note,rail):
                 r_=rs[n]; xr+=g(12.7); res(E_,r_,xr-g(12.7),py); assert C[r_]["nets"]["1"]==n
                 E_.wire((px,py),E_.at(r_,1)); E_.wire(E_.at(r_,2),(xl,py)); E_.label(n,x+g(27.94),py,1,0); E_.label(C[r_]["nets"]["2"],xl,py,1,0,"g","input")
             else: E_.wire((px,py),(xl,py)); E_.label(n,xl,py,1,0,"g","input")
-    cap(E_,cap_,x+g(139.7),y+g(5.08)); E_.stub(cap_,1,1.27,k="p"); E_.text(note,x+g(165.1),y+g(20.32),1.7)
+    cap(E_,cap_,x+g(139.7),y+g(5.08)); E_.stub(cap_,1,1.27,k="p")
+    if rail=="+3V3_LCD": cap(E_,"C52",x+g(154.94),y+g(5.08),lib="C_Polarized"); E_.stub("C52",1,1.27,k="p")
+    E_.text(note,x+g(175.26),y+g(20.32),1.7)
 ecran("J5","J25",g(40.64),g(60.96),"C10",{"LCD2_MOSI":"R3","LCD2_SCK":"R2"},"GRAND ECRAN : 4 pouces, 480 x 320, ST7796S","J5 = broches 1 a 5 du module, J25 = broches 6 a 8, dans le meme ordre.\nLaisser les broches 9 a 14 du module en l'air.\nLe module a son propre regulateur : il recoit du 5 V.\nBL : luminosite reglee par TIM3 (PWM).","+5V_MCU")
-ecran("J4","J26",g(40.64),g(177.8),"C11",{"LCD1_MOSI":"R5","LCD1_SCK":"R4"},"ECRAN ROND : 1,28 pouce, 240 x 240, GC9A01","Les 7 fils passent dans le moteur. Cabler par nom :\nSDA sur MOSI, SCL sur SCK. Pas de broche BL.\nLes deux ecrans partagent SPI1, DC et RST.\nChacun a son CS : un seul est actif a la fois.\nR2 a R5 (47 ohms) amortissent les fronts dans les cables.","+3V3_LCD")
+ecran("J4","J26",g(40.64),g(177.8),"C11",{"LCD1_MOSI":"R5","LCD1_SCK":"R4"},"ECRAN ROND : 1,28 pouce, 240 x 240, GC9A01","Les 7 fils passent dans le moteur. Cabler par nom :\nSDA sur MOSI, SCL sur SCK. Pas de broche BL.\nLes deux ecrans partagent SPI1, DC et RST.\nChacun a son CS : un seul est actif a la fois.\nR2 a R5 (47 ohms) amortissent les fronts dans les cables.\nC4 et C52 stabilisent le regulateur U7.","+3V3_LCD")
 for i,n in enumerate(("SPI_SCK","SPI_MOSI")): tp(E_,tpr[n],g(330.2+33.02*i),g(45.72))
 # ============ 5 et 6 entrees
 from design import GR
@@ -170,7 +179,9 @@ cap(V,"C3",g(256.54),g(109.22),lib="C_Polarized"); V.stub("C3",1,1.27,k="p"); tp
 V.text("U5 remonte a 5 V les signaux de la STM32, que l'anneau LED et le TPIC6C595 exigent.\nR16 a R19 limitent le courant dans U5 quand seule l'USB est branchee.\nC3 : reserve pour les appels de courant des LED.",287.02,119.38,1.7)
 V.zone("COMMANDE DES VOYANTS 24 V",12.7,139.7,406.4,248.92); ux,uy=g(127.0),g(190.5); V.part("U6","TPIC6C595",ux,uy,rp=(ux-10.16,uy-17.6,0,"left"),vp=(ux+3,uy+21.0,0,"left"))
 for p in(2,15,10): V.stub("U6",p,10.16)
-V.stub("U6",7,25.4,k="p"); V.stub("U6",8,2.54,k="p"); V.stub("U6",1,1.27,k="p"); V.stub("U6",16,1.27,k="p"); V.nc("U6",9)
+px,py=V.at("U6",7); xk=g(px-33.02); V.wire((px,py),(xk,py)); V.label("LV_CLR",g(px-20.32),py,1,0)
+res(V,"R20",xk,py-g(8.89),False); V.wire(V.at("R20",2),(xk,py)); V.stub("R20",1,1.27,k="p"); cap(V,"C51",xk,py+g(8.89),lib="C_Polarized"); V.wire(V.at("C51",1),(xk,py))
+V.stub("U6",8,2.54,k="p"); V.stub("U6",1,1.27,k="p"); V.stub("U6",16,1.27,k="p"); V.nc("U6",9)
 for p in(3,4,5,6,11,12,13,14): V.stub("U6",p,10.16)
 cap(V,"C18",g(60.96),g(213.36)); V.stub("C18",1,1.27,k="p")
 for jj,yy in(("J15",g(177.8)),("J27",g(220.98))):
@@ -179,7 +190,7 @@ for jj,yy in(("J15",g(177.8)),("J27",g(220.98))):
         px,py=V.at(jj,p)
         if n=="+24V": xx=px-g(10.16 if p=="1" else 20.32); V.wire((px,py),(xx,py)); V.pwr(n,xx,py)
         else: V.stub(jj,p,10.16)
-V.text("Un voyant = 24V + une sortie V. Le TPIC6C595 relie la sortie a GND pour l'allumer.\nMaximum 33 V et 100 mA par sortie. V7 est libre.\nSeuls les connecteurs a 6 broches portent du 24 V.\nLes 8 bits arrivent par le meme bus que la lecture des boutons ;\nle front montant de SR_LOAD les applique d'un coup.",274.32,205.74,1.7)
+V.text("Un voyant = 24V + une sortie V. Le TPIC6C595 relie la sortie a GND pour l'allumer.\nMaximum 33 V et 100 mA par sortie. V7 est libre.\nSeuls les connecteurs a 6 broches portent du 24 V.\nLes 8 bits arrivent par le meme bus que la lecture des boutons ;\nle front montant de SR_LOAD les applique d'un coup.\nR20 et C51 effacent U6 pendant environ 0,1 s a la mise sous tension.",274.32,205.74,1.7)
 # ============ 8 molette, pot
 Z=Sheet("Molette et potentiometre","molette.kicad_sch","Molette 100 crans et potentiometre d'avance")
 Z.zone("MOLETTE 60 mm, 100 IMPULSIONS",12.7,20.32,406.4,142.24); y=g(91.44); conn(Z,"J6",g(38.1),y)
