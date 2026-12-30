@@ -12,7 +12,7 @@ part "Berceau" {
   param rebord = 7 mm in 5..9 mm "Hauteur du rebord avant"
   param prof = 69.5 mm in 69..71 mm "Épaisseur du pendant"
   param d_aimant = 4.95 mm in 4.9..5.2 mm "Logement serré des aimants Ø5 × 3"
-  param d_fix = 4.5 mm in 4.2..6.6 mm "Trous de fixation"
+  param d_fix = 3.6 mm in 3.2..6.6 mm "Trous de fixation"
   param joue = 10 mm in 8..16 mm "Épaisseur des joues"
 
   let s = sin(angle)
@@ -64,7 +64,7 @@ part "Berceau" {
   sketch fenetres_plan on xz(-80 mm) { f = repeat(polygon([[-20 mm, 26 mm], [20 mm, 26 mm], [20 mm, 86 mm], [0, 106 mm], [-20 mm, 86 mm]], corner: [6 mm, 6 mm, 5 mm, 0.5 mm, 5 mm]), at: [[-50 mm, 0], [0, 0], [50 mm, 0]]) }
   fenetres = cut(fenetres_plan)
 
-  vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 8 mm, counterbore_depth: 2 mm)
+  vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 6.4 mm, counterbore_depth: 2 mm)
 
   aimants = hole(panneau.side(p.edge[3]), at: [[-50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.4 mm)
   // Teardrop tops: these holes lie almost flat while printing.

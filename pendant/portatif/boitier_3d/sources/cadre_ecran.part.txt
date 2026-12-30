@@ -26,7 +26,7 @@ part "Cadre de l'écran 4 pouces" {
   // The ears sit on the face's bosses.
   sketch pas_plan on xy(-0.2 mm) { c = repeat(rect(12 mm, 14.4 mm, center: [0, 39.67 mm]), at: [[-32 mm, 0], [32 mm, 0]]) }
   pas = cut(pas_plan, depth: 5.3 mm)
-  vis = hole(corps.start, at: [[-32 mm, -37.4 mm], [32 mm, -37.4 mm]], d: 4.5 mm)
+  vis = hole(corps.start, at: [[-32 mm, -37.4 mm], [32 mm, -37.4 mm]], d: 3.6 mm)
   // why: the keypad's flange passes over this end.
   sketch degage_plan on xy { d = rect(12 mm, 80 mm, center: [54.4 mm, 0]) }
   degagement = cut(degage_plan, depth: 2.6 mm)

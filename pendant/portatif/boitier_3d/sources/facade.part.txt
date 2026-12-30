@@ -18,7 +18,7 @@ part "Façade" {
   // why: cut-out 43, holes 3.6 on a 50.5 circle, all from the maker's drawing that the user sent.
   param volant_d = 43.2 mm in 42.8..44 mm "Découpe de la molette Ø60"
   param volant_pcd = 50.5 mm in 50..51 mm "Cercle des 3 goujons M3 de la molette"
-  param d_m4 = 3.95 mm in 3.5..4 mm "Trou des vis M4, qui taraudent le plastique"
+  param d_m3 = 2.95 mm in 2.5..3 mm "Trou des vis M3, qui taraudent le plastique"
   use couronne = part("bouton_haptique.part")
   use diffuseur = part("diffuseur.part")
 
@@ -98,7 +98,7 @@ part "Façade" {
   sketch evasement_plan on xz(-hap[1]) { p = polygon([[hap[0], -ep + 1.4 mm], [hap[0] + 33.4 mm, -ep + 1.4 mm], [hap[0] + 34.8 mm, -ep], [hap[0] + 34.8 mm, -ep - 1 mm], [hap[0], -ep - 1 mm]]) }
   evasement = cut(evasement_plan, axis: y, at: hap[0])
 
-  // Bosses for the M4 screws, with a wide round foot. No screw shows in front.
+  // Bosses for the M3 screws, with a wide round foot. No screw shows in front.
   sketch bossages_hap on xy(-ep + 1.4 mm) { b = repeat(circle(d: 9.6 mm), at: hap_vis) }
   bossages_haptique = extrude(bossages_hap, 7.9 mm, down: true)
   sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 9.4 mm), at: ecr_vis) }
@@ -140,12 +140,12 @@ part "Façade" {
   ouverture_pave = cut(pave_plan)
   bord_pave = chamfer(edges(plaque.start, ouverture_pave.walls), 0.8 mm)
 
-  // Ten M4 socket head screws into the shell's plastic, their heads flush.
-  vis = hole(plaque.start, at: vis_pts, d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
+  // Ten M3 socket head screws into the shell's plastic, their heads flush.
+  vis = hole(plaque.start, at: vis_pts, d: 3.6 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.4 mm)
 
-  // Blind holes for M4 screws that cut their own thread.
-  trous_haptique = hole(bossages_haptique.end, at: [[-107 mm, 41 mm], [-56 mm, 41 mm], [-81.5 mm, 107.5 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 9.2 mm)
-  trous_ecrans = hole(bossages_ecrans.end, at: [[-32 mm, -107.8 mm], [32 mm, -107.8 mm], [61.5 mm, -107.8 mm], [91.5 mm, -107.8 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 8.2 mm)
+  // Blind holes for M3 screws that cut their own thread.
+  trous_haptique = hole(bossages_haptique.end, at: [[-107 mm, 41 mm], [-56 mm, 41 mm], [-81.5 mm, 107.5 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 9.2 mm)
+  trous_ecrans = hole(bossages_ecrans.end, at: [[-32 mm, -107.8 mm], [32 mm, -107.8 mm], [61.5 mm, -107.8 mm], [91.5 mm, -107.8 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 8.2 mm)
 
   // Engraved names. The functions are a proposal, so each is its own line. Each thin guide points at the centre of its key, so it meets the round key square, and leads to its label on the screen.
   // Potentiometer scale: eleven marks over its 300 degrees.

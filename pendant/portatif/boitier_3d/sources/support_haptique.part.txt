@@ -45,10 +45,10 @@ part "Support du moteur haptique" {
   degagement = cut(degag_plan, depth: 3 mm)
   sketch vis_plan on xy { v = repeat(circle(d: 2.8 mm), at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg)) }
   vis_moteur = cut(vis_plan)
-  // M4 screws from behind, their heads in the legs.
-  sketch oreilles_plan on xy { v = repeat(circle(d: 4.5 mm), at: oreilles) }
+  // M3 screws from behind, their heads in the legs.
+  sketch oreilles_plan on xy { v = repeat(circle(d: 3.6 mm), at: oreilles) }
   vis_facade = cut(oreilles_plan)
-  sketch tetes_plan on xy(-14.5 mm) { v = repeat(circle(d: 7.8 mm), at: oreilles) }
+  sketch tetes_plan on xy(-14.5 mm) { v = repeat(circle(d: 6.4 mm), at: oreilles) }
   tetes = cut(tetes_plan, depth: 20 mm)
   // Window for the motor's and the LED ring's wires.
   sketch fenetre_plan on xz(-18 mm) { f = rect(11 mm, 6 mm, center: [0, -16.4 mm], corner: 1.5 mm) }

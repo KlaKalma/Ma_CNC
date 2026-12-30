@@ -29,7 +29,7 @@ part "Cadre du pavé numérique" {
   // The ears sit on the face's bosses.
   sketch pas_plan on xy(-0.2 mm) { c = rect(65 mm, 14.4 mm, center: [0, 42.8 mm]) }
   pas = cut(pas_plan, depth: 5.3 mm)
-  vis = hole(corps.start, at: [[-20 mm, -40.5 mm], [10 mm, -40.5 mm]], d: 4.5 mm)
+  vis = hole(corps.start, at: [[-20 mm, -40.5 mm], [10 mm, -40.5 mm]], d: 3.6 mm)
   // why: the screen's own board passes under the keypad's left edge, so this side stays open.
   sketch degage_plan on xy { d = rect(20 mm, 100 mm, center: [-35.5 mm, 0]) }
   degagement = cut(degage_plan)

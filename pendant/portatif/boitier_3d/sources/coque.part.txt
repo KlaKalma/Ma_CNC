@@ -14,7 +14,7 @@ part "Coque" {
   param paroi = 3 mm in 2.4..5 mm "Épaisseur des parois"
   param jeu = 0.3 mm in 0.1..0.6 mm "Jeu autour de la façade"
   param ep_facade = 4 mm in 3..6 mm "Épaisseur de la façade"
-  param d_m4 = 3.95 mm in 3.5..4 mm "Trou des vis M4, qui taraudent le plastique"
+  param d_m3 = 2.95 mm in 2.5..3 mm "Trou des vis M3, qui taraudent le plastique"
   param cable_usb_x = 95 mm in 94..96 mm "Position du câble USB"
 
   let vis_pts = [[-110 mm, 108.2 mm], [-60 mm, 108.5 mm], [47 mm, 108.5 mm], [111 mm, 108.2 mm], [-112.5 mm, 41 mm], [113 mm, 24 mm], [-110 mm, -107 mm], [-54 mm, -107.5 mm], [60 mm, -107.5 mm], [110 mm, -107 mm]]
@@ -43,7 +43,7 @@ part "Coque" {
   sketch cavite_plan on xy(-8 mm - (ix - 116 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
   cavite = cut(cavite_plan, depth: prof)
 
-  // Full-height posts for the M4 screws of the face and of the cover, 3 mm round at every root.
+  // Full-height posts for the M3 screws of the face and of the cover, 3 mm round at every root.
   sketch colonnes_plan on xy(-prof) {
     bord = rect(largeur - 2 mm, hauteur - 2 mm, corner: 15 mm)
     murs = rect(1.6 mm, 241.2 mm, center: [-122.8 mm, 0]) + rect(1.6 mm, 241.2 mm, center: [122.8 mm, 0]) + rect(247.2 mm, 1.6 mm, center: [0, -119.8 mm]) + rect(247.2 mm, 1.6 mm, center: [0, 119.8 mm])
@@ -72,16 +72,16 @@ part "Coque" {
   sketch tablette_plan on xz(-100 mm) { p = polygon([[-ix - 1 mm, z_poteau], [-108.4 mm, z_poteau], [-108.4 mm, z_poteau - 2.5 mm], [-ix - 1 mm, z_poteau - 17.1 mm]]) }
   tablette_gauche = extrude(tablette_plan, 50 mm)
 
-  // Holes for M4 screws that cut their own thread, with a lead-in.
-  trous_avant = hole(colonnes.end + gousset_g.top + gousset_d.top, at: vis_pts, d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
-  trous_arriere = hole(colonnes.start + basses.start, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-112.5 mm, -41 mm], [113 mm, -24 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
+  // Holes for M3 screws that cut their own thread, with a lead-in.
+  trous_avant = hole(colonnes.end + gousset_g.top + gousset_d.top, at: vis_pts, d: d_m3, countersink_d: 3.6 mm, depth: 11 mm)
+  trous_arriere = hole(colonnes.start + basses.start, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-112.5 mm, -41 mm], [113 mm, -24 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 11 mm)
 
   // Thicker wall where the grips bolt on, bevelled all round so that it prints without supports.
   sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(87 mm, 36 mm, center: [-29.5 mm, -32 mm], corner: 5 mm) }
   renfort_gauche = extrude(renfort_g_plan, 3 mm)
   biais_gauche = chamfer(edges(renfort_gauche.end, renfort_gauche.sides), 2.45 mm)
   renfort_droit = mirror(renfort_gauche + biais_gauche, across: yz)
-  sketch vis_plan on yz(-117 mm) { v = repeat(circle(d: 4.5 mm) + polygon([[-1.59 mm, 1.59 mm], [0, 3.18 mm], [1.59 mm, 1.59 mm]]), at: [[-62 mm, -22 mm], [8 mm, -22 mm], [-62 mm, -42 mm], [8 mm, -42 mm]]) }
+  sketch vis_plan on yz(-117 mm) { v = repeat(circle(d: 3.6 mm) + polygon([[-1.27 mm, 1.27 mm], [0, 2.54 mm], [1.27 mm, 1.27 mm]]), at: [[-62 mm, -22 mm], [8 mm, -22 mm], [-62 mm, -42 mm], [8 mm, -42 mm]]) }
   trous_poignee_g = cut(vis_plan, depth: 10 mm)
   trous_poignee_d = mirror(trous_poignee_g, across: yz)
 

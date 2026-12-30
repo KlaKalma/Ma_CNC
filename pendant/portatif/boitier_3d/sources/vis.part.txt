@@ -1,11 +1,11 @@
 partdown 3
 part "Vis à tête cylindrique" {
-  // why: M4 straight into the printed plastic, as the user asked. M3 only for the board, whose holes are 3.2 mm.
+  // why: one size, M3, straight into the printed plastic everywhere, so there is one kind of screw to buy.
   material "A2 stainless" (density: 7900 kg/m3)
   color "#d2d5d8"
   bought
   designation "ISO 4762 M{d:mm} × {longueur:mm}"
-  param d = 4 mm in 3..4 mm "Filetage"
+  param d = 3 mm in 3..4 mm "Filetage"
   param longueur = 12 mm in 4..20 mm "Longueur"
   sketch tete_plan on xy { t = circle(d: d * 1.5 + 1 mm) }
   tete = extrude(tete_plan, d)

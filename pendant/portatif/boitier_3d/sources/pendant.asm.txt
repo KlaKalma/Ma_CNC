@@ -179,7 +179,7 @@ assembly "Pendant" {
 
   // Wires, as rigid shapes: each terminal's way out, then a bundle to its connector on the board. They prove the room.
 
-  // Screws. M4 cut their own thread in the plastic. M3 only for the board, M2.5 only for the motor.
+  // Screws. M3 cut their own thread in the plastic. M2.5 only where the motor and the round display impose it.
   use vis_facade = part("vis.part", longueur: 12 mm, copies: 10)
   joint j_vis_facade = fixed(facade.f_vis, vis_facade.appui, same_way: true)
   use vis_couvercle = part("vis.part", longueur: 12 mm, copies: 10)
