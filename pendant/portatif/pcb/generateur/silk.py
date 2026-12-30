@@ -16,26 +16,29 @@ def draw(b,text,C,pcbnew):
             w3=len(ref)>2; setref(cx-(2.05 if w3 else 1.7),cy); text(v,cx+(1.35 if w3 else 1.1),cy,0.8)
         elif ref.startswith("RN"): setref(cx-2.2,cy+2.3); text(v,cx+2.0,cy+2.3,0.8)
         elif ref in("U3","U4","U5","U6"): setref(cx-4.2,cy); text(v,cx+1.8,cy,0.8)
-        elif ref=="U7": setref(cx-4.0,cy+2.2); text("LD1117V33",cx+1.2,cy+2.2,0.8)
+        elif ref=="U7": setref(cx-4.6,cy+2.05); text("LD1117V33",cx+0.4,cy+2.05,0.8)
         elif ref=="U1": setref(8.8,26.2)
         elif ref=="PS1": setref(cx,73.6); text("R-78B5.0-2.0",cx,75.0,0.8); text("5V 2A",cx,76.4,0.8)
-        elif ref=="F1": setref(cx-4.0,68.3); text("PTC 0,75A",cx+0.6,68.3,0.8)
+        elif ref=="FU1": setref(cx-4.4,68.3); text("PTC 0,75A",cx+0.6,68.3,0.8)
         elif ref in("D1","D2","D3"):
             if ref=="D2": setref(cx+0.4,cy-0.75); text(v,cx+0.4,cy+0.75,0.8)
             else: setref(cx+(0.4 if ref!="D1" else -0.6),cy); text(v,cx,cy+2.25,0.8)
         elif ref in("C1","C2","C3","C4"):
             rad={"C1":4,"C2":5,"C3":5,"C4":2.5}[ref]
-            if ref=="C3": setref(84.4,17.0); text("470uF",87.9,17.0,0.8); text("50V",87.9,18.4,0.8)
+            if ref=="C3": setref(cx-5.4,cy+rad+1.0); text(v,cx+0.0,cy+rad+1.0,0.8)
+            elif ref=="C4": setref(cx-2.0,cy+rad+0.95); text("10uF 50V",cx+2.6,cy+rad+0.95,0.8)
             else:
                 dx=0.8 if ref=="C4" else 0
                 setref(cx-3.1+dx,cy-rad-1.0); text(v,cx+2.3+dx,cy-rad-1.0,0.8)
         elif ref[0]=="C":
             r.SetVisible(False); q=f"{ref} {v}"
-            if ref=="C10": text(q,cx+7.0,cy,0.8)
-            elif ref=="C11": text(q,cx-7.0,cy,0.8)
-            elif ref=="C13": text(q,cx+7.0,cy,0.8)
-            elif ref in("C5","C6","C12","C15","C16"): text(q,cx,cy-1.95,0.8)
-            elif ref=="C9": text(q,cx+1.85,cy,0.8,90)
+            if ref in("C10","C12","C13"): text(q,cx-1.95,cy-(1.0 if ref=="C10" else 0),0.8,90)
+            elif ref=="C11": text("C11",cx-1.75,11.0,0.8,90); text(v,cx+2.0,10.2,0.8,90)
+            elif ref in("C15","C16"): text(q,cx+5.3,cy,0.8)
+            elif ref in("C7","C8"): text(q,cx,cy-1.95,0.8)
+            elif ref=="C9": text(q,cx,cy-1.95,0.8)
+            elif ref in("C5","C6"): text(q,cx,cy-1.95 if ref=="C6" else cy+1.95,0.8)
+            elif int(ref[1:])>=20: text(q,cx,69.0,0.8,90)
             else: text(q,cx-1.95,cy-(1.6 if ref=="C14" else 0),0.8,90)
         # connecteurs
         if ref in("J3","J4","J5","J6","J7","J8"):
@@ -65,7 +68,7 @@ def draw(b,text,C,pcbnew):
             for px,py,n in ps: text(d["names"][int(n)],px,cy+3.4,0.8,90)
             text("JP2 V MOLETTE",cx,10.0,0.8)
         elif ref=="JP1":
-            r.SetVisible(False); text("JP1 TEST USB",cx,cy+2.6,0.8)
-    text("PENDANT CNC",47.6,59.6,1.1); text("v1.0  12/2026",47.6,61.5,0.9)
+            r.SetVisible(False); text("JP1 TEST USB",cx+0.6,cy+2.6,0.8)
+    text("PENDANT CNC",47.6,59.6,1.1); text("v1.1  12/2026",47.6,61.5,0.9)
     B=pcbnew.B_SilkS
-    text("PENDANT CNC  v1.0",92,75.6,2.0,0,B); text("STM32G474 + TMC6300 + MT6701",92,78.6,1.2,0,B); text("Entree 24 V DC  -  moteur en 5 V",92,80.9,1.1,0,B)
+    text("PENDANT CNC  v1.1",92,75.6,2.0,0,B); text("STM32G474 + TMC6300 + MT6701",92,78.6,1.2,0,B); text("Entree 24 V DC  -  moteur en 5 V",92,80.9,1.1,0,B)

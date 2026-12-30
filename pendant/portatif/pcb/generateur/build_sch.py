@@ -45,7 +45,7 @@ def sym(ref):
     t=f'(symbol "{{LIB}}{name}" (pin_numbers{hidn}) (pin_names (offset 0.8){hidn}) (in_bom yes) (on_board yes) (property "Reference" "{ref.rstrip("0123456789")}" (at 0 {hh+1.6:.2f} 0) {eff()}) (property "Value" "{esc(d["val"])}" (at 0 {-hh-1.6:.2f} 0) {eff()}) (property "Footprint" "" (at 0 0 0) {eff(h=True)}) (property "Datasheet" "" (at 0 0 0) {eff(h=True)}) (symbol "{name}_0_1" {body}) (symbol "{name}_1_1" {pp}))'
     if hidn=="": t=t.replace("(pin_numbers) ","")
     return name,t,P,hh,hw
-BL=[("ALIMENTATION : 24 V vers 5 V et 3,3 V",["J1","F1","D1","D2","C1","C14","PS1","D3","JP1","U7","C5","C4"],190),
+BL=[("ALIMENTATION : 24 V vers 5 V et 3,3 V",["J1","FU1","D1","D2","C1","C14","PS1","D3","JP1","U7","C5","C4"],190),
 ("ECRANS (bus SPI1 partage)",["J5","J4","R2","R3","R4","R5","C10","C11"],190),
 ("MOLETTE ET POTENTIOMETRE",["J6","JP2","J8","R6","R7","R8","R9","R10","C13","C16"],190),
 ("CARTE STM32G474",["U1","J17"],150),

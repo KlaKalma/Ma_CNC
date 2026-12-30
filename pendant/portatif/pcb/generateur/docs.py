@@ -21,9 +21,16 @@ with open(O+"nomenclature.csv","w",newline="",encoding="utf-8-sig") as f:
 xh=collections.Counter(C[r]["mpn"] for r in C if C[r]["mpn"].startswith("JST")); print(xh,sum(xh.values()))
 con="\n".join(f"| {r} | {C[r]['label']} | "+", ".join(f"{k} = {v}" for k,v in sorted(C[r]['names'].items()))+" |" for r in sorted((r for r in C if r[0]=="J"),key=key))
 nm={v:C["U1"]["nets"][str(k)] for k,v in C["U1"]["names"].items() if str(k) in C["U1"]["nets"]}
-md=f"""# PCB du pendant CNC, v1.0 (29/12/2026)
+md=f"""# PCB du pendant CNC, v1.1 (30/12/2026)
 
 Carte 140 x 90 mm, 2 couches, composants traversants uniquement. Trous M3 a 5 mm des bords.
+
+## Changements de la v1.1
+- Condensateurs des puces (C7, C8, C9) : a 4 mm de la patte d'alimentation, contre 20 a 25 mm avant.
+- Condensateurs des connecteurs (C10 a C13) : a 6 ou 7 mm de la broche VCC, contre 16 a 22 mm.
+- Condensateurs des boutons (C20 a C34) : juste sous les 74HC165.
+- C15 et C16 : a 2 mm de la broche de la STM32.
+- J5 = grand ecran, J10 = bouton I/O, J11 = deux entrees libres, J16 = touches F1 a F4. Le fusible s'appelle FU1. Contour, trous et position des connecteurs inchanges.
 
 ## Contenu
 - `pendant.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `pendant.pretty`, `pendant.kicad_sym` : projet KiCad 7, a importer dans EasyEDA Pro (Fichier > Importer > KiCad, en donnant le zip).
@@ -41,21 +48,42 @@ Carte 140 x 90 mm, 2 couches, composants traversants uniquement. Trous M3 a 5 mm
 
 Sur les connecteurs du bas de la carte, la broche 1 est a droite. Les noms sont serigraphies.
 
+## Cable du pendant : cable Ethernet (idee du 30/12/2026, pas essayee)
+Cable rond, souple (multibrin) et blinde, utilise comme simple cable 8 fils, fiches RJ45 coupees. Le cordon USB reste a part.
+
+| Paire | Role |
+|---|---|
+| Orange | orange = +24 V, blanc-orange = 0 V |
+| Bleue | pareil, en parallele de la paire orange |
+| Verte | contact d'arret 1 |
+| Marron | contact d'arret 2 (isole tant qu'il n'est pas branche) |
+
+Embouts sertis sur chaque fil. Blindage a la terre cote armoire seulement. Controler chaque fil a l'ohmmetre avant de brancher. Pas de cable plat (fils trop fins).
+
 ## Composants
 Toutes les resistances, tous les condensateurs et les 1N5819 sont dans le kit 1500 pieces ; les valeurs ont ete choisies pour cela et sont imprimees sur la carte.
 - Les 10 condensateurs de 100 nF et les 10 de 47 nF du kit sont tous utilises : aucune reserve, prendre un sachet de plus.
 - Condensateurs ceramiques : pas de 2,54 mm (le plus courant pour ces kits, non confirme sur le tien). Presenter un condensateur sur le gabarit avant de commander. Ils n'ont pas de sens.
 - Condensateurs chimiques C1 a C4 : patte longue (+) dans la pastille carree, cote marque +. La bande claire du boitier est le moins, cote plein du cercle imprime. Monte a l'envers sur le 24 V, C1 peut eclater.
 - Diodes : l'anneau du composant cote K.
-- C29 a C34 (22 nF) ne servent que si les entrees libres E10 a E15 sont utilisees.
+- C33 et C34 ne servent que si E14 et E15 sont utilisees, C24 et C25 que si L1 et L2 le sont.
 
 A acheter : 2x 74HC165N, 74AHCT125N, ULN2003AN, LD1117V33 (TO-220), R-78B5.0-2.0, P6KE30A, fusible rearmable 0,75 A / 60 V, 2x reseau 10k SIP-9 (4609X-101-103LF), supports DIP, barrettes, borniers et connecteurs XH.
 
-## Boutons I/O (2NO)
-Fil commun sur COM, contact du vert sur ON, contact du rouge sur OFF. Au repos les deux contacts sont ouverts. Si les boutons reviennent seuls, le firmware doit memoriser le dernier appui, et revenir sur OFF au demarrage, apres une coupure USB et apres un arret d'urgence. Un nouvel appui sur I est alors necessaire, et O gagne si les deux sont enfonces ; la verification "exactement un contact ferme" du README du pendant ne s'applique plus.
+## Touches F1 a F4
+Quatre poussoirs simples (NO, sans verrouillage) sur J16, avec un seul fil commun sur COM. Leur fonction est decidee par le firmware et affichee au-dessus de chaque touche. A la mise en route, apres une coupure USB et apres un arret d'urgence, aucune fonction ne doit rester active : il faut un nouvel appui.
+
+## Bouton I/O (2NO)
+Un seul double bouton, sur J10 : fil commun sur COM, contact du vert sur I, contact du rouge sur O. Au repos les deux contacts sont ouverts. Le firmware memorise le dernier appui et revient sur O au demarrage, apres une coupure USB et apres un arret d'urgence. O gagne si les deux sont enfonces.
+
+## Entrees libres
+L1 et L2 (J11), E14 et E15 (J16). Prevues pour le bouton « maintenir pour bouger un axe » et pour un vrai contact Y du selecteur.
+
+## Grand ecran
+Waveshare 3.5inch Capacitive Touch LCD (ST7796S, 320 x 480). Son connecteur a 15 broches dans un autre ordre que J5 : cabler par NOM. Module vers J5 : VCC vers VCC, GND vers GND, MOSI vers MOSI, SCLK vers SCK, LCD_CS vers CS, LCD_DC vers DC, LCD_RST vers RST, LCD_BL vers BL. Laisser 3V3, MISO, SD_CS et les quatre broches TP (tactile) non branches. L'ecran 2,8 pouces d'origine marche aussi sur J5.
 
 ## Selecteur d'axe
-Y = aucun contact ferme : un fil coupe sur J9 se lit donc comme Y. Pour l'eviter, donner un contact a Y et le lire sur E10 ou E11 (J16), puis bloquer le jog si un seul des trois n'est pas actif.
+Y = aucun contact ferme : un fil coupe sur J9 se lit donc comme Y. Pour l'eviter, donner un contact a Y et le lire sur L1 (J11), puis bloquer le jog si un seul des trois n'est pas actif.
 
 ## Brochage STM32
 Inchange (deja valide dans le firmware) : moteur A8/B13/A9/B14/A10/B15, DIAG B12, codeur B3/B4/B10, ecran rond A5/A7/A4/B0/B1.
@@ -66,16 +94,16 @@ Inchange (deja valide dans le firmware) : moteur A8/B13/A9/B14/A10/B15, DIAG B12
 | C6, B5, C13 | 74HC165 : horloge, /PL, donnee | Nouveau. Ne plus piloter C6 comme LED temoin |
 | A0 | Donnee anneau LED | Nouveau, TIM2 CH1 + DMA |
 | A1, A3, A15, B9 | Voyants V1 a V4 | Nouveau, sorties actives a 1 |
-| C4, B2 | Ecran 2,8 : CS, retroeclairage | Nouveau, SCK/MOSI/DC/RST partages |
+| C4, B2 | Grand ecran : CS, retroeclairage | Nouveau, SCK/MOSI/DC/RST partages |
 | A6 | Retroeclairage ecran rond | Nouveau |
 | A2 | Potentiometre | Nouveau, ADC |
 | B11 | Courant moteur (shunt 0,12 ohm) | Facultatif, ADC |
 | C10, C11 | Liaison UART4 vers une 2e STM32 | Reserve |
 
-Ordre de lecture des 74HC165, premier bit sorti en premier : BP2, BP1, INV2_OFF, INV2_ON, INV1_OFF, INV1_ON, SEL_Z, SEL_X, puis toujours 0, E15, E14, E13, E12, E11, E10, BP3. Contact ferme = 0. Le 9e bit, toujours a 0, permet de verifier la lecture.
+Ordre de lecture des 74HC165, premier bit sorti en premier : BP2, BP1, L2, L1, IO_O, IO_I, SEL_Z, SEL_X, puis toujours 0, E15, E14, F4, F3, F2, F1, BP3. Contact ferme = 0. Le 9e bit, toujours a 0, permet de verifier la lecture.
 
 ## Premiere mise sous tension
-0. Mettre des lunettes (un condensateur a l'envers peut eclater). Prevoir un fusible 1 A temporise sur le +24 V cote armoire : F1 ne protege pas le cable.
+0. Mettre des lunettes (un condensateur a l'envers peut eclater). Prevoir un fusible 1 A temporise sur le +24 V cote armoire : FU1 ne protege pas le cable.
 1. Sans WeAct, TMC6300 ni ecrans : amener 24 V avec une alim limitee a 200 mA. Mesurer +24V, puis +5V (5,0 V), puis 5V MCU (environ 4,7 V), puis 3V3 LCD (3,3 V).
 2. Couper, mettre la WeAct, verifier 3V3. Puis le TMC6300 et le moteur, puis les ecrans.
 3. JP1 reste ouvert en usage normal. Ferme, il alimente tout par l'USB, pour des essais sans 24 V et a courant moteur reduit.
