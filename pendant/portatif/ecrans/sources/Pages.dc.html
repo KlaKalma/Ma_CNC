@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ce que montrent les deux écrans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1f5c8f}a:hover{color:#16191d}
+</style>
+</helmet>
+<div style="width: 1680px; min-height: 2690px; box-sizing: border-box; padding: 56px 64px 64px; background: #e9ecef; color: #16191d; font-family: 'B612', sans-serif; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 40px; line-height: 48px">Ce que montrent les deux écrans, page par page</h1>
+<div style="font-size: 18px; line-height: 26px">Grand écran à sa taille réelle en pixels, 480 × 320. Les nombres et les outils sont des exemples. Toute page revient à l'accueil avec F6 ou ANNULER.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 17px; line-height: 24px"><b style="font-size: 22px; line-height: 30px">{{ p.nom }}</b><br>{{ p.quand }}</div>
+<div style="display: flex; gap: 28px; align-items: center">
+<div style="flex: none; width: 480px">
+<div style="height: 320px; box-sizing: border-box; background: #101317; color: #ffffff; padding-top: 12px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; padding: 0 16px; font-size: 15px; line-height: 20px; color: #c9d0d7"><span>{{ p.titre }}</span><span>{{ p.ctx }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 10px; font-family: 'B612 Mono', monospace; font-size: 21px; line-height: 40px">
+<sc-for list="{{ p.lignes }}" as="l" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; padding: 0 12px; border-radius: 3px; background: {{ l.bg }}; color: {{ l.fg }}"><span>{{ l.g }}</span><span>{{ l.d }}</span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; font-size: 13px; line-height: 32px; text-align: center; font-weight: 700">
+<sc-for list="{{ p.touches }}" as="t" hint-placeholder-count="6">
+<div style="height: 32px; background: {{ t.bg }}">{{ t.t }}</div>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; justify-items: center; padding-top: 6px">
+<sc-for list="{{ p.touches }}" as="t" hint-placeholder-count="6">
+<div style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 5px solid #2b3036; background: #f5f4ef"></div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<div style="width: 208px; height: 208px; box-sizing: border-box; border-radius: 50%; border: 22px solid #cfd3d6; background: #101317; color: #c9d0d7; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; line-height: 19px"><b style="font-size: 34px; line-height: 42px; color: {{ p.couleur }}; font-family: 'B612 Mono', monospace">{{ p.gros }}</b><span style="width: 120px">{{ p.petit }}</span></div>
+<div style="font-size: 15px; line-height: 21px">{{ p.crans }}</div>
+</div>
+</div>
+<div style="font-size: 16px; line-height: 23px">{{ p.regle }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":2690}}'>
+class Component extends DCLogic {
+renderVals() {
+const L = (g, d, on) => ({ g: g, d: d || '', bg: on ? '#ff9a4d' : 'transparent', fg: on ? '#16191d' : '#ffffff' });
+const T = (a) => a.map((t) => ({ t: t, bg: t ? '#1f5c8f' : '#22272d' }));
+const O = '#ff9a4d', W = '#ffffff', R = '#ff8a80';
+const pages = [
+{ nom: 'Accueil', quand: "À l'allumage, et après chaque retour.", titre: 'MANUEL', ctx: 'G54 · T3 · relié',
+lignes: [L('X', '+125.400'), L('Y', '-038.250'), L('Z', '+012.005'), L('Pas 0,01', 'F 80 %  S 0')], touches: T(['PAS', 'ZÉRO', 'BROCHE', 'PALPER', 'OUTIL', 'MENU']),
+couleur: W, gros: 'X', petit: 'pas 0,01 mm', crans: "Au repos. Il montre l'axe et le pas.", regle: "Un coup d'œil suffit : le petit écran dit ce que le volant va déplacer, et de combien." },
+{ nom: 'F1 · Pas du volant', quand: 'Pour changer la distance par cran du volant.', titre: 'PAS DU VOLANT', ctx: 'axe X',
+lignes: [L('1 mm'), L('0,1 mm'), L('0,01 mm', '', true), L('0,001 mm')], touches: T(['VALIDER', '1', '0,1', '0,01', '0,001', 'RETOUR']),
+couleur: O, gros: '0,01', petit: 'mm par cran', crans: 'Quatre crans fermes, une butée à chaque bout.', regle: 'F2 à F5 donnent le pas directement, sans tourner.' },
+{ nom: 'F2 · Zéro pièce', quand: "Pour dire où est l'origine de la pièce.", titre: 'ZÉRO PIÈCE', ctx: 'G54',
+lignes: [L('X', '+125.400'), L('Y', '-038.250'), L('Z', '+012.005', true), L('Tous les axes')], touches: T(['VALIDER', 'X = 0', 'Y = 0', 'Z = 0', 'MILIEU', 'RETOUR']),
+couleur: O, gros: 'Z', petit: 'mettre à zéro', crans: 'Quatre crans : X, Y, Z, tous.', regle: "Taper une valeur au pavé : l'axe prend cette valeur au lieu de 0. MILIEU divise la position par deux, pour trouver un centre." },
+{ nom: 'F3 · Broche', quand: 'Pour régler la vitesse voulue.', titre: 'BROCHE', ctx: 'arrêtée',
+lignes: [L('Consigne', '8000 tr/min', true), L('Sens', 'horaire'), L('Programme', '12000 tr/min')], touches: T(['VALIDER', '- 1000', '+ 1000', 'SENS', 'PROGR.', 'RETOUR']),
+couleur: O, gros: '8000', petit: 'tr/min', crans: 'Un cran tous les 100 tr/min. Butées au mini et au maxi de ta broche.', regle: 'VALIDER change la consigne. Aucune touche de cette page ne démarre la broche.' },
+{ nom: 'F4 · Palper', quand: 'Quand le palpeur sera câblé sur la machine.', titre: 'PALPER', ctx: 'palpeur libre',
+lignes: [L('Dessus de pièce', 'Z', true), L('Coin', 'X Y Z'), L('Centre de trou', 'X Y'), L('Centre de pièce', 'X Y')], touches: T(['VALIDER', 'DESSUS', 'COIN', 'TROU', 'PIÈCE', 'RETOUR']),
+couleur: O, gros: 'Z', petit: 'dessus de pièce', crans: 'Quatre crans, un par cycle.', regle: 'VALIDER prépare le cycle. Le bouton vert CYCLE le lance.' },
+{ nom: 'F5 · Outil', quand: "Pour choisir un outil ou corriger sa mesure.", titre: 'OUTILS', ctx: 'monté : T3',
+lignes: [L('T2 foret', 'Ø 5.0'), L('T3 fraise', 'Ø 6.0', true), L('T4 fraise', 'Ø 3.0'), L('Longueur T3', '042.150')], touches: T(['VALIDER', 'LONG.', 'DIAM.', 'MESURER', '', 'RETOUR']),
+couleur: O, gros: 'T3', petit: 'fraise Ø 6', crans: 'Un cran par outil, une butée au dernier.', regle: 'LONG. ou DIAM., puis la valeur au pavé, puis A. MESURER attend aussi le palpeur.' },
+{ nom: 'F6 · Menu', quand: 'Pour ce qui sert rarement.', titre: 'MENU', ctx: '1 / 5',
+lignes: [L('Arrosage', 'arrêt', true), L('Force des crans', '3'), L('Luminosité', '80 %'), L('Vitesse volant', '100 %'), L('Test des boutons')], touches: T(['VALIDER', '', '', '', '', 'RETOUR']),
+couleur: O, gros: '1/5', petit: 'arrosage', crans: 'Un cran par ligne.', regle: "L'arrosage est ici, car sa sortie n'est pas encore câblée. Le jour où tu t'en sers souvent, il peut passer sur une touche F." },
+{ nom: 'Saisie au pavé', quand: "Dès le premier chiffre tapé, sur une page qui attend une valeur.", titre: 'Z PREND LA VALEUR', ctx: 'G54',
+lignes: [L('Nouvelle', '12.5_'), L('Actuelle', '+012.005'), L('A valide', 'B efface 1'), L('C efface tout', 'D annule')], touches: T(['VALIDER', '', '', '', '', 'RETOUR']),
+couleur: W, gros: 'Z', petit: 'saisie en cours', crans: 'Sans effet pendant la saisie.', regle: 'Une valeur tapée ne déplace rien. A et F1 font la même chose.' },
+{ nom: 'Programme en cours', quand: "Pendant l'usinage, s'affiche tout seul.", titre: 'PROGRAMME', ctx: 'ligne 128 / 940',
+lignes: [L('X', '+125.400'), L('Y', '-038.250'), L('Z', '-002.500'), L('Avance', '80 %'), L('Broche', '100 %', true)], touches: T(['', '', '', '', '', 'MENU']),
+couleur: O, gros: '100 %', petit: 'vitesse de broche', crans: 'De 50 à 120 %, un cran plus fort à 100 %.', regle: "Le potentiomètre règle l'avance, le bouton haptique la broche. Zéro, outil et pas sont bloqués." },
+{ nom: 'Arrêt ou liaison coupée', quand: "Arrêt d'urgence enfoncé, ou USB débranché.", titre: 'ARRÊT', ctx: 'boucle ouverte',
+lignes: [L("Arrêt d'urgence"), L('1. Relâcher le bouton'), L('2. Appuyer sur I')], touches: T(['', '', '', '', '', '']),
+couleur: R, gros: 'STOP', petit: 'bouton bloqué', crans: 'Aucun cran.', regle: "Les écrans ne font qu'afficher l'arrêt. Au retour, aucune touche ni aucun réglage ne reste actif." }
+];
+return { pages: pages };
+}
+}
+</script>
+</body>
+</html>
