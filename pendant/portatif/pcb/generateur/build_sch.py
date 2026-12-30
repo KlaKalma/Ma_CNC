@@ -51,7 +51,7 @@ BL=[("ALIMENTATION : 24 V vers 5 V et 3,3 V",["J1","FU1","D1","D2","C1","C14","P
 ("CARTE STM32G474",["U1","J17"],150),
 ("MOTEUR ET CODEUR",["U2","J2","J3","C2","C6","R11","C15","R12","C12"],190),
 ("ANNEAU LED ET VOYANTS 24 V",["U5","U6","J7","J15","R1","C3","C9"],190),
-("BOUTONS ET SELECTEURS",["U3","U4","RN1","RN2","J9","J10","J11","J16","J12","J13","J14","C7","C8"]+[f"C{i}" for i in range(20,35)],250),
+("BOUTONS ET SELECTEURS",["U3","U4","U8","RN1","RN2","RN3","J9","J10","J12","J13","J14","J21","J16","J11","J18","J19","C7","C8","C17"]+[f"C{i}" for i in range(20,44)],250),
 ("POINTS DE TEST",[r for r in C if r.startswith("TP")],190)]
 assert sorted(sum((b[1] for b in BL),[]))==sorted(C)
 out=[];libs={}

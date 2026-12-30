@@ -6,7 +6,7 @@ print("ses",sesimp.load(b,ses))
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(out); import subprocess; print(subprocess.run([sys.executable,'stitch_run.py',out],capture_output=True,text=True).stdout)
 def bridge(b):
     """relie les ilots de masse isoles au plan principal par un via"""
-    MM=pcbnew.FromMM; zs={z.GetLayer():z for z in b.Zones()}; g=b.FindNet("GND"); outs=[]
+    MM=pcbnew.FromMM; zs={z.GetLayer():z for z in b.Zones() if z.GetNetname()=="GND"}; g=b.FindNet("GND"); outs=[]
     for l,z in zs.items():
         P=z.GetFilledPolysList(l)
         for i in range(P.OutlineCount()): q=pcbnew.SHAPE_POLY_SET(P.Outline(i)); outs.append((l,q,P,i))

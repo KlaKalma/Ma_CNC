@@ -35,13 +35,16 @@ s+=txt("reference","REF**",1.27,-2.4,"F.SilkS",0.8)+txt("value","C",1.27,2.4,"F.
 s+=pad(1,0,0,0.9,1.6)+pad(2,2.54,0,0.9,1.6)
 s+=line("F.SilkS",-0.9,-1.2,3.44,-1.2,0.12)+line("F.SilkS",-0.9,1.2,3.44,1.2,0.12)+rect("F.Fab",-1.23,-1.25,3.77,1.25,0.1)+rect("F.CrtYd",-1.45,-1.45,3.99,1.45,0.05)+")\n"
 open("pendant.pretty/C_Ceramique_P2.54.kicad_mod","w").write(s)
+s=head("Test_Masse_D4.2_T2.2","Point de test masse, trou 2,2 mm ou la pointe noire du multimetre tient")
+s+=txt("reference","REF**",0,-3,"F.SilkS",0.8)+txt("value","GND",0,3,"F.Fab",0.8)+pad(1,0,0,2.2,4.2)+rect("F.CrtYd",-2.4,-2.4,2.4,2.4,0.05)+")\n"
+open("pendant.pretty/Test_Masse_D4.2_T2.2.kicad_mod","w").write(s)
 # ---- projet : classes de nets et regles
-PW=["+24V_IN","+24V_F","+24V","+5V","MOT_U","MOT_V","MOT_W"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","JOG_VCC"]
+PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","JOG_VCC"]
 def cls(n,w,c,v,d): return {"bus_width":12,"clearance":c,"diff_pair_gap":0.25,"diff_pair_via_gap":0.25,"diff_pair_width":0.2,"line_style":0,"microvia_diameter":0.3,"microvia_drill":0.1,"name":n,"pcb_color":"rgba(0, 0, 0, 0.000)","schematic_color":"rgba(0, 0, 0, 0.000)","track_width":w,"via_diameter":v,"via_drill":d,"wire_width":6}
 pro={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":0.2,"min_via_diameter":0.6,"min_through_hole_diameter":0.3,"min_hole_to_hole":0.25,"min_copper_edge_clearance":0.4,"min_silk_clearance":0.0,"min_text_height":0.7,"min_text_thickness":0.08,"min_resolved_spokes":1}}},
  "meta":{"filename":"pendant.kicad_pro","version":1},
- "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
- "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]}}
+ "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4),cls("Moteur",1.2,0.3,1.2,0.6),cls("Hachage",0.3,0.26,0.8,0.4),cls("Rapide",0.3,0.26,0.8,0.4),cls("Analogique",0.3,0.26,0.8,0.4),cls("Codeurs",0.3,0.26,0.8,0.4)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
+ "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]+[{"netclass":k,"pattern":n} for k,l in(("Moteur",MO),("Hachage",HA),("Rapide",RA),("Analogique",AN),("Codeurs",CO)) for n in l]}}
 json.dump(pro,open("pendant.kicad_pro","w"),indent=1)
 if os.path.exists("pendant.kicad_pcb"): os.remove("pendant.kicad_pcb")
 b=pcbnew.NewBoard("pendant.kicad_pcb")
@@ -88,11 +91,19 @@ seg(R,0,W-R,0);seg(W,R,W,H-R);seg(W-R,H,R,H);seg(0,H-R,0,R)
 arc(0,R,k,k,R,0);arc(W-R,0,W-k,k,W,R);arc(W,H-R,W-k,H-k,W-R,H);arc(R,H,k,H-k,0,H-R)
 for i,(x,y) in enumerate(HOLES):
     f=pcbnew.FootprintLoad(LIB+"MountingHole.pretty","MountingHole_3.2mm_M3"); f.SetFPIDAsString("pendant:MountingHole_3.2mm_M3"); f.SetReference(f"H{i+1}"); f.SetValue("M3"); b.Add(f); f.SetPosition(P(x,y)); f.Reference().SetVisible(False); f.Value().SetVisible(False)
-# zones GND
-for l in (pcbnew.F_Cu,pcbnew.B_Cu):
-    z=pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(net("GND")); o=z.Outline(); o.NewOutline()
-    for x,y in((0.5,0.5),(W-0.5,0.5),(W-0.5,H-0.5),(0.5,H-0.5)): o.Append(MM(OX+x),MM(OY+y))
-    z.SetLocalClearance(MM(0.25)); z.SetMinThickness(MM(0.25)); z.SetThermalReliefGap(MM(0.3)); z.SetThermalReliefSpokeWidth(MM(0.5)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetZoneName("GND_"+("F" if l==pcbnew.F_Cu else "B")); b.Add(z)
+# 4 couches : signaux / masse / 5 V et 24 V / signaux
+b.SetCopperLayerCount(4); b.SetLayerType(pcbnew.In1_Cu,pcbnew.LT_POWER); b.SetLayerType(pcbnew.In2_Cu,pcbnew.LT_POWER)
+FULL=((0.5,0.5),(W-0.5,0.5),(W-0.5,H-0.5),(0.5,H-0.5))
+P24=((0.5,57.9),(43.9,57.9),(43.9,77.6),(131.2,77.6),(131.2,43.4),(124.4,43.4),(124.4,37.4),(131.2,37.4),(131.2,29.4),(123.2,29.4),(123.2,11.0),(W-0.5,11.0),(W-0.5,H-0.5),(0.5,H-0.5))
+P5=((0.5,0.5),(W-0.5,0.5),(W-0.5,10.4),(122.6,10.4),(122.6,30.0),(130.6,30.0),(130.6,36.8),(123.8,36.8),(123.8,44.0),(130.6,44.0),(130.6,77.0),(44.5,77.0),(44.5,57.3),(0.5,57.3))
+for l,nn,pts,nom in ((pcbnew.F_Cu,"GND",FULL,"MASSE_DESSUS"),(pcbnew.In1_Cu,"GND",FULL,"PLAN_MASSE"),(pcbnew.B_Cu,"GND",FULL,"MASSE_DESSOUS"),(pcbnew.In2_Cu,"+5V",P5,"PLAN_5V"),(pcbnew.In2_Cu,"+24V",P24,"PLAN_24V")):
+    z=pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(net(nn)); o=z.Outline(); o.NewOutline()
+    for x,y in pts: o.Append(MM(OX+x),MM(OY+y))
+    z.SetLocalClearance(MM(0.32)); z.SetMinThickness(MM(0.25)); z.SetThermalReliefGap(MM(0.3)); z.SetThermalReliefSpokeWidth(MM(0.5)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetZoneName(nom); b.Add(z)
+# pas de pastille inutile dans les couches internes : les plans restent continus entre les broches
+for f in b.GetFootprints():
+    for p in f.Pads():
+        if p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH: p.SetRemoveUnconnected(True); p.SetKeepTopBottom(True)
 import silk; silk.draw(b,text,C,pcbnew)
 b.Save("pendant.kicad_pcb")
 print("composants",len(C),"nets",len(nets))
