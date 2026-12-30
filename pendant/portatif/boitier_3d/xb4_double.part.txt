@@ -1,22 +1,27 @@
 partdown 3
 part "Tête double I / O" {
-  // rough: 30 × 50 is the Schneider XB4BL73415; the height in front is a guess. Copies differ by a few mm.
-  material "Zinc and plastic" (density: 1900 kg/m3)
-  color "#b9bdc1"
-  mass 60 g
+  // rough: the look is their photo's, and 30 × 50 is a usual size for this type. To be measured.
+  material "PA66" (density: 1140 kg/m3)
+  color "#1d1f21"
+  mass 30 g
   bought
-  designation "Bouton double XB4 Ø22, vert I affleurant + rouge O dépassant, 1NO+1NC"
+  designation "Bouton double Ø22 non lumineux, vert I affleurant + rouge O dépassant, 2NO"
   param ep = 4 mm in 1..6 mm "Épaisseur serrée"
   param l = 30 mm in 28..31 mm "Largeur de la lunette"
   param h = 50 mm in 46..56 mm "Hauteur de la lunette"
-  sketch lunette_plan on xy { c = rect(l, h, corner: 5 mm) }
-  lunette = extrude(lunette_plan, 8.4 mm)
-  bord = fillet(edges(lunette.end, lunette.sides), 1.6 mm)
+  sketch lunette_plan on xy { c = rect(l, h, corner: 4 mm) }
+  lunette = extrude(lunette_plan, 11 mm)
+  bord = fillet(edges(lunette.end, lunette.sides), 1.4 mm)
+  // Step under the head, as on the real one.
+  sketch pied_plan on xy(2.4 mm) { p = rect(l + 2 mm, h + 2 mm) - rect(l - 2.4 mm, h - 2.4 mm, corner: 3 mm) }
+  pied = cut(pied_plan, depth: 2.4 mm)
   sketch fut_plan on xy { c = circle(d: 21.8 mm) + rect(2.8 mm, 11.8 mm, center: [0, 5.9 mm]) }
   fut = extrude(fut_plan, ep + 9 mm, down: true)
-  sketch poches_plan on lunette.end { p = rect(22.6 mm, 20.6 mm, center: [0, 11.6 mm], corner: 2.8 mm) + rect(22.6 mm, 20.6 mm, center: [0, -11.6 mm], corner: 2.8 mm) }
-  poches = cut(poches_plan, depth: 7 mm)
+  sketch poche_i_plan on lunette.end { p = circle(d: 21 mm, center: [0, 11.8 mm]) }
+  poche_i = cut(poche_i_plan, depth: 7.4 mm)
+  sketch poche_o_plan on lunette.end { p = rect(25 mm, 21 mm, center: [0, -11.8 mm], corner: 1.4 mm) }
+  poche_o = cut(poche_o_plan, depth: 7.4 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame tete_i = place(origin: [0, 11.6 mm, 0], z: [0, 0, 1])
-  frame tete_o = place(origin: [0, -11.6 mm, 0], z: [0, 0, 1])
+  frame tete_i = place(origin: [0, 11.8 mm, 0], z: [0, 0, 1])
+  frame tete_o = place(origin: [0, -11.8 mm, 0], z: [0, 0, 1])
 }

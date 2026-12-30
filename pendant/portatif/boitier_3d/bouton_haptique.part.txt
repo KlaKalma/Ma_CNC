@@ -1,25 +1,21 @@
 partdown 3
 part "Bague haptique" {
-  // why: a ring, not a knob: the display stays still in its middle on a fixed stem.
+  // why: it turns under the fixed display, so the display's tongue doesn't set its size.
   material "PETG"
   color "#dcdad3"
-  made by print(walls: 4, infill: 40%)
+  made by print(walls: 4, infill: 60%)
   or made by turn then drill, material "6061-T6"
-  param d = 56 mm in 54..58 mm "Diamètre"
-  param haut = 16.2 mm in 15..18 mm "Hauteur au-dessus de la façade"
-  param z_rotor = 2 mm in 1..4 mm "Dessus du rotor"
-  param d_int = 47.4 mm in 47..48 mm "Passage de l'écran fixe"
-  sketch plan on xy(0.8 mm) { c = circle(d: d) - spin(circle(d: 3.4 mm, center: [d / 2 + 0.9 mm, 0]), count: 40) }
-  corps = extrude(plan, haut - 0.8 mm)
-  dessus = chamfer(edges(corps.end, corps.sides), 0.8 mm)
-  logement = hole(corps.start, at: [0, 0], d: 36.6 mm, depth: z_rotor - 0.8 mm)
-  creux = hole(corps.end, at: [0, 0], d: d_int, depth: haut - z_rotor - 4.4 mm)
-  tetes = hole(creux.floor, at: [0, 0], d: 23 mm, depth: 1.8 mm)
-  passage = hole(tetes.floor, at: [0, 0], d: 10.4 mm)
+  param d = 48.5 mm in 47..56 mm "Diamètre"
+  param haut = 9.4 mm in 8.6..9.6 mm "Hauteur au-dessus de la façade"
+  sketch profil on xz { p = polygon([[5.2 mm, 0], [d / 2, 0], [d / 2, haut], [21.4 mm, haut], [21.4 mm, 3.8 mm], [11.5 mm, 3.8 mm], [11.5 mm, 2.6 mm], [5.2 mm, 2.6 mm]]) }
+  corps = revolve(profil, axis: y)
+  sketch stries_plan on xy(haut) { s = spin(circle(d: 3.4 mm, center: [d / 2 + 0.9 mm, 0]), count: 36) }
+  stries = cut(stries_plan)
   // Four M2.5 screws into the rotor, 2.4 mm of thread.
-  vis = hole(tetes.floor, at: ring(center: [0, 0], d: 16 mm, count: 4), d: 2.8 mm)
-  frame siege = place(origin: [0, 0, z_rotor], z: [0, 0, 1])
+  sketch vis_plan on xy(2.6 mm) { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
+  vis = cut(vis_plan)
+  frame siege = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_vis = axis(vis, at: tetes.floor)
-  frame print_bed = place(corps.start, at: [0, 0])
+  frame f_vis = spin(place(origin: [8 mm, 0, 2.6 mm], z: [0, 0, 1]), count: 4, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
 }

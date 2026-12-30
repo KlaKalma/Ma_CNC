@@ -13,6 +13,7 @@ part "Berceau" {
   param bas = 32 mm in 28..36 mm "Demi-largeur de la glissière"
   param conicite = 4 mm in 3..6 mm "Élargissement de la glissière"
   param prof_glis = 10 mm in 9..14 mm "Épaisseur de la glissière"
+  param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
   param d_fix = 6.6 mm in 5.5..9 mm "Trous de fixation (M6)"
 
   let s = sin(angle)
@@ -57,6 +58,15 @@ part "Berceau" {
   sketch entree_plan on glace { t = polygon([[-bas - jeu, 0], [bas + jeu, 0], [bas + jeu + pente * 110 mm, 110 mm], [-bas - jeu - pente * 110 mm, 110 mm]]) }
   sketch fond_plan on fond { t = polygon([[-bas - 8 mm - jeu, 0], [bas + 8 mm + jeu, 0], [bas + 8 mm + jeu + pente * 110 mm, 110 mm], [-bas - 8 mm - jeu - pente * 110 mm, 110 mm]]) }
   rainure = cut(loft: [entree_plan, fond_plan])
+
+  // The other half of the four magnet pairs, in the floor of the slot.
+  frame f_aimant = place(origin: [0, 5 mm * c, h_butee - 5 mm * s], z: [0, s, c], x: [1, 0, 0])
+  sketch aimants_plan on f_aimant { a = repeat(circle(d: d_aimant), at: [[-30 mm, 0], [-10 mm, 0], [10 mm, 0], [30 mm, 0]]) }
+  aimants = cut(aimants_plan, depth: 3.1 mm)
+  frame f_b0 = place(origin: [-30 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
+  frame f_b1 = place(origin: [-10 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
+  frame f_b2 = place(origin: [10 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
+  frame f_b3 = place(origin: [30 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
 
   frame rail = place(origin: [0, 0, h_butee], z: [0, s, c], x: [1, 0, 0])
   frame print_bed = place(oreilles.start, at: [0, 0])

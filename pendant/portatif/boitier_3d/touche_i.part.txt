@@ -1,13 +1,13 @@
 partdown 3
 part "Touche verte I" {
   material "PA66" (density: 1140 kg/m3)
-  color "#2a9a50"
+  color "#24a98c"
   bought
   designation ""
-  sketch plan on xy(4.6 mm) { c = rect(22 mm, 20 mm, corner: 2.5 mm) }
-  corps = extrude(plan, 3.6 mm)
-  bord = fillet(edges(corps.end, corps.sides), 0.6 mm)
-  sketch signe on corps.end { i = rect(2.2 mm, 9 mm) }
+  sketch plan on xy(6.8 mm) { c = circle(d: 20.4 mm) }
+  corps = extrude(plan, 4 mm)
+  bord = fillet(edges(corps.end, corps.sides), 0.5 mm)
+  sketch signe on corps.end { i = rect(2 mm, 8.4 mm) }
   marque = extrude(signe, 0.05 mm)
   color marque "#ffffff"
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])

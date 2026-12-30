@@ -2,6 +2,11 @@ partdown 3
 assembly "Pendant CNC et son berceau" {
   use berceau = part("berceau.part")
   use pendant = assembly("pendant.asm")
+  use aimants_berceau = part("aimant.part", copies: 4)
+  joint j_ab0 = fixed(berceau.f_b0, aimants_berceau[0].pose, same_way: true)
+  joint j_ab1 = fixed(berceau.f_b1, aimants_berceau[1].pose, same_way: true)
+  joint j_ab2 = fixed(berceau.f_b2, aimants_berceau[2].pose, same_way: true)
+  joint j_ab3 = fixed(berceau.f_b3, aimants_berceau[3].pose, same_way: true)
 
   // Lifts straight up along the sloping face, and stops on the cradle's floor.
   joint poser = prismatic(berceau.rail, pendant.glissiere.talon, limit: 0..100 mm, at: 0 mm, same_way: true)

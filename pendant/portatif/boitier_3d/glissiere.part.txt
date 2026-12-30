@@ -9,6 +9,7 @@ part "Glissière" {
   param bas = 32 mm in 28..36 mm "Demi-largeur en bas"
   param conicite = 4 mm in 3..6 mm "Élargissement vers le haut"
   param ep = 10 mm in 9..14 mm "Épaisseur"
+  param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
   let pts = [[-22 mm, -84 mm], [22 mm, -84 mm], [-22 mm, -53 mm], [22 mm, -53 mm], [-22 mm, -22 mm], [22 mm, -22 mm]]
 
   // Narrower at the bottom and toward the cover, so it finds its way in and then holds.
@@ -22,6 +23,14 @@ part "Glissière" {
   trous = cut(trous_plan)
   sketch ecrous_plan on queue.start { e = repeat(ngon(6, across: 7.3 mm), at: [[-22 mm, 84 mm], [22 mm, 84 mm], [-22 mm, 53 mm], [22 mm, 53 mm], [-22 mm, 22 mm], [22 mm, 22 mm]]) }
   ecrous = cut(ecrous_plan, depth: 6 mm)
+
+  // Magnets face down, against the cradle's stop. why: they snap the pendant home, but the dovetail and the stop carry it.
+  sketch aimants_plan on xz(98 mm) { a = repeat(circle(d: d_aimant, center: [0, -70 mm]), at: [[-30 mm, 0], [-10 mm, 0], [10 mm, 0], [30 mm, 0]]) }
+  aimants = cut(aimants_plan, depth: 3.1 mm)
+  frame f_a0 = place(origin: [-30 mm, -97.9 mm, -70 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_a1 = place(origin: [-10 mm, -97.9 mm, -70 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_a2 = place(origin: [10 mm, -97.9 mm, -70 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame f_a3 = place(origin: [30 mm, -97.9 mm, -70 mm], z: [0, -1, 0], x: [1, 0, 0])
 
   frame e0 = place(origin: [-22 mm, -84 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame e1 = place(origin: [22 mm, -84 mm, -69 mm], z: [0, 0, -1], x: [1, 0, 0])

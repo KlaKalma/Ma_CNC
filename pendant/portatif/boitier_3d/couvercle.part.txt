@@ -22,13 +22,13 @@ part "Couvercle arrière" {
 
   // Lip that centres the cover in the shell and keeps splashes out of the seam.
   sketch levre_plan on xy(-60.5 mm) {
-    l = rect(245.4 mm, 205.4 mm, corner: 12.7 mm) - rect(241 mm, 201 mm, corner: 10.5 mm) - repeat(rect(15 mm, 15 mm), at: [[-117 mm, 97 mm], [117 mm, 97 mm], [-117 mm, -97 mm], [117 mm, -97 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-117 mm, -6 mm], [117 mm, -6 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-46 mm, 97 mm], [46 mm, 97 mm], [-54 mm, -97 mm], [54 mm, -97 mm]]) - rect(22 mm, 12 mm, center: [-92 mm, 100 mm])
+    l = rect(245.4 mm, 205.4 mm, corner: 12.7 mm) - rect(241 mm, 201 mm, corner: 10.5 mm) - repeat(rect(15 mm, 15 mm), at: [[-117 mm, 97 mm], [117 mm, 97 mm], [-117 mm, -97 mm], [117 mm, -97 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-117 mm, -6 mm], [117 mm, -6 mm]]) - repeat(rect(27 mm, 20 mm), at: [[-46 mm, 97 mm], [46 mm, 97 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-54 mm, -97 mm], [54 mm, -97 mm]]) - repeat(rect(12 mm, 14 mm), at: [[-38 mm, -98 mm], [38 mm, -98 mm]]) - rect(22 mm, 12 mm, center: [-92 mm, 100 mm])
   }
   levre = extrude(levre_plan, 3.5 mm)
 
   // Low ribs behind the push buttons, where the cradle pushes on the back.
   sketch nervures_plan on xy(-60.5 mm) {
-    n = rect(200 mm, 3 mm, center: [0, -37.5 mm]) + rect(200 mm, 3 mm, center: [0, -68.5 mm]) + rect(80 mm, 3 mm, center: [0, -92 mm]) + rect(3 mm, 86 mm, center: [-34 mm, -51 mm]) + rect(3 mm, 86 mm, center: [34 mm, -51 mm]) + rect(3 mm, 86 mm, center: [0, -51 mm]) + rect(3 mm, 60 mm, center: [-80 mm, -53 mm]) + rect(3 mm, 60 mm, center: [80 mm, -53 mm])
+    n = rect(200 mm, 3 mm, center: [0, -37.5 mm]) + rect(200 mm, 3 mm, center: [0, -68.5 mm]) + rect(62 mm, 3 mm, center: [0, -92 mm]) + rect(3 mm, 78 mm, center: [-34 mm, -47 mm]) + rect(3 mm, 78 mm, center: [34 mm, -47 mm]) + rect(3 mm, 86 mm, center: [0, -51 mm]) + rect(3 mm, 60 mm, center: [-80 mm, -53 mm]) + rect(3 mm, 60 mm, center: [80 mm, -53 mm])
   }
   nervures = extrude(nervures_plan, 5.5 mm)
 
@@ -43,7 +43,7 @@ part "Couvercle arrière" {
   sketch passage_plan on yz { t = rect(5 mm, 2.2 mm, center: [82 mm, -57.6 mm]) + rect(5 mm, 2.2 mm, center: [94.5 mm, -57.6 mm]) }
   passages = cut(passage_plan)
 
-  vis = hole(plaque.end, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
+  vis = hole(plaque.end, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm], [-38 mm, 94 mm], [38 mm, 94 mm]], d: 3.4 mm, counterbore_d: 8 mm, counterbore_depth: 1.7 mm)
   vis_glissiere = hole(plaque.end, at: [[-22 mm, 84 mm], [22 mm, 84 mm], [-22 mm, 53 mm], [22 mm, 53 mm], [-22 mm, 22 mm], [22 mm, 22 mm]], d: 4.5 mm)
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])

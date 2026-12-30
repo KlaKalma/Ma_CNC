@@ -5,7 +5,7 @@ part "Condensateur chimique" {
   bought
   designation "Condensateur chimique radial Ø{d:mm} × {h:mm}"
   param d = 10 mm in 5..10 mm "Diamètre"
-  param h = 13 mm in 11..16 mm "Hauteur"
+  param h = 13 mm in 11..22 mm "Hauteur"
   sketch plan on xy { c = circle(d: d) }
   corps = extrude(plan, h)
   adouci = fillet(edges(corps.end, corps.sides), 0.6 mm)

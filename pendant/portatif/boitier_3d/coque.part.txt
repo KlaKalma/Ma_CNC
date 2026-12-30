@@ -47,13 +47,21 @@ part "Coque" {
     lat = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [(ix + 1 mm + 109.5 mm) / 2, -6 mm])
     lat2 = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [-(ix + 1 mm + 109.5 mm) / 2, -6 mm])
     haut = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, (iy + 1 mm + 89.5 mm) / 2]), at: [[-46 mm, 0], [46 mm, 0]])
+    g_haut = repeat(polygon([[-12 mm, iy + 1 mm], [-4 mm, 90 mm], [4 mm, 90 mm], [12 mm, iy + 1 mm]]), at: [[-46 mm, 0], [46 mm, 0]])
     bas = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, -(iy + 1 mm + 89.5 mm) / 2]), at: [[-54 mm, 0], [54 mm, 0]])
   }
   colonnes = extrude(colonnes_plan, prof - ep_facade)
 
+  // why: short posts that stop under the contact blocks. They hold the cover where the cradle's shoe pulls on it.
+  sketch courts_plan on xy(-prof) { p = repeat(rect(10 mm, iy + 1 mm - 89 mm, center: [0, -(iy + 1 mm + 89 mm) / 2]), at: [[-38 mm, 0], [38 mm, 0]]) }
+  poteaux_courts = extrude(courts_plan, 9 mm)
+  // Thicker top wall between the posts, where the cable can be tugged.
+  sketch renfort_haut_plan on xz(-iy - 0.5 mm) { p = rect(84 mm, 42 mm, center: [0, -35 mm]) - circle(d: 27 mm, center: [22 mm, -30 mm]) }
+  renfort_haut = extrude(renfort_haut_plan, 3 mm)
+
   // Holes for M3 heat-set inserts, front for the face, back for the cover.
   inserts_avant = hole(colonnes.end, at: vis_pts, d: 4 mm, depth: 8 mm)
-  inserts_arriere = hole(colonnes.start, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm]], d: 4 mm, depth: 8 mm)
+  inserts_arriere = hole(colonnes.start + poteaux_courts.start, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm], [-38 mm, 94 mm], [38 mm, 94 mm]], d: 4 mm, depth: 8 mm)
 
   // Thicker patches where the grips bolt on, so four M4 screws spread their pull.
   sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(100 mm, 34 mm, center: [2 mm, -33 mm], corner: 4 mm) - rect(14 mm, 40 mm, center: [-6 mm, -33 mm]) }

@@ -37,13 +37,31 @@ part "Façade" {
   sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 8 mm), at: lcd_vis) }
   bossages_ecrans = extrude(bossages_ecr, 4.2 mm, down: true)
 
-  // why: without these ribs a slap on the stop bent the plate by 4 mm. They run in the lanes between the parts behind it.
-  sketch nervures_plan on xy(-ep) {
-    n = rect(153 mm, 3.4 mm, center: [39.5 mm, 4 mm]) + rect(153 mm, 3.4 mm, center: [39.5 mm, 18 mm])
-    v = rect(3.4 mm, 106 mm, center: [52.2 mm, -35 mm]) + rect(3.4 mm, 80 mm, center: [61 mm, 56 mm]) + rect(3.4 mm, 72 mm, center: [-54 mm, -52 mm])
-    h = rect(107 mm, 4.4 mm, center: [-0.8 mm, -49 mm]) + rect(55 mm, 3.4 mm, center: [88.5 mm, 46 mm])
+  // why: a slap on the stop bent a plain 4 mm plate far too much. So the plate is 7 mm thick wherever nothing sits behind it, with ribs in the lanes.
+  sketch doublure_plan on xy(-ep) {
+    p = rect(232 mm, 192 mm, corner: 6 mm)
+    unites = repeat(rect(32 mm, 42 mm), at: [[col[0], rang[0]], [col[1], rang[0]], [col[2], rang[0]], [col[0], rang[1]], [col[1], rang[1]], [col[2], rang[1]], stop, pot])
+    haptique = circle(d: 78.4 mm, center: hap)
+    ecran = rect(78 mm, 55.4 mm, center: lcd) + slot(from: [-32.5 mm, 34 mm], to: [52.5 mm, 34 mm], width: 9.2 mm) + slot(from: [-32.5 mm, 70 mm], to: [52.5 mm, 70 mm], width: 9.2 mm)
+    ecrous = repeat(circle(d: 10 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg))
+    poteaux = repeat(rect(13 mm, 13 mm), at: [[-115 mm, 95 mm], [115 mm, 95 mm], [-115 mm, -95 mm], [115 mm, -95 mm]]) + repeat(rect(16 mm, 10 mm), at: [[-116 mm, -6 mm], [116 mm, -6 mm]]) + repeat(rect(20 mm, 16 mm), at: [[-46 mm, 96.5 mm], [46 mm, 96.5 mm]]) + repeat(rect(10 mm, 16 mm), at: [[-54 mm, -96.5 mm], [54 mm, -96.5 mm]])
+    d = p - unites - haptique - ecran - ecrous - poteaux
   }
-  nervures = extrude(nervures_plan, 11 mm, down: true)
+  doublure = extrude(doublure_plan, 3 mm, down: true)
+  sketch nerv_a_plan on xz(-5.7 mm) { p = polygon([[-37 mm, -ep], [-26 mm, -ep - 11 mm], [104 mm, -ep - 11 mm], [115 mm, -ep]]) }
+  nerv_a = extrude(nerv_a_plan, 3.4 mm)
+  sketch nerv_b_plan on xz(-19.7 mm) { p = polygon([[-37 mm, -ep], [-26 mm, -ep - 11 mm], [104 mm, -ep - 11 mm], [115 mm, -ep]]) }
+  nerv_b = extrude(nerv_b_plan, 3.4 mm)
+  sketch nerv_c_plan on xz(46.5 mm) { p = polygon([[-54 mm, -ep], [-43 mm, -ep - 11 mm], [41 mm, -ep - 11 mm], [52 mm, -ep]]) }
+  nerv_c = extrude(nerv_c_plan, 5 mm)
+  sketch nerv_d_plan on xz(-47.7 mm) { p = polygon([[61 mm, -ep], [72 mm, -ep - 11 mm], [104 mm, -ep - 11 mm], [115 mm, -ep]]) }
+  nerv_d = extrude(nerv_d_plan, 3.4 mm)
+  sketch nerv_e_plan on yz(50.5 mm) { p = polygon([[-88 mm, -ep], [-77 mm, -ep - 11 mm], [6 mm, -ep - 11 mm], [17 mm, -ep]]) }
+  nerv_e = extrude(nerv_e_plan, 3.4 mm)
+  sketch nerv_f_plan on yz(59.3 mm) { p = polygon([[16 mm, -ep], [27 mm, -ep - 11 mm], [85 mm, -ep - 11 mm], [96 mm, -ep]]) }
+  nerv_f = extrude(nerv_f_plan, 3.4 mm)
+  sketch nerv_g_plan on yz(-55.7 mm) { p = polygon([[-88 mm, -ep], [-77 mm, -ep - 11 mm], [-27 mm, -ep - 11 mm], [-16 mm, -ep]]) }
+  nerv_g = extrude(nerv_g_plan, 3.4 mm)
 
   // One 22 mm hole for each XB4-type unit, with the notch that stops it turning.
   sketch trous22 on xy {
@@ -66,7 +84,7 @@ part "Façade" {
   biseaux = chamfer(edges(plaque.start, fenetres.walls), 2 mm)
 
   // Eight screws into the shell.
-  vis = hole(plaque.start, at: vis_pts, d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
+  vis = hole(plaque.start, at: vis_pts, d: 3.4 mm, counterbore_d: 8 mm, counterbore_depth: 1.7 mm)
 
   // Blind holes for M3 heat-set inserts.
   inserts_haptique = hole(bossages_haptique.end, at: [[hap_vis[0][0], -hap_vis[0][1]], [hap_vis[1][0], -hap_vis[1][1]], [hap_vis[2][0], -hap_vis[2][1]]], d: 4 mm, depth: 7 mm)

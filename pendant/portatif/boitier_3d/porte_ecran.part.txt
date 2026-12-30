@@ -1,24 +1,31 @@
 partdown 3
 part "Porte-écran fixe" {
-  // why: clamped on the stem between two thin nuts, so its height is set by hand and the picture can be turned upright before tightening.
+  // why: the display's tongue reaches 23 mm from the middle. So the fixed cap sits above the turning ring, not inside it, and the ring can be small.
+  // Clamped on the stem between two thin nuts: its height is set by hand, and the picture is turned upright before tightening.
   material "PETG"
   color "#2b2f33"
-  made by print(walls: 4, infill: 60%)
-  param d = 46 mm in 45..47 mm "Diamètre"
+  made by print(walls: 4, infill: 100%)
+  param d = 48.4 mm in 48..54 mm "Diamètre"
+  param languette = 20 mm in 17..21 mm "Largeur de la languette"
   sketch bossage_plan on xy { b = circle(d: 9.2 mm) }
-  bossage = extrude(bossage_plan, 2 mm)
-  sketch corps_plan on xy(1.7 mm) { c = circle(d: d) }
-  corps = extrude(corps_plan, 7.2 mm)
-  // The board sits on a ledge, its parts and its plug in the hollow below.
-  sketch carte_plan on corps.end { c = circle(d: 38.1 mm) + rect(41.2 mm, 17.8 mm, corner: 2.4 mm) }
+  bossage = extrude(bossage_plan, 1.6 mm)
+  sketch moyeu_plan on xy(1.3 mm) { m = circle(d: 20 mm) }
+  moyeu = extrude(moyeu_plan, 5.5 mm)
+  sketch disque_plan on xy(4 mm) { c = circle(d: 41.6 mm) }
+  disque = extrude(disque_plan, 2.8 mm)
+  sketch corps_plan on xy(6.6 mm) { c = circle(d: d) }
+  corps = extrude(corps_plan, 4 mm)
+  // The board and its tongue drop in flush. Below them, a hollow where the thin wires loop.
+  sketch carte_plan on corps.end { c = circle(d: 38.1 mm) + rect(languette + 0.6 mm, 21.95 mm, center: [0, -10.975 mm], corner: [0.1 mm, 0.1 mm, 1.8 mm, 1.8 mm]) }
   logement = cut(carte_plan, depth: 1.6 mm)
-  creux = hole(logement.floor, at: [0, 0], d: 33 mm, depth: 3.6 mm)
-  sketch prise_plan on corps.end { c = rect(21 mm, 10 mm, center: [0, -12 mm], corner: 1 mm) }
-  prise = cut(prise_plan)
-  ecrou = hole(creux.floor, at: [0, 0], d: 10.6 mm, depth: 0.6 mm)
+  sketch creux_plan on corps.end { c = circle(d: 33 mm) }
+  creux = cut(creux_plan, depth: 3.4 mm)
+  sketch creux_l_plan on corps.end { c = rect(languette - 3 mm, 14 mm, center: [0, -13.9 mm], corner: 1.5 mm) }
+  creux_languette = cut(creux_l_plan, depth: 3 mm)
+  ecrou = hole(creux.floor, at: [0, 0], d: 13 mm, depth: 4.8 mm)
   mat = hole(ecrou.floor, at: [0, 0], d: 5.2 mm)
-  vis = hole(corps.end, at: ring(center: [0, 0], d: 41.8 mm, count: 4, start: 45 deg), d: 2 mm, depth: 6.4 mm)
+  vis = hole(corps.end, at: ring(center: [0, 0], d: 43.2 mm, count: 4, start: 45 deg), d: 2 mm, depth: 3.8 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_ecran = place(origin: [0, 0, 10.7 mm], z: [0, 0, 1])
-  frame print_bed = place(corps.start, at: [0, 0])
+  frame f_ecran = place(origin: [0, 0, 12.4 mm], z: [0, 0, 1])
+  frame print_bed = place(corps.end, at: [0, 0])
 }

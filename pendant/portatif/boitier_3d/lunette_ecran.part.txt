@@ -1,19 +1,22 @@
 partdown 3
 part "Lunette orange" {
-  // why: the one orange accent of the design. It doesn't turn: only the grey ring around it does.
+  // why: the one orange accent of the design. It doesn't turn: only the grey ring below it does.
   material "PETG"
   color "#f26a1b"
   made by print(walls: 4, infill: 100%)
-  param d = 46 mm in 45..47 mm "Diamètre"
-  sketch plan on xy(-1.8 mm) { c = circle(d: d) }
-  corps = extrude(plan, 2.7 mm)
-  bord = fillet(edges(corps.end, corps.sides), 0.8 mm)
-  verre = hole(corps.start, at: [0, 0], d: 36.2 mm, depth: 1.8 mm)
-  sketch jour_plan on corps.end { j = circle(d: 33.4 mm) }
-  jour = cut(jour_plan)
-  biseau = chamfer(edges(corps.end, jour.walls), 0.5 mm)
-  vis = hole(corps.end, at: ring(center: [0, 0], d: 41.8 mm, count: 4, start: 45 deg), d: 2.3 mm, counterbore_d: 4 mm, counterbore_depth: 1.3 mm)
+  param d = 48.4 mm in 48..54 mm "Diamètre"
+  param d_verre = 34.3 mm in 33.2..35.4 mm "Logement du verre de montre Ø34"
+  sketch profil on xz { p = polygon([[18.1 mm, -1.8 mm], [d / 2, -1.8 mm], [d / 2, -0.6 mm], [19.2 mm, 2.2 mm], [d_verre / 2, 2.2 mm], [d_verre / 2, 0.05 mm], [18.1 mm, 0.05 mm]]) }
+  corps = revolve(profil, axis: y)
+  // Room for the display's own ribbon, where it folds over the tongue.
+  sketch nappe_plan on xy(-0.9 mm) { n = rect(16 mm, 5 mm, center: [0, -18.6 mm], corner: 1 mm) }
+  nappe = cut(nappe_plan, depth: 2 mm)
+  sketch tetes_plan on xy(4 mm) { t = spin(circle(d: 4.2 mm, center: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg)]), count: 4) }
+  tetes = cut(tetes_plan, depth: 4.6 mm)
+  sketch trous_plan on xy(4 mm) { t = spin(circle(d: 2.3 mm, center: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg)]), count: 4) }
+  trous = cut(trous_plan)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_vis = axis(vis, at: vis.counterbore_floor)
-  frame print_bed = place(corps.start, at: [0, 0])
+  frame f_verre = place(origin: [0, 0, 0.1 mm], z: [0, 0, 1])
+  frame f_vis = spin(place(origin: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg), -0.6 mm], z: [0, 0, 1]), count: 4, about: z)
+  frame print_bed = place(origin: [0, 0, -1.8 mm], z: [0, 0, -1])
 }
