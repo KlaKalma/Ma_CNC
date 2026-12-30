@@ -1,0 +1,81 @@
+partdown 3
+part "Fils des deux écrans" {
+  // A rigid picture of wires that are soft: how they leave each terminal, then their bundle to the board. It proves the room, and it can't tell their exact lengths.
+  // Same origin as the face: its middle, on its front.
+  material "Cuivre isolé" (density: 3200 kg/m3)
+  color "#8a9299"
+  bought
+  designation ""
+  // grand
+  sketch grand_b1_p on xy(-52.1 mm) { r = rect(12.56 mm, 3.2 mm, center: [46.97 mm, 23.1 mm], corner: 0.4 mm) }
+  grand_b1 = extrude(grand_b1_p, 6.7 mm)
+  color grand_b1 "#ddd8c8"
+  sketch grand_b2_p on xy(-52.1 mm) { r = rect(7.48 mm, 3.2 mm, center: [33.21 mm, 23.1 mm], corner: 0.4 mm) }
+  grand_b2 = extrude(grand_b2_p, 6.7 mm)
+  color grand_b2 "#ddd8c8"
+  sketch grand_d3_p on xy(-26 mm) { r = rect(2.54 mm, 20.309 mm, center: [-9.4 mm, 78.015 mm]) - repeat(rect(0.9 mm, 0.9 mm), at: [[-9.4 mm, 86.9 mm], [-9.4 mm, 84.362 mm], [-9.4 mm, 81.823 mm], [-9.4 mm, 79.285 mm], [-9.4 mm, 76.746 mm], [-9.4 mm, 74.208 mm], [-9.4 mm, 71.669 mm], [-9.4 mm, 69.131 mm]]) }
+  grand_d3 = extrude(grand_d3_p, 13.8 mm)
+  color grand_d3 "#1b1d1f"
+  grand_f1 = tube(along: [[52.05 mm, 23.1 mm, -46.4 mm], [52.05 mm, 23.1 mm, -43.4 mm], [46.97 mm, 23.1 mm, -37.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f1 "#c8302a"
+  grand_f2 = tube(along: [[49.51 mm, 23.1 mm, -46.4 mm], [49.51 mm, 23.1 mm, -43.4 mm], [46.97 mm, 23.1 mm, -37.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f2 "#1d1f21"
+  grand_f3 = tube(along: [[46.97 mm, 23.1 mm, -46.4 mm], [46.97 mm, 23.1 mm, -37.1 mm]], d: 1.3 mm)
+  color grand_f3 "#2f6fd0"
+  grand_f4 = tube(along: [[44.43 mm, 23.1 mm, -46.4 mm], [44.43 mm, 23.1 mm, -43.4 mm], [46.97 mm, 23.1 mm, -37.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f4 "#e2b21b"
+  grand_f5 = tube(along: [[41.89 mm, 23.1 mm, -46.4 mm], [41.89 mm, 23.1 mm, -43.4 mm], [46.97 mm, 23.1 mm, -37.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f5 "#e07a24"
+  grand_f6 = tube(along: [[35.75 mm, 23.1 mm, -46.4 mm], [35.75 mm, 23.1 mm, -43.4 mm], [33.21 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f6 "#2f9e4f"
+  grand_f7 = tube(along: [[33.21 mm, 23.1 mm, -46.4 mm], [33.21 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm)
+  color grand_f7 "#e9e7e0"
+  grand_f8 = tube(along: [[30.67 mm, 23.1 mm, -46.4 mm], [30.67 mm, 23.1 mm, -43.4 mm], [33.21 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color grand_f8 "#7a4fb0"
+  grand_f9 = tube(along: [[-9.4 mm, 86.9 mm, -25.2 mm], [-9.4 mm, 86.9 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f9 "#c8302a"
+  grand_f10 = tube(along: [[-9.4 mm, 84.362 mm, -25.2 mm], [-9.4 mm, 84.362 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f10 "#1d1f21"
+  grand_f11 = tube(along: [[-9.4 mm, 81.823 mm, -25.2 mm], [-9.4 mm, 81.823 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f11 "#2f6fd0"
+  grand_f12 = tube(along: [[-9.4 mm, 79.285 mm, -25.2 mm], [-9.4 mm, 79.285 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f12 "#e2b21b"
+  grand_f13 = tube(along: [[-9.4 mm, 76.746 mm, -25.2 mm], [-9.4 mm, 76.746 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f13 "#e07a24"
+  grand_f14 = tube(along: [[-9.4 mm, 74.208 mm, -25.2 mm], [-9.4 mm, 74.208 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f14 "#2f9e4f"
+  grand_f15 = tube(along: [[-9.4 mm, 71.669 mm, -25.2 mm], [-9.4 mm, 71.669 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f15 "#e9e7e0"
+  grand_f16 = tube(along: [[-9.4 mm, 69.131 mm, -25.2 mm], [-9.4 mm, 69.131 mm, -28.5 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 1.2 mm, bend: 3 mm)
+  color grand_f16 "#7a4fb0"
+  grand_f17 = tube(along: [[46.97 mm, 23.1 mm, -37.1 mm], [-9.4 mm, 78.015 mm, -35 mm]], d: 4.6 mm)
+  color grand_f17 "#8a9299"
+  grand_f18 = tube(along: [[40.466 mm, 29.436 mm, -36.858 mm], [33.21 mm, 23.1 mm, -39.1 mm]], d: 3.1 mm)
+  color grand_f18 "#8a9299"
+  // rond
+  sketch rond_b1_p on xy(-52.1 mm) { r = rect(10.02 mm, 3.2 mm, center: [20.74 mm, 23.1 mm], corner: 0.4 mm) }
+  rond_b1 = extrude(rond_b1_p, 6.7 mm)
+  color rond_b1 "#ddd8c8"
+  sketch rond_b2_p on xy(-52.1 mm) { r = rect(7.48 mm, 3.2 mm, center: [8.31 mm, 23.1 mm], corner: 0.4 mm) }
+  rond_b2 = extrude(rond_b2_p, 6.7 mm)
+  color rond_b2 "#ddd8c8"
+  rond_f1 = tube(along: [[24.55 mm, 23.1 mm, -46.4 mm], [24.55 mm, 23.1 mm, -43.4 mm], [20.74 mm, 23.1 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f1 "#c8302a"
+  rond_f2 = tube(along: [[22.01 mm, 23.1 mm, -46.4 mm], [22.01 mm, 23.1 mm, -43.4 mm], [20.74 mm, 23.1 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f2 "#1d1f21"
+  rond_f3 = tube(along: [[19.47 mm, 23.1 mm, -46.4 mm], [19.47 mm, 23.1 mm, -43.4 mm], [20.74 mm, 23.1 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f3 "#2f6fd0"
+  rond_f4 = tube(along: [[16.93 mm, 23.1 mm, -46.4 mm], [16.93 mm, 23.1 mm, -43.4 mm], [20.74 mm, 23.1 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f4 "#2f9e4f"
+  rond_f5 = tube(along: [[10.85 mm, 23.1 mm, -46.4 mm], [10.85 mm, 23.1 mm, -43.4 mm], [8.31 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f5 "#e2b21b"
+  rond_f6 = tube(along: [[8.31 mm, 23.1 mm, -46.4 mm], [8.31 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm)
+  color rond_f6 "#e07a24"
+  rond_f7 = tube(along: [[5.77 mm, 23.1 mm, -46.4 mm], [5.77 mm, 23.1 mm, -43.4 mm], [8.31 mm, 23.1 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color rond_f7 "#e9e7e0"
+  rond_f8 = tube(along: [[-63.2 mm, -69.5 mm, -33.2 mm], [-59.5 mm, -69.5 mm, -33.2 mm], [-38.8 mm, -44.6 mm, -54.4 mm], [4.4 mm, 5 mm, -53.6 mm], [20.74 mm, 23.1 mm, -38.1 mm]], d: 3.8 mm, bend: 4 mm)
+  color rond_f8 "#2c5f86"
+  rond_f9 = tube(along: [[16.44 mm, 18.337 mm, -42.179 mm], [8.31 mm, 23.1 mm, -39.1 mm]], d: 3.1 mm)
+  color rond_f9 "#2c5f86"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

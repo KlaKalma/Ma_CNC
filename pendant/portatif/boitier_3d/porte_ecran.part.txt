@@ -1,21 +1,31 @@
 partdown 3
 part "Porte-écran fixe" {
   // why: the only thing inside the crown that doesn't turn. It screws onto the hollow stem and stays 0.6 mm clear of everything that moves.
-  // z = 0 is the top of the rotor. A thin bowl that prints on its flat foot, without supports.
+  // z = 0 is the top of the rotor. A thin bowl on a flat foot. Two arms carry the tongue, and two small screws through its own holes hold the display and stop it turning.
   material "PETG"
   color "#2b2f33"
   made by print(walls: 4, infill: 100, layer: 0.12 mm)
   param d_carte = 38.3 mm in 38..38.8 mm "Logement du disque Ø38 de l'écran"
-  // why: narrower than the ring of lugs in the crown, or it could not be lowered past them.
   let re = d_carte / 2 + 1.35 mm
   sketch profil on xz { p = polygon([[0, 3.6 mm], [re - 4.95 mm, 3.6 mm], [re, 8.55 mm], [re, 10.4 mm], [d_carte / 2, 10.4 mm], [d_carte / 2, 9 mm], [17.2 mm, 9 mm], [17.2 mm, 7.5 mm], [14.9 mm, 5.2 mm], [5 mm, 5.2 mm], [5 mm, 6.6 mm], [0, 6.6 mm]], corner: [0.1 mm, 1 mm, 1 mm, 0.3 mm, 0.3 mm, 0.1 mm, 0.3 mm, 0.8 mm, 1.6 mm, 1 mm, 0.4 mm, 0.1 mm]) }
   corps = revolve(profil, axis: y)
-  // The rim is open for the display's chin. The two flats beside the chin meet the rim's ends, so the display can't turn.
-  sketch menton_plan on xy(12 mm) { c = rect(23.3 mm, 12 mm, center: [0, -20 mm]) }
+  sketch bras_plan on xy(9 mm) { b = slot(from: [-9.7 mm, -17.5 mm], to: [-9.7 mm, -20.6 mm], width: 5.2 mm) + slot(from: [9.7 mm, -17.5 mm], to: [9.7 mm, -20.6 mm], width: 5.2 mm) }
+  bras = extrude(bras_plan, 5.4 mm, down: true)
+  // The arms' undersides rise with the hub that turns below them.
+  sketch biais_plan on xz { b = polygon([[0, 3 mm], [20.4 mm, 3 mm], [20.4 mm, 3.6 mm], [26 mm, 7.15 mm], [26 mm, 12 mm], [0, 12 mm]]) }
+  biais = cut(biais_plan, axis: y, outside: true)
+  // The rim is open for the display's tongue, and lower in the middle for its seven wires.
+  sketch menton_plan on xy(12 mm) { c = rect(23.3 mm, 14 mm, center: [0, -21 mm]) }
   passage_menton = cut(menton_plan, depth: 3 mm)
+  sketch fils_plan on xy(12 mm) { c = rect(13.6 mm, 16 mm, center: [0, -21.5 mm]) }
+  passage_fils = cut(fils_plan, depth: 5.2 mm)
+  sketch vis_plan on xy(12 mm) { v = repeat(circle(d: 2.1 mm), at: [[-9.7 mm, -20.6 mm], [9.7 mm, -20.6 mm]]) }
+  avant_trous = cut(vis_plan, depth: 20 mm)
   frame dessous = place(origin: [0, 0, 3.6 mm], z: [0, 0, -1])
   mat = hole(dessous, at: [0, 0], thread: "M5")
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_ecran = place(origin: [0, 0, 12 mm], z: [0, 0, 1])
+  frame f_vis0 = place(origin: [-9.7 mm, -20.6 mm, 10.6 mm], z: [0, 0, 1])
+  frame f_vis1 = place(origin: [9.7 mm, -20.6 mm, 10.6 mm], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 3.6 mm], z: [0, 0, -1])
 }

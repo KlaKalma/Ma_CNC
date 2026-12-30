@@ -1,6 +1,6 @@
 partdown 3
 part "Poignée" {
-  // why: a separate piece, so that the 246 mm shell still fits a 256 mm printer bed.
+  // why: a separate piece, so that the 250 mm shell still fits a 256 mm printer bed.
   material "PETG"
   color "#3b4045"
   made by print(walls: 4, infill: 20)
@@ -9,22 +9,22 @@ part "Poignée" {
   param saillie = 34 mm in 28..40 mm "Largeur de prise"
   param ep = 38 mm in 32..46 mm "Épaisseur de prise"
   param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
-  param x0 = 123 mm in 123..125 mm "Plan d'appui sur la coque"
+  param x0 = 125 mm in 123..127 mm "Plan d'appui sur la coque"
 
   // Drawn 14 mm too deep, rounded all round, then cut flat where it meets the shell.
   sketch plan on xy(-31 mm - ep / 2) {
-    contour = polygon([[x0 - 14 mm, -92 mm], [x0 + saillie - 3 mm, -65 mm], [x0 + saillie, 22 mm], [x0 - 14 mm, 62 mm]], corner: [1 mm, 24 mm, 34 mm, 1 mm])
+    contour = polygon([[x0 - 14 mm, -102 mm], [x0 + saillie - 3 mm, -75 mm], [x0 + saillie, 14 mm], [x0 - 14 mm, 54 mm]], corner: [1 mm, 24 mm, 34 mm, 1 mm])
   }
   corps = extrude(plan, ep)
   rond = fillet(edges(corps.start + corps.end, corps.sides), 13 mm)
   appui = cut(below: yz(x0))
 
   // Shallow ridges give a wet or gloved hand something to hold.
-  sketch stries_plan on xy { s = repeat(rect(2 mm, 2 mm, center: [x0 + saillie, 0]), at: row(from: [-2.33 mm, -46 mm], to: [-0.53 mm, 8 mm], count: 10)) }
+  sketch stries_plan on xy { s = repeat(rect(2 mm, 2 mm, center: [x0 + saillie, 0]), at: row(from: [-2.33 mm, -56 mm], to: [-0.53 mm, 0], count: 10)) }
   stries = cut(stries_plan)
 
   // Holes for M4 screws that cut their own thread, screwed from inside the shell, with a lead-in.
-  trous = hole(appui.near([x0, -20 mm, -31 mm]), at: [[x0, -54 mm, -22 mm], [x0, 16 mm, -22 mm], [x0, -54 mm, -42 mm], [x0, 16 mm, -42 mm]], d: d_m4, countersink_d: 4.8 mm, depth: 12 mm)
+  trous = hole(appui.near([x0, -27 mm, -31 mm]), at: [[x0, -62 mm, -22 mm], [x0, 8 mm, -22 mm], [x0, -62 mm, -42 mm], [x0, 8 mm, -42 mm]], d: d_m4, countersink_d: 4.8 mm, depth: 12 mm)
   frame print_bed = place(origin: [x0, 0, -31 mm], z: [-1, 0, 0])
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

@@ -9,14 +9,14 @@ part "Bride USB" {
   param cable = 4.8 mm in 3..7 mm "Diamètre du câble USB"
 
   // Seen from above the pendant: the web sits in the notch, a flange on each side.
-  sketch ame_plan on xz(-95.2 mm) { a = rect(13.6 mm, 15.8 mm, center: [0, -55.1 mm], corner: [0.1 mm, 0.1 mm, 2.3 mm, 2.3 mm]) }
+  sketch ame_plan on xz(-122.2 mm) { a = rect(13.6 mm, 15.8 mm, center: [0, -55.1 mm], corner: [0.1 mm, 0.1 mm, 2.3 mm, 2.3 mm]) }
   ame = extrude(ame_plan, 3.6 mm)
-  sketch int_plan on xz(-91.7 mm) { a = rect(16.4 mm, 17 mm, center: [0, -54.5 mm], corner: 1.5 mm) }
+  sketch int_plan on xz(-118.7 mm) { a = rect(16.4 mm, 17 mm, center: [0, -54.5 mm], corner: 1.5 mm) }
   joue_int = extrude(int_plan, 2.4 mm)
-  sketch ext_plan on xz(-97.4 mm) { a = rect(19 mm, 17 mm, center: [0, -54.5 mm], corner: 2.5 mm) }
+  sketch ext_plan on xz(-124.4 mm) { a = rect(19 mm, 17 mm, center: [0, -54.5 mm], corner: 2.5 mm) }
   joue_ext = extrude(ext_plan, 2.2 mm)
   adouci = chamfer(edges(joue_ext.end, joue_ext.sides), 1 mm)
-  sketch canal_plan on xz(-84 mm) { c = circle(d: cable - 0.2 mm, center: [0, -47 mm - cable / 2]) + rect(cable - 0.2 mm, 12 mm, center: [0, -47 mm - cable / 2 + 6 mm]) }
+  sketch canal_plan on xz(-111 mm) { c = circle(d: cable - 0.2 mm, center: [0, -47 mm - cable / 2]) + rect(cable - 0.2 mm, 12 mm, center: [0, -47 mm - cable / 2 + 6 mm]) }
   canal = cut(canal_plan, depth: 20 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

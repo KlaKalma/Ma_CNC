@@ -63,7 +63,7 @@ part "Berceau" {
 
   vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 8 mm, counterbore_depth: 2 mm)
 
-  aimants = hole(panneau.side(p.edge[3]), at: [[-49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.1 mm)
+  aimants = hole(panneau.side(p.edge[3]), at: [[-50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.1 mm)
   frame f_aimants = axis(aimants, at: aimants.floor)
   frame rail = place(origin: [0, 0, h_pied], z: [0, s, c], x: [1, 0, 0])
   frame print_bed = place(base.start, at: [0, 0])

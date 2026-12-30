@@ -1,0 +1,18 @@
+partdown 3
+part "Câble USB" {
+  // A rigid picture of wires that are soft: how they leave each terminal, then their bundle to the board. It proves the room, and it can't tell their exact lengths.
+  // Same origin as the face: its middle, on its front.
+  material "Câble PVC" (density: 2000 kg/m3)
+  color "#8a9299"
+  bought
+  designation ""
+  // usb
+  sketch usb_b1_p on xy(-47.5 mm) { r = rect(18.4 mm, 12 mm, center: [74.8 mm, 41.5 mm], corner: 2 mm) }
+  usb_b1 = extrude(usb_b1_p, 6.6 mm)
+  color usb_b1 "#2a2d31"
+  usb_e2 = tube(along: [[83.5 mm, 41.5 mm, -44.2 mm], [90 mm, 41.5 mm, -44.2 mm]], d: 6 mm)
+  color usb_e2 "#2a2d31"
+  usb_f1 = tube(along: [[89.5 mm, 41.5 mm, -44.2 mm], [94 mm, 41.5 mm, -44.2 mm], [91.6 mm, 72.2 mm, -53.6 mm], [92 mm, 99 mm, -55 mm], [92 mm, 107.5 mm, -55 mm], [92 mm, 113.5 mm, -49.4 mm], [92 mm, 136 mm, -49.4 mm]], d: 4.56 mm, bend: 4 mm)
+  color usb_f1 "#3a3f45"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

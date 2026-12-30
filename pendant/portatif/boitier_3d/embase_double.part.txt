@@ -17,6 +17,9 @@ part "Embase double, 2NO" {
   plaque = extrude(plaque_plan, 6 mm, down: true)
   sketch blocs_plan on xy(-ep - 15 mm) { b = rect(10 mm, 39 mm, center: [-9.6 mm, 0], corner: 0.8 mm) + rect(10 mm, 39 mm, center: [9.6 mm, 0], corner: 0.8 mm) }
   blocs = extrude(blocs_plan, arriere - ep - 15 mm, down: true)
+  // Wire entries, at both ends of each block, parallel to the face.
+  sketch entrees_plan on xz(21 mm) { e = repeat(circle(d: 3.6 mm), at: [[-9.6 mm, 8 mm - arriere], [9.6 mm, 8 mm - arriere]]) }
+  entrees = cut(entrees_plan, depth: 42 mm)
   // Yellow lever that unlocks the head.
   sketch levier_plan on xy(-ep - 10.4 mm) { l = rect(20 mm, 1.8 mm, center: [0, -20.6 mm], corner: 0.6 mm) + rect(8 mm, 1.8 mm, center: [6 mm, 20.6 mm], corner: 0.6 mm) }
   levier = extrude(levier_plan, 3.4 mm, down: true)

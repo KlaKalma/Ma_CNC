@@ -7,9 +7,9 @@ part "Coque" {
   made by print(walls: 4, infill: 25)
   or made by print(process: "SLS"), material "PA12"
 
-  param largeur = 246 mm in 246..250 mm "Largeur hors tout"
-  param hauteur = 190 mm in 190..194 mm "Hauteur hors tout"
-  // why: 63, not 60, so that the USB plug passes under the feed potentiometer.
+  param largeur = 250 mm in 250..254 mm "Largeur hors tout"
+  param hauteur = 244 mm in 244..248 mm "Hauteur hors tout"
+  // why: 63, not 60, so that the USB plug and the wires pass behind the contact blocks.
   param prof = 63 mm in 62..80 mm "Profondeur sans le couvercle"
   param paroi = 3 mm in 2.4..5 mm "Épaisseur des parois"
   param jeu = 0.3 mm in 0.1..0.6 mm "Jeu autour de la façade"
@@ -17,7 +17,7 @@ part "Coque" {
   param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
   param cable_usb_x = 92 mm in 91..93 mm "Position du câble USB"
 
-  let vis_pts = [[-108 mm, 80 mm], [-65 mm, 81 mm], [65 mm, 81 mm], [108 mm, 80 mm], [-108 mm, 28 mm], [108 mm, 28 mm], [-108 mm, -80 mm], [-53 mm, -81 mm], [53 mm, -81 mm], [108 mm, -80 mm]]
+  let vis_pts = [[-110 mm, 108.2 mm], [-60 mm, 108.5 mm], [31.2 mm, 108.5 mm], [111 mm, 108.2 mm], [-113 mm, 28.5 mm], [112.5 mm, 41 mm], [-110 mm, -107 mm], [-54 mm, -107.5 mm], [60 mm, -107.5 mm], [110 mm, -107 mm]]
   let ix = largeur / 2 - paroi
   let iy = hauteur / 2 - paroi
   let z_poteau = -ep_facade - 3.1 mm
@@ -28,82 +28,81 @@ part "Coque" {
   arrondi_avant = fillet(edges(bloc.end, bloc.sides), 3.5 mm)
 
   // Recess that takes the face plate flush.
-  sketch feuillure_plan on xy { contour = rect(234 mm + 2 * jeu, 178 mm + 2 * jeu, corner: 10 mm + jeu) }
+  sketch feuillure_plan on xy { contour = rect(238 mm + 2 * jeu, 232 mm + 2 * jeu, corner: 10 mm + jeu) }
   feuillure = cut(feuillure_plan, depth: ep_facade)
 
   // Opening behind the face, which leaves a 3 mm ledge all round.
-  sketch jour_plan on xy { contour = rect(228 mm, 172 mm, corner: 7 mm) }
+  sketch jour_plan on xy { contour = rect(232 mm, 226 mm, corner: 7 mm) }
   jour = cut(jour_plan, depth: 9 mm)
 
   // Main cavity, joined to the ledge by a 45 degree slope.
-  sketch pente_a on xy(-8 mm) { contour = rect(228 mm, 172 mm, corner: 7 mm) }
-  sketch pente_b on xy(-8 mm - (ix - 114 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
+  sketch pente_a on xy(-8 mm) { contour = rect(232 mm, 226 mm, corner: 7 mm) }
+  sketch pente_b on xy(-8 mm - (ix - 116 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
   pente = cut(loft: [pente_a, pente_b])
-  sketch cavite_plan on xy(-8 mm - (ix - 114 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
+  sketch cavite_plan on xy(-8 mm - (ix - 116 mm)) { contour = rect(2 * ix, 2 * iy, corner: 13 mm) }
   cavite = cut(cavite_plan, depth: prof)
 
   // Full-height posts for the M4 screws of the face and of the cover, 3 mm round at every root.
   sketch colonnes_plan on xy(-prof) {
     bord = rect(largeur - 2 mm, hauteur - 2 mm, corner: 15 mm)
-    murs = rect(1.6 mm, 187.2 mm, center: [-120.8 mm, 0]) + rect(1.6 mm, 187.2 mm, center: [120.8 mm, 0]) + rect(243.2 mm, 1.6 mm, center: [0, -92.8 mm]) + rect(243.2 mm, 1.6 mm, center: [0, 92.8 mm])
-    poteaux = rect(18.5 mm, 18.8 mm, center: [-112.35 mm, -84.2 mm]) + rect(18.5 mm, 18.8 mm, center: [-112.35 mm, 84.2 mm]) + rect(18.5 mm, 11 mm, center: [-112.35 mm, 28 mm]) + rect(10.8 mm, 18.1 mm, center: [-53 mm, -84.55 mm]) + rect(18.5 mm, 18.8 mm, center: [112.35 mm, -84.2 mm]) + rect(18.5 mm, 18.8 mm, center: [112.35 mm, 84.2 mm]) + rect(18.5 mm, 11 mm, center: [112.35 mm, 28 mm]) + rect(10.8 mm, 18.1 mm, center: [53 mm, -84.55 mm])
+    murs = rect(1.6 mm, 241.2 mm, center: [-122.8 mm, 0]) + rect(1.6 mm, 241.2 mm, center: [122.8 mm, 0]) + rect(247.2 mm, 1.6 mm, center: [0, -119.8 mm]) + rect(247.2 mm, 1.6 mm, center: [0, 119.8 mm])
+    poteaux = rect(18.5 mm, 17.6 mm, center: [-114.35 mm, 111.8 mm]) + rect(17.5 mm, 17.6 mm, center: [114.85 mm, 111.8 mm]) + rect(15.5 mm, 10.8 mm, center: [-115.85 mm, 28.5 mm]) + rect(16 mm, 10.8 mm, center: [115.6 mm, 41 mm]) + rect(18.5 mm, 18.8 mm, center: [-114.35 mm, -111.2 mm]) + rect(10.8 mm, 18.6 mm, center: [-54 mm, -111.3 mm]) + rect(10.8 mm, 18.6 mm, center: [60 mm, -111.3 mm]) + rect(18.5 mm, 18.8 mm, center: [114.35 mm, -111.2 mm])
     tout = round(murs + poteaux, 3 mm) & bord
   }
   colonnes = extrude(colonnes_plan, prof + z_poteau)
-  // Low posts for the cover beside the board, and slim ribs that stiffen the two long walls.
+  // Low posts for the cover above the board, and slim ribs that stiffen the two long walls.
   sketch basses_plan on xy(-prof) {
     bord = rect(largeur - 2 mm, hauteur - 2 mm, corner: 15 mm)
-    murs = rect(243.2 mm, 1.6 mm, center: [0, -92.8 mm]) + rect(243.2 mm, 1.6 mm, center: [0, 92.8 mm])
-    poteaux = rect(10.8 mm, 10.4 mm, center: [-77 mm, 88.4 mm]) + rect(10.8 mm, 10.4 mm, center: [77 mm, 88.4 mm]) + rect(3 mm, 4.4 mm, center: [-26 mm, -91.4 mm]) + rect(3 mm, 4.4 mm, center: [0, -91.4 mm]) + rect(3 mm, 4.4 mm, center: [26 mm, -91.4 mm]) + rect(3 mm, 4.6 mm, center: [-46 mm, 91.3 mm]) + rect(3 mm, 4.6 mm, center: [-24 mm, 91.3 mm]) + rect(3 mm, 4.6 mm, center: [24 mm, 91.3 mm])
+    murs = rect(247.2 mm, 1.6 mm, center: [0, -119.8 mm]) + rect(247.2 mm, 1.6 mm, center: [0, 119.8 mm])
+    poteaux = rect(10.8 mm, 10.4 mm, center: [-60 mm, 115.4 mm]) + rect(10.8 mm, 10.4 mm, center: [12 mm, 115.4 mm]) + rect(3 mm, 4.4 mm, center: [-20 mm, -118.4 mm]) + rect(3 mm, 4.4 mm, center: [18 mm, -118.4 mm]) + rect(3 mm, 4.6 mm, center: [-38 mm, 118.3 mm])
     tout = round(murs + poteaux, 1.2 mm) & bord
   }
   basses = extrude(basses_plan, 40 mm)
 
   // Two gussets on the top wall for the face, 45 degrees below.
-  sketch gousset_g_plan on yz(-70 mm) { p = polygon([[iy + 1 mm, z_poteau], [75.6 mm, z_poteau], [75.6 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 28.4 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
+  sketch gousset_g_plan on yz(-65 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
   gousset_g = extrude(gousset_g_plan, 10 mm)
-  sketch gousset_d_plan on yz(60 mm) { p = polygon([[iy + 1 mm, z_poteau], [75.6 mm, z_poteau], [75.6 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 28.4 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
+  sketch gousset_d_plan on yz(26.2 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
   gousset_d = extrude(gousset_d_plan, 10 mm)
-  // Two shelves under the face, beside the stop and the I/O button: a push there goes straight into the walls.
-  sketch tablette_d_plan on xz(-77 mm) { p = polygon([[ix + 1 mm, z_poteau], [105.5 mm, z_poteau], [105.5 mm, z_poteau - 2.5 mm], [ix + 1 mm, z_poteau - 18 mm]]) }
-  tablette_droite = extrude(tablette_d_plan, 46 mm)
-  tablette_gauche = mirror(tablette_droite, across: yz)
+  // Shelf under the face, beside the stop: a push there goes straight into the wall.
+  sketch tablette_d_plan on xz(-100 mm) { p = polygon([[ix + 1 mm, z_poteau], [108.4 mm, z_poteau], [108.4 mm, z_poteau - 2.5 mm], [ix + 1 mm, z_poteau - 17.1 mm]]) }
+  tablette_droite = extrude(tablette_d_plan, 50 mm)
 
   // Holes for M4 screws that cut their own thread, with a lead-in.
   trous_avant = hole(colonnes.end + gousset_g.top + gousset_d.top, at: vis_pts, d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
-  trous_arriere = hole(colonnes.start + basses.start, at: [[-108 mm, -80 mm], [-77 mm, -87.2 mm], [77 mm, -87.2 mm], [108 mm, -80 mm], [-108 mm, -28 mm], [108 mm, -28 mm], [-108 mm, 80 mm], [-53 mm, 81 mm], [53 mm, 81 mm], [108 mm, 80 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
+  trous_arriere = hole(colonnes.start + basses.start, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-113 mm, -28.5 mm], [112.5 mm, -41 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
 
   // Thicker wall where the grips bolt on, bevelled all round so that it prints without supports.
-  sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(92 mm, 36 mm, center: [-20 mm, -32 mm], corner: 5 mm) }
+  sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(92 mm, 36 mm, center: [-27 mm, -32 mm], corner: 5 mm) }
   renfort_gauche = extrude(renfort_g_plan, 3 mm)
   biais_gauche = chamfer(edges(renfort_gauche.end, renfort_gauche.sides), 2.45 mm)
   renfort_droit = mirror(renfort_gauche + biais_gauche, across: yz)
-  sketch vis_plan on yz(-115 mm) { v = repeat(circle(d: 4.5 mm), at: [[-54 mm, -22 mm], [16 mm, -22 mm], [-54 mm, -42 mm], [16 mm, -42 mm]]) }
+  sketch vis_plan on yz(-117 mm) { v = repeat(circle(d: 4.5 mm), at: [[-62 mm, -22 mm], [8 mm, -22 mm], [-62 mm, -42 mm], [8 mm, -42 mm]]) }
   trous_poignee_g = cut(vis_plan, depth: 10 mm)
   trous_poignee_d = mirror(trous_poignee_g, across: yz)
 
   // USB cable: a notch open to the back, so the plug passes without being cut off.
-  sketch encoche_plan on xz(-89 mm) { e = rect(14 mm, 17 mm, center: [cable_usb_x, 7.5 mm - prof], corner: [0.1 mm, 0.1 mm, 2 mm, 2 mm]) }
+  sketch encoche_plan on xz(-116 mm) { e = rect(14 mm, 17 mm, center: [cable_usb_x, 7.5 mm - prof], corner: [0.1 mm, 0.1 mm, 2 mm, 2 mm]) }
   encoche_usb = cut(encoche_plan, depth: 10 mm)
 
   // Cable gland: the wall is 4.5 mm thick there, enough for its nut, with its usual 10 mm of thread.
-  sketch rond_pe_plan on xz(-iy - 0.5 mm) { r = circle(d: 34 mm, center: [0, -26 mm]) }
+  sketch rond_pe_plan on xz(-iy - 0.5 mm) { r = circle(d: 34 mm, center: [-8 mm, -26 mm]) }
   rond_pe = extrude(rond_pe_plan, 2 mm)
   biais_pe = chamfer(edges(rond_pe.end, rond_pe.sides), 1.45 mm)
-  sketch pe_plan on xz(-86 mm) { t = circle(d: 16.4 mm, center: [0, -26 mm]) }
+  sketch pe_plan on xz(-113 mm) { t = circle(d: 16.4 mm, center: [-8 mm, -26 mm]) }
   trou_presse_etoupe = cut(pe_plan, depth: 12 mm)
 
   frame avant = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame avant_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame f_bride = place(origin: [cable_usb_x, 0, 0], z: [0, 0, 1])
-  frame vg0 = place(origin: [-117.5 mm, -54 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame vd0 = place(origin: [117.5 mm, -54 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame vg1 = place(origin: [-117.5 mm, 16 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame vd1 = place(origin: [117.5 mm, 16 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame vg2 = place(origin: [-117.5 mm, -54 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame vd2 = place(origin: [117.5 mm, -54 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame vg3 = place(origin: [-117.5 mm, 16 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame vd3 = place(origin: [117.5 mm, 16 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vg0 = place(origin: [-119.5 mm, -62 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vd0 = place(origin: [119.5 mm, -62 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vg1 = place(origin: [-119.5 mm, 8 mm, -22 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vd1 = place(origin: [119.5 mm, 8 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vg2 = place(origin: [-119.5 mm, -62 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vd2 = place(origin: [119.5 mm, -62 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame vg3 = place(origin: [-119.5 mm, 8 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vd3 = place(origin: [119.5 mm, 8 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(origin: [0, 0, -prof], z: [0, 0, -1])
-  frame f_presse_etoupe = place(origin: [0, hauteur / 2, -26 mm], z: [0, 1, 0])
+  frame f_presse_etoupe = place(origin: [-8 mm, hauteur / 2, -26 mm], z: [0, 1, 0])
 }

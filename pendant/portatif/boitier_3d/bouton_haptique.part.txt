@@ -1,42 +1,39 @@
 partdown 3
-part "Couronne moletée" {
-  // why: hub and crown are one piece, so nothing is screwed from the side and the wall can be thin. It narrows to little more than the motor at the face.
-  // The user wants the glass and the knurl to turn with the motor, up to the very top. Only the display inside stays still.
-  // z = 0 is the top of the rotor. It prints on its foot, and every overhang is 45 degrees or steeper.
+part "Moyeu du bouton" {
+  // why: the display's tongue turns nowhere, but the crown passes around it, so the dial is wide at that level only. This hub starts as narrow as the motor and opens like a flower right under the tongue.
+  // z = 0 is the top of the rotor. It prints on its foot, without supports. Its outside slopes at 60 degrees, about the limit, so print it slowly with full cooling.
   material "PETG"
   color "#dcdad3"
   made by print(walls: 4, infill: 100, layer: 0.12 mm)
   or made by turn then mill, material "6061-T6"
+  param paroi = 1.1 mm in 0.95..2 mm "Paroi au niveau de la languette"
   use ecran = part("ecran_rond.part")
   // The display's cut edge, then 0.35 mm of air.
   let r_int = ecran.coupe + 0.35 mm
-  param paroi = 1.05 mm in 0.95..2 mm "Paroi au niveau de l'écran"
-  param stries: count = 60 in 36..80 "Nombre de stries"
   let d = 2 * (r_int + paroi)
-  let haut = 15.6 mm
-  let r_col = max(17.9 mm, r_int - 5.8 mm)
-  let z_col = r_col - r_int + 6.4 mm
-  let z_flanc = d / 2 - r_int + 6.4 mm
-  sketch profil on xz { p = polygon([[5.2 mm, 0], [r_col, 0], [r_col, z_col], [d / 2, z_flanc], [d / 2, haut - 0.5 mm], [d / 2 - 0.5 mm, haut], [r_int, haut], [r_int, 8.6 mm], [r_int - 5.6 mm, 3 mm], [5.2 mm, 3 mm]], corner: [0.4 mm, 0.5 mm, 1.2 mm, 1.5 mm, 0.3 mm, 0.3 mm, 0.2 mm, 2 mm, 2.5 mm, 0.4 mm]) }
+  // Shelf that carries the crown, and the rim that goes inside it.
+  let z_ep = 6.5 mm
+  let r_bord = r_int - 0.15 mm
+  let r_ri = r_bord - 0.8 mm
+  let pente = (z_ep - 0.5 mm) / (d / 2 - 17.9 mm)
+  let z_ri = 1.6 mm + (r_ri - 17.9 mm) * pente
+  let r_fond = 17.9 mm + 1.4 mm / pente
+  sketch profil on xz { p = polygon([[5.2 mm, 0], [17.9 mm, 0], [17.9 mm, 0.2 mm], [d / 2, z_ep - 0.3 mm], [d / 2, z_ep], [r_bord, z_ep], [r_bord, 8.1 mm], [r_ri, 8.1 mm], [r_ri, z_ri], [r_fond, 3 mm], [5.2 mm, 3 mm]], corner: [0.4 mm, 0, 0, 0, 0, 0, 0.3 mm, 0.2 mm, 1 mm, 2 mm, 0.4 mm]) }
   corps = revolve(profil, axis: y)
-  // Straight knurl, up to the top edge. It fades out by itself in the cone.
-  sketch stries_plan on xy { s = spin(circle(d: 2 mm, center: [d / 2 + 0.65 mm, 0]), count: stries) }
-  moletage = cut(stries_plan)
-  // Three lugs hold the bezel like a jar lid. The gaps between them let the display in.
-  sketch ergot_plan on xz { e = polygon([[r_int + 0.4 mm, 11.55 mm], [r_int - 1.65 mm, 13.6 mm], [r_int - 1.65 mm, 14.6 mm], [r_int + 0.4 mm, 14.6 mm]]) }
-  ergot_a = revolve(ergot_plan, axis: y, angle: 50 deg)
-  // A stop at the end of each lug, for the bezel's quarter turn.
-  frame fin_ergot = place(origin: [0, 0, 0], z: [-sin(46 deg), -cos(46 deg), 0], x: [cos(46 deg), -sin(46 deg), 0])
-  sketch butee_plan on fin_ergot { e = polygon([[r_int + 0.4 mm, 11.55 mm], [r_int - 0.6 mm, 12.55 mm], [r_int - 1.1 mm, 12.55 mm], [r_int - 1.1 mm, 14.6 mm], [r_int + 0.4 mm, 14.6 mm]]) }
-  butee_a = revolve(butee_plan, axis: y, angle: 4 deg)
-  ergots = spin(ergot_a + butee_a, count: 3, about: z)
+  // why: three short beads click into the crown's groove. Three short ones, because the thin crown then only has to flex, not stretch.
+  sketch cran_plan on xz { e = polygon([[r_bord - 0.3 mm, 6.7 mm], [r_bord + 0.4 mm, 7.2 mm], [r_bord + 0.4 mm, 7.4 mm], [r_bord - 0.3 mm, 7.95 mm]]) }
+  cran = revolve(cran_plan, axis: y, angle: 24 deg)
+  crans = spin(cran, count: 3, about: z)
+  // Three notches: the crown's keys turn the hub through them.
+  sketch encoches_plan on xy(8.1 mm) { n = spin(rect(3.3 mm, 3 mm, center: [0, 27.4 mm]), count: 3) }
+  encoches = cut(encoches_plan, depth: 1.6 mm)
   // Four M2.5 screws into the rotor's own threads, their heads level with the floor.
   sketch vis_plan on xy { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
   vis = cut(vis_plan)
   sketch tetes_plan on xy(3 mm) { v = spin(circle(d: 5.2 mm, center: [8 mm, 0]), count: 4) }
   tetes = cut(tetes_plan, depth: 1.4 mm)
   frame siege = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_lunette = place(origin: [0, 0, 14.6 mm], z: [0, 0, 1], x: [cos(0.4 deg), -sin(0.4 deg), 0])
+  frame f_lunette = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_vis = spin(place(origin: [8 mm, 0, 1.6 mm], z: [0, 0, 1]), count: 4, about: z)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
 }

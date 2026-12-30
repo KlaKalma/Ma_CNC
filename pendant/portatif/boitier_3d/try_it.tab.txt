@@ -16,8 +16,8 @@
    "pendant.coque": [
     {
      "box": [
-      "246 mm",
-      "190 mm",
+      "250 mm",
+      "244 mm",
       "60 mm"
      ],
      "at": [
@@ -31,8 +31,8 @@
    "pendant.facade": [
     {
      "box": [
-      "234 mm",
-      "178 mm",
+      "238 mm",
+      "232 mm",
       "4 mm"
      ],
      "at": [
@@ -45,6 +45,7 @@
    "pendant.carte.carte": [],
    "pendant.support": [],
    "pendant.cadre_40": [],
+   "pendant.cadre_pave": [],
    "berceau": [
     {
      "box": [
@@ -176,6 +177,16 @@
    "rest": 0
   },
   "pendant.f4": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f5": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f6": {
    "spring": "1.5 N/mm",
    "damping": "0.02 N·s/mm",
    "rest": 0
@@ -688,6 +699,9 @@
    },
    "an": {
     "joint": "pendant.annuler"
+   },
+   "f": {
+    "joint": "pendant.f1"
    }
   },
   "loop": {
@@ -697,7 +711,7 @@
    "stop": "au < -2 mm",
    "marche": "max(marche, rose(cy < -1.5 mm)) * not(max(max(stop, pz < -1.5 mm), an < -1.5 mm)) * (prog < 5)",
    "prog": "if(marche, prog + dt / 1 s, if(max(rose(cy < -1.5 mm), an < -1.5 mm), 0, prog * (prog < 5)))",
-   "dj": "(j - jp) / 3.6 deg * not(max(marche, stop))",
+   "dj": "(j - jp) / 3.6 deg * not(max(marche, stop)) * if(pas > 0, pas, 1)",
    "jp": "j",
    "x": "clamp(x - dj * sx, -120, 120)",
    "y": "clamp(y - dj * sy, -50, 50)",
@@ -714,7 +728,8 @@
    "fini": "max(fini, prog > 4.5)",
    "dx": "px - ox + 125.4 * not(pose)",
    "dy": "py - oy - 38.2 * not(pose)",
-   "dz": "pz2 - oz + 72 * not(pose)"
+   "dz": "pz2 - oz + 72 * not(pose)",
+   "pas": "if(rose(f < -0.8 mm), if(pas > 0.5, 0.1, 1), if(pas > 0, pas, 1))"
   },
   "outputs": [
    {
@@ -794,7 +809,12 @@
    },
    {
     "screen": "ligne_etat",
-    "text": "PRÊT  G54"
+    "text": "PRÊT  G54  PAS 1"
+   },
+   {
+    "screen": "ligne_etat",
+    "when": "pas < 0.5",
+    "text": "PRÊT  G54  PAS 0,1"
    },
    {
     "screen": "ligne_etat",
@@ -834,7 +854,7 @@
    "at": [
     0,
     0,
-    "12 mm"
+    "11 mm"
    ],
    "from": [
     0,
@@ -912,8 +932,8 @@
   "pendant.poignee_d": {
    "kind": "wrap",
    "at": [
-    "141 mm",
-    "-18 mm",
+    "142 mm",
+    "-26 mm",
     "-31 mm"
    ],
    "from": [
@@ -930,8 +950,8 @@
   "pendant.poignee_g": {
    "kind": "wrap",
    "at": [
-    "-141 mm",
-    "-18 mm",
+    "-142 mm",
+    "-26 mm",
     "-31 mm"
    ],
    "from": [
@@ -956,6 +976,37 @@
     0,
     0,
     1
+   ]
+  },
+  "pendant.tete_f1": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "5 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "pendant.lunette": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "11 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
    ]
   }
  },
@@ -988,7 +1039,7 @@
      "for": "0.9 s",
      "drive": "pendant.volant",
      "to": "-60 deg",
-     "grip": "pendant.bouton",
+     "grip": "pendant.lunette",
      "button": "Choisir l'axe Z"
     },
     {
@@ -1020,6 +1071,35 @@
       "-3.4 N"
      ],
      "button": "Lancer l'usinage"
+    }
+   ]
+  },
+  {
+   "title": "Changer le pas",
+   "duration": "7 s",
+   "expect": [
+    "joint of pendant.jog over 150 deg"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.4 s",
+     "push": "pendant.tete_f1",
+     "force": [
+      0,
+      "4.7 N",
+      "-1.7 N"
+     ],
+     "button": "Appuyer sur F1, le pas"
+    },
+    {
+     "t": "2.2 s",
+     "for": "2.6 s",
+     "drive": "pendant.jog",
+     "to": "180 deg",
+     "grip": "pendant.maneton",
+     "button": "Tourner la molette, pas fin"
     }
    ]
   },

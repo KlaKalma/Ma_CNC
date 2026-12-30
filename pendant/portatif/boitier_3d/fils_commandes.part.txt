@@ -1,0 +1,150 @@
+partdown 3
+part "Fils du sélecteur, du I/O et des touches F" {
+  // A rigid picture of wires that are soft: how they leave each terminal, then their bundle to the board. It proves the room, and it can't tell their exact lengths.
+  // Same origin as the face: its middle, on its front.
+  material "Cuivre isolé" (density: 3200 kg/m3)
+  color "#8a9299"
+  bought
+  designation ""
+  // axe
+  sketch axe_b1_p on xy(-52.1 mm) { r = rect(7.48 mm, 3.2 mm, center: [16.61 mm, 105.9 mm], corner: 0.4 mm) }
+  axe_b1 = extrude(axe_b1_p, 6.7 mm)
+  color axe_b1 "#ddd8c8"
+  axe_e2 = tube(along: [[-110 mm, -1.5 mm, -42 mm], [-110 mm, 6.5 mm, -42 mm]], d: 1.5 mm)
+  color axe_e2 "#cfd3d6"
+  axe_e3 = tube(along: [[-110 mm, 5 mm, -42 mm], [-110 mm, 11 mm, -42 mm]], d: 2.8 mm)
+  color axe_e3 "#2f6fd0"
+  axe_e4 = tube(along: [[-110 mm, -28.5 mm, -42 mm], [-110 mm, -36.5 mm, -42 mm]], d: 1.5 mm)
+  color axe_e4 "#cfd3d6"
+  axe_e5 = tube(along: [[-110 mm, -35 mm, -42 mm], [-110 mm, -41 mm, -42 mm]], d: 2.8 mm)
+  color axe_e5 "#1d1f21"
+  axe_e6 = tube(along: [[-90 mm, -1.5 mm, -42 mm], [-90 mm, 6.5 mm, -42 mm]], d: 1.5 mm)
+  color axe_e6 "#cfd3d6"
+  axe_e7 = tube(along: [[-90 mm, 5 mm, -42 mm], [-90 mm, 11 mm, -42 mm]], d: 2.8 mm)
+  color axe_e7 "#e9e7e0"
+  axe_e8 = tube(along: [[-90 mm, -28.5 mm, -42 mm], [-90 mm, -36.5 mm, -42 mm]], d: 1.5 mm)
+  color axe_e8 "#cfd3d6"
+  axe_e9 = tube(along: [[-90 mm, -35 mm, -42 mm], [-90 mm, -41 mm, -42 mm]], d: 2.8 mm)
+  color axe_e9 "#1d1f21"
+  axe_f1 = tube(along: [[14.07 mm, 105.9 mm, -46.4 mm], [14.07 mm, 105.9 mm, -43.4 mm], [16.61 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color axe_f1 "#e9e7e0"
+  axe_f2 = tube(along: [[16.61 mm, 105.9 mm, -46.4 mm], [16.61 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm)
+  color axe_f2 "#1d1f21"
+  axe_f3 = tube(along: [[19.15 mm, 105.9 mm, -46.4 mm], [19.15 mm, 105.9 mm, -43.4 mm], [16.61 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color axe_f3 "#2f6fd0"
+  axe_f4 = tube(along: [[-110 mm, 10.5 mm, -42 mm], [-110 mm, 14 mm, -42 mm], [-90 mm, 14 mm, -42 mm]], d: 1.4 mm, bend: 3 mm)
+  color axe_f4 "#2f6fd0"
+  axe_f5 = tube(along: [[-110 mm, -40.5 mm, -42 mm], [-110 mm, -44 mm, -42 mm], [-98.8 mm, -36.6 mm, -41.6 mm]], d: 1.4 mm, bend: 1.8 mm)
+  color axe_f5 "#1d1f21"
+  axe_f6 = tube(along: [[-90 mm, 10.5 mm, -42 mm], [-90 mm, 14 mm, -42 mm]], d: 1.4 mm)
+  color axe_f6 "#e9e7e0"
+  axe_f7 = tube(along: [[-90 mm, -40.5 mm, -42 mm], [-90 mm, -44 mm, -42 mm], [-98.8 mm, -36.6 mm, -41.6 mm], [-99.231 mm, 14 mm, -42 mm]], d: 1.4 mm, bend: 1.56 mm)
+  color axe_f7 "#1d1f21"
+  axe_f8 = tube(along: [[16.61 mm, 105.9 mm, -39.1 mm], [-74.8 mm, 18.6 mm, -42.4 mm], [-89.2 mm, 14.6 mm, -44 mm], [-90 mm, 14 mm, -42 mm]], d: 3.1 mm, bend: 2.98 mm)
+  color axe_f8 "#8a9299"
+  // io
+  sketch io_b1_p on xy(-52.1 mm) { r = rect(7.48 mm, 3.2 mm, center: [5.41 mm, 105.9 mm], corner: 0.4 mm) }
+  io_b1 = extrude(io_b1_p, 6.7 mm)
+  color io_b1 "#ddd8c8"
+  io_e2 = tube(along: [[78.4 mm, 13.5 mm, -42 mm], [78.4 mm, 21.5 mm, -42 mm]], d: 1.5 mm)
+  color io_e2 "#cfd3d6"
+  io_e3 = tube(along: [[78.4 mm, 20 mm, -42 mm], [78.4 mm, 26 mm, -42 mm]], d: 2.8 mm)
+  color io_e3 "#2f9e4f"
+  io_e4 = tube(along: [[78.4 mm, -11.5 mm, -42 mm], [78.4 mm, -19.5 mm, -42 mm]], d: 1.5 mm)
+  color io_e4 "#cfd3d6"
+  io_e5 = tube(along: [[78.4 mm, -18 mm, -42 mm], [78.4 mm, -24 mm, -42 mm]], d: 2.8 mm)
+  color io_e5 "#1d1f21"
+  io_e6 = tube(along: [[97.6 mm, 13.5 mm, -42 mm], [97.6 mm, 21.5 mm, -42 mm]], d: 1.5 mm)
+  color io_e6 "#cfd3d6"
+  io_e7 = tube(along: [[97.6 mm, 20 mm, -42 mm], [97.6 mm, 26 mm, -42 mm]], d: 2.8 mm)
+  color io_e7 "#c8302a"
+  io_e8 = tube(along: [[97.6 mm, -11.5 mm, -42 mm], [97.6 mm, -19.5 mm, -42 mm]], d: 1.5 mm)
+  color io_e8 "#cfd3d6"
+  io_e9 = tube(along: [[97.6 mm, -18 mm, -42 mm], [97.6 mm, -24 mm, -42 mm]], d: 2.8 mm)
+  color io_e9 "#1d1f21"
+  io_f1 = tube(along: [[2.87 mm, 105.9 mm, -46.4 mm], [2.87 mm, 105.9 mm, -43.4 mm], [5.41 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color io_f1 "#c8302a"
+  io_f2 = tube(along: [[5.41 mm, 105.9 mm, -46.4 mm], [5.41 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm)
+  color io_f2 "#1d1f21"
+  io_f3 = tube(along: [[7.95 mm, 105.9 mm, -46.4 mm], [7.95 mm, 105.9 mm, -43.4 mm], [5.41 mm, 105.9 mm, -39.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color io_f3 "#2f9e4f"
+  io_f4 = tube(along: [[78.4 mm, 25.5 mm, -42 mm], [78.4 mm, 29 mm, -42 mm]], d: 1.4 mm)
+  color io_f4 "#2f9e4f"
+  io_f5 = tube(along: [[78.4 mm, -23.5 mm, -42 mm], [78.4 mm, -27 mm, -42 mm], [86.8 mm, -20.6 mm, -41.6 mm], [88 mm, 29 mm, -42 mm]], d: 1.4 mm, bend: 1.66 mm)
+  color io_f5 "#1d1f21"
+  io_f6 = tube(along: [[97.6 mm, 25.5 mm, -42 mm], [97.6 mm, 29 mm, -42 mm], [78.4 mm, 29 mm, -42 mm]], d: 1.4 mm, bend: 3 mm)
+  color io_f6 "#c8302a"
+  io_f7 = tube(along: [[97.6 mm, -23.5 mm, -42 mm], [97.6 mm, -27 mm, -42 mm], [86.8 mm, -20.6 mm, -41.6 mm]], d: 1.4 mm, bend: 1.91 mm)
+  color io_f7 "#1d1f21"
+  io_f8 = tube(along: [[5.41 mm, 105.9 mm, -39.1 mm], [12.4 mm, 93.8 mm, -34.4 mm], [73.2 mm, 33.8 mm, -36.8 mm], [78.4 mm, 29 mm, -42 mm]], d: 3.1 mm, bend: 4 mm)
+  color io_f8 "#8a9299"
+  // f1
+  sketch f1_b1_p on xy(-52.1 mm) { r = rect(10.02 mm, 3.2 mm, center: [-58.06 mm, 105.9 mm], corner: 0.4 mm) }
+  f1_b1 = extrude(f1_b1_p, 6.7 mm)
+  color f1_b1 "#ddd8c8"
+  f1_f1 = tube(along: [[-61.87 mm, 105.9 mm, -46.4 mm], [-61.87 mm, 105.9 mm, -43.4 mm], [-58.06 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f1_f1 "#1d1f21"
+  f1_f2 = tube(along: [[-59.33 mm, 105.9 mm, -46.4 mm], [-59.33 mm, 105.9 mm, -43.4 mm], [-58.06 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f1_f2 "#e2b21b"
+  f1_f3 = tube(along: [[-56.79 mm, 105.9 mm, -46.4 mm], [-56.79 mm, 105.9 mm, -43.4 mm], [-58.06 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f1_f3 "#2f9e4f"
+  f1_f4 = tube(along: [[-54.25 mm, 105.9 mm, -46.4 mm], [-54.25 mm, 105.9 mm, -43.4 mm], [-58.06 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f1_f4 "#2f6fd0"
+  f1_f5 = tube(along: [[-95.7 mm, 26.5 mm, -24.1 mm], [-95.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f5 "#2f6fd0"
+  f1_f6 = tube(along: [[-101.3 mm, 26.5 mm, -24.1 mm], [-101.3 mm, 26.5 mm, -26.6 mm], [-95.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm, bend: 2.4 mm)
+  color f1_f6 "#1d1f21"
+  f1_f7 = tube(along: [[-78.7 mm, 26.5 mm, -24.1 mm], [-78.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f7 "#2f9e4f"
+  f1_f8 = tube(along: [[-84.3 mm, 26.5 mm, -24.1 mm], [-84.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f8 "#1d1f21"
+  f1_f9 = tube(along: [[-61.7 mm, 26.5 mm, -24.1 mm], [-61.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f9 "#e2b21b"
+  f1_f10 = tube(along: [[-67.3 mm, 26.5 mm, -24.1 mm], [-67.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f10 "#1d1f21"
+  f1_f11 = tube(along: [[-58.06 mm, 105.9 mm, -38.1 mm], [-61.7 mm, 26.5 mm, -26.6 mm]], d: 3.5 mm)
+  color f1_f11 "#8a9299"
+  f1_f12 = tube(along: [[-61.631 mm, 27.998 mm, -26.817 mm], [-67.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f12 "#1d1f21"
+  f1_f13 = tube(along: [[-67.3 mm, 26.5 mm, -26.6 mm], [-78.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f13 "#2f9e4f"
+  f1_f14 = tube(along: [[-78.7 mm, 26.5 mm, -26.6 mm], [-84.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f14 "#1d1f21"
+  f1_f15 = tube(along: [[-84.3 mm, 26.5 mm, -26.6 mm], [-95.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f1_f15 "#2f6fd0"
+  // f4
+  sketch f4_b1_p on xy(-52.1 mm) { r = rect(10.02 mm, 3.2 mm, center: [-71.66 mm, 105.9 mm], corner: 0.4 mm) }
+  f4_b1 = extrude(f4_b1_p, 6.7 mm)
+  color f4_b1 "#ddd8c8"
+  f4_f1 = tube(along: [[-75.47 mm, 105.9 mm, -46.4 mm], [-75.47 mm, 105.9 mm, -43.4 mm], [-71.66 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f4_f1 "#1d1f21"
+  f4_f2 = tube(along: [[-72.93 mm, 105.9 mm, -46.4 mm], [-72.93 mm, 105.9 mm, -43.4 mm], [-71.66 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f4_f2 "#e2b21b"
+  f4_f3 = tube(along: [[-70.39 mm, 105.9 mm, -46.4 mm], [-70.39 mm, 105.9 mm, -43.4 mm], [-71.66 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f4_f3 "#2f9e4f"
+  f4_f4 = tube(along: [[-67.85 mm, 105.9 mm, -46.4 mm], [-67.85 mm, 105.9 mm, -43.4 mm], [-71.66 mm, 105.9 mm, -38.1 mm]], d: 1.3 mm, bend: 3 mm)
+  color f4_f4 "#2f6fd0"
+  f4_f5 = tube(along: [[-44.7 mm, 26.5 mm, -24.1 mm], [-44.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f5 "#2f6fd0"
+  f4_f6 = tube(along: [[-50.3 mm, 26.5 mm, -24.1 mm], [-50.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f6 "#1d1f21"
+  f4_f7 = tube(along: [[-27.7 mm, 26.5 mm, -24.1 mm], [-27.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f7 "#2f9e4f"
+  f4_f8 = tube(along: [[-33.3 mm, 26.5 mm, -24.1 mm], [-33.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f8 "#1d1f21"
+  f4_f9 = tube(along: [[-10.7 mm, 26.5 mm, -24.1 mm], [-10.7 mm, 26.5 mm, -26.6 mm], [-16.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm, bend: 2.4 mm)
+  color f4_f9 "#e2b21b"
+  f4_f10 = tube(along: [[-16.3 mm, 26.5 mm, -24.1 mm], [-16.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f10 "#1d1f21"
+  f4_f11 = tube(along: [[-71.66 mm, 105.9 mm, -38.1 mm], [-54.8 mm, 79.4 mm, -28.8 mm], [-50.3 mm, 26.5 mm, -26.6 mm]], d: 3.5 mm, bend: 4 mm)
+  color f4_f11 "#8a9299"
+  f4_f12 = tube(along: [[-50.3 mm, 26.5 mm, -26.6 mm], [-44.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f12 "#2f6fd0"
+  f4_f13 = tube(along: [[-44.7 mm, 26.5 mm, -26.6 mm], [-33.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f13 "#1d1f21"
+  f4_f14 = tube(along: [[-33.3 mm, 26.5 mm, -26.6 mm], [-27.7 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f14 "#2f9e4f"
+  f4_f15 = tube(along: [[-27.7 mm, 26.5 mm, -26.6 mm], [-16.3 mm, 26.5 mm, -26.6 mm]], d: 1.1 mm)
+  color f4_f15 "#1d1f21"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

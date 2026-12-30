@@ -34,7 +34,7 @@ assembly "Pendant" {
   joint volant = revolute(stator.pose, rotor.pose, limit: -360..360 deg, same_way: true)
   use capteur = part("capteur.part")
   joint j_capteur = fixed(support.f_capteur, capteur.pose, same_way: true)
-  // Everything that turns with the motor: the knurled crown in one piece, the glass and the bezel that holds it.
+  // Everything that turns with the motor: the hub, the knurled crown that clicks onto it, and its glass.
   use bouton = part("bouton_haptique.part")
   joint j_bouton = fixed(rotor.tete, bouton.siege, same_way: true)
   use lunette = part("lunette_ecran.part")
@@ -47,8 +47,6 @@ assembly "Pendant" {
   joint j_mat = fixed(support.f_capteur, mat.pose, same_way: true)
   use fils_ecran = part("fils_ecran.part")
   joint j_fils = fixed(mat.pose, fils_ecran.pose, same_way: true)
-  use gaine = part("gaine_fils.part")
-  joint j_gaine = fixed(facade.f_haptique, gaine.pose, same_way: true)
   use ecrou_bas = part("ecrou_m5.part")
   joint j_ecrou_bas = fixed(mat.f_bas, ecrou_bas.pose, same_way: true)
   use porte_ecran = part("porte_ecran.part")
@@ -61,6 +59,11 @@ assembly "Pendant" {
   joint j_ecran_40 = fixed(facade.f_lcd, ecran_40.pose, same_way: true)
   use cadre_40 = part("cadre_ecran.part")
   joint j_cadre_40 = fixed(facade.f_lcd, cadre_40.pose, same_way: true)
+  // Numeric keypad, held the same way.
+  use pave = part("pave_num.part")
+  joint j_pave = fixed(facade.f_pave, pave.pose, same_way: true)
+  use cadre_pave = part("cadre_pave.part")
+  joint j_cadre_pave = fixed(facade.f_pave, cadre_pave.pose, same_way: true)
 
   // Handwheel.
   use molette = part("molette_corps.part")
@@ -125,8 +128,8 @@ assembly "Pendant" {
   use arret_io = part("touche_o.part")
   joint io_arret = prismatic(corps_io.tete_o, arret_io.pose, limit: -3..0 mm, same_way: true)
 
-  // Four keys whose job is written on the screen just above them.
-  use ecrous_f = part("ecrou_12.part", copies: 4)
+  // Six keys whose job is written on the screen just above them.
+  use ecrous_f = part("ecrou_12.part", copies: 6)
   use corps_f1 = part("touche_f_corps.part")
   joint j_f1 = fixed(facade.f_t1, corps_f1.pose, same_way: true)
   joint j_ef1 = fixed(facade.f_t1, ecrous_f[0].pose, same_way: true)
@@ -147,6 +150,16 @@ assembly "Pendant" {
   joint j_ef4 = fixed(facade.f_t4, ecrous_f[3].pose, same_way: true)
   use tete_f4 = part("touche_f_tete.part")
   joint f4 = prismatic(corps_f4.pose, tete_f4.pose, limit: -1.5..0 mm, same_way: true)
+  use corps_f5 = part("touche_f_corps.part")
+  joint j_f5 = fixed(facade.f_t5, corps_f5.pose, same_way: true)
+  joint j_ef5 = fixed(facade.f_t5, ecrous_f[4].pose, same_way: true)
+  use tete_f5 = part("touche_f_tete.part")
+  joint f5 = prismatic(corps_f5.pose, tete_f5.pose, limit: -1.5..0 mm, same_way: true)
+  use corps_f6 = part("touche_f_corps.part")
+  joint j_f6 = fixed(facade.f_t6, corps_f6.pose, same_way: true)
+  joint j_ef6 = fixed(facade.f_t6, ecrous_f[5].pose, same_way: true)
+  use tete_f6 = part("touche_f_tete.part")
+  joint f6 = prismatic(corps_f6.pose, tete_f6.pose, limit: -1.5..0 mm, same_way: true)
 
   // Feed potentiometer and lit mushroom stop.
   use pot = part("pot_corps.part")
@@ -164,6 +177,28 @@ assembly "Pendant" {
   use tete_arret = part("arret_tete.part")
   joint arret = prismatic(corps_arret.tete, tete_arret.pose, limit: -4..0 mm, same_way: true)
 
+  // Wires, as rigid shapes: each terminal's way out, then a bundle to its connector on the board. They prove the room.
+  use cable_armoire = part("cable_armoire.part")
+  joint j_cable_armoire = fixed(facade.avant, cable_armoire.pose, same_way: true)
+  use cable_usb = part("cable_usb.part")
+  joint j_cable_usb = fixed(facade.avant, cable_usb.pose, same_way: true)
+  use fils_arret = part("fils_arret.part")
+  joint j_fils_arret = fixed(facade.avant, fils_arret.pose, same_way: true)
+  use fils_commandes = part("fils_commandes.part")
+  joint j_fils_commandes = fixed(facade.avant, fils_commandes.pose, same_way: true)
+  use fils_ecrans = part("fils_ecrans.part")
+  joint j_fils_ecrans = fixed(facade.avant, fils_ecrans.pose, same_way: true)
+  use fils_haptique = part("fils_haptique.part")
+  joint j_fils_haptique = fixed(facade.avant, fils_haptique.pose, same_way: true)
+  use fils_molette_pot = part("fils_molette_pot.part")
+  joint j_fils_molette_pot = fixed(facade.avant, fils_molette_pot.pose, same_way: true)
+  use fils_pave = part("fils_pave.part")
+  joint j_fils_pave = fixed(facade.avant, fils_pave.pose, same_way: true)
+  use fils_poussoirs = part("fils_poussoirs.part")
+  joint j_fils_poussoirs = fixed(facade.avant, fils_poussoirs.pose, same_way: true)
+  use fils_voyants = part("fils_voyants.part")
+  joint j_fils_voyants = fixed(facade.avant, fils_voyants.pose, same_way: true)
+
   // Screws. M4 cut their own thread in the plastic. M3 only for the board, M2.5 only for the motor.
   use vis_facade = part("vis.part", longueur: 12 mm, copies: 10)
   joint j_vis_facade = fixed(facade.f_vis, vis_facade.appui, same_way: true)
@@ -175,12 +210,17 @@ assembly "Pendant" {
   joint j_vis_support0 = fixed(support.f_vis0, vis_support[0].appui, same_way: true)
   joint j_vis_support1 = fixed(support.f_vis1, vis_support[1].appui, same_way: true)
   joint j_vis_support2 = fixed(support.f_vis2, vis_support[2].appui, same_way: true)
-  use vis_40 = part("vis.part", longueur: 10 mm, copies: 4)
+  use vis_40 = part("vis.part", longueur: 10 mm, copies: 2)
   joint j_vis_40 = fixed(cadre_40.f_vis, vis_40.appui, same_way: true)
+  use vis_pave = part("vis.part", longueur: 10 mm, copies: 2)
+  joint j_vis_pave = fixed(cadre_pave.f_vis, vis_pave.appui, same_way: true)
   use vis_moteur = part("vis_moteur.part", longueur: 12 mm, copies: 4)
   joint j_vis_moteur = fixed(support.f_vis_moteur, vis_moteur.appui, same_way: true)
   use vis_bouton = part("vis_moteur.part", longueur: 4 mm, copies: 4)
   joint j_vis_bouton = fixed(bouton.f_vis, vis_bouton.appui, same_way: true)
+  use vis_ecran = part("vis_moteur.part", longueur: 4 mm, copies: 2)
+  joint j_vis_ecran0 = fixed(porte_ecran.f_vis0, vis_ecran[0].appui, same_way: true)
+  joint j_vis_ecran1 = fixed(porte_ecran.f_vis1, vis_ecran[1].appui, same_way: true)
   use vis_poignees = part("vis.part", longueur: 16 mm, copies: 8)
   joint j_vg0 = fixed(coque.vg0, vis_poignees[0].appui, same_way: true)
   joint j_vd0 = fixed(coque.vd0, vis_poignees[4].appui, same_way: true)
@@ -195,6 +235,7 @@ assembly "Pendant" {
   fit t_carte = threaded(vis_carte, couvercle)
   fit t_support = threaded(vis_support, facade)
   fit t_ecran = threaded(vis_40, facade)
+  fit t_pave = threaded(vis_pave, facade)
   fit t_pg0 = threaded(vis_poignees[0], poignee_g)
   fit t_pd0 = threaded(vis_poignees[4], poignee_d)
   fit t_pg1 = threaded(vis_poignees[1], poignee_g)
@@ -204,6 +245,7 @@ assembly "Pendant" {
   fit t_pg3 = threaded(vis_poignees[3], poignee_g)
   fit t_pd3 = threaded(vis_poignees[7], poignee_d)
   fit t_porte = threaded(mat, porte_ecran)
+  fit t_ecran_rond = threaded(vis_ecran, porte_ecran)
   fit t_moteur = threaded(vis_moteur, stator)
   fit t_bouton = threaded(vis_bouton, rotor)
 }
