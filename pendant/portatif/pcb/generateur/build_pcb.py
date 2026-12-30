@@ -10,6 +10,8 @@ def line(l,x0,y0,x1,y1,w): return f'  (fp_line (start {x0:.3f} {y0:.3f}) (end {x
 def rect(l,x0,y0,x1,y1,w): return line(l,x0,y0,x1,y0,w)+line(l,x1,y0,x1,y1,w)+line(l,x1,y1,x0,y1,w)+line(l,x0,y1,x0,y0,w)
 def txt(kind,t,x,y,l,s=1.0,r=0): return f'  (fp_text {kind} "{t}" (at {x:.3f} {y:.3f} {r}) (layer "{l}") (effects (font (size {s} {s}) (thickness {0.15*s:.3f}))))\n'
 def head(name,descr): return f'(footprint "{name}" (version 20221018) (generator pendant) (layer "F.Cu")\n  (descr "{descr}")\n  (attr through_hole)\n'
+MOD=lambda f,o="0 0 0",r="0 0 0": f'  (model "{f}" (offset (xyz {o})) (scale (xyz 1 1 1)) (rotate (xyz {r})))\n'
+K3="${KICAD6_3DMODEL_DIR}/"
 import shutil as _s; _s.rmtree("pendant.pretty",ignore_errors=True); os.makedirs("pendant.pretty",exist_ok=True)
 s=head("WeAct_STM32G474_Long","WeAct STM32G474 Core Board Long V1.0, 61.42 x 18.24 mm, cotes officielles WeAct")
 s+=txt("reference","REF**",30.7,3.2,"F.SilkS")+txt("value","WeAct",30.7,5,"F.Fab")
@@ -17,9 +19,9 @@ x0=(61.42-23*2.54)/2
 for i in range(24):
     s+=pad(i+1,x0+2.54*i,7.62,1.0,1.7,"rect" if i==0 else "circle")
     s+=pad(48-i,x0+2.54*i,-7.62,1.0,1.7)
-s+=rect("F.Fab",0,-9.12,61.42,9.12,0.1)+rect("F.CrtYd",0,-9.37,61.67,9.37,0.05)
+s+=rect("F.Fab",0,-9.12,61.42,9.12,0.1)+rect("F.CrtYd",0,-9.15,61.67,-6.4,0.05)+rect("F.CrtYd",0,6.4,61.67,9.15,0.05)
 s+=line("F.SilkS",2.2,-9.25,61.55,-9.25,0.12)+line("F.SilkS",61.55,-9.25,61.55,9.25,0.12)+line("F.SilkS",61.55,9.25,2.2,9.25,0.12)
-s+=rect("F.SilkS",0.4,-4.5,7.0,4.5,0.12)+txt("user","USB-C",3.7,0,"F.SilkS",0.9,90)+")\n"
+s+=rect("F.SilkS",0.4,-4.5,7.0,4.5,0.12)+txt("user","USB-C",3.7,0,"F.SilkS",0.9,90)+MOD("${KIPRJMOD}/3d/weact_stm32g474.step")+")\n"
 open("pendant.pretty/WeAct_STM32G474_Long.kicad_mod","w").write(s)
 s=head("TMC6300_SparkFun","Module TMC6300 format SparkFun ROB-21867, 20.32 x 15.24 mm, rangees a 12.7 mm")
 s+=txt("reference","REF**",0,1.2,"F.SilkS")+txt("value","TMC6300",0,-3,"F.Fab")
@@ -27,23 +29,23 @@ for i in range(8):
     s+=pad(i+1,-8.89+2.54*i,-6.35,1.0,1.7,"rect" if i==0 else "circle")
     s+=pad(16-i,-8.89+2.54*i,6.35,1.0,1.7)
 s+=rect("F.Fab",-10.16,-7.62,10.16,7.62,0.1)+rect("F.CrtYd",-10.41,-7.87,10.41,7.87,0.05)+rect("F.SilkS",-10.28,-7.74,10.28,7.74,0.12)
-s+=txt("user","TMC6300",0,-0.8,"F.SilkS",1.1)+txt("user","11 V MAX",0,3.0,"F.SilkS",0.9)+")\n"
+s+=txt("user","TMC6300",0,-0.8,"F.SilkS",1.1)+txt("user","11 V MAX",0,3.0,"F.SilkS",0.9)+MOD("${KIPRJMOD}/3d/tmc6300.step")+")\n"
 open("pendant.pretty/TMC6300_SparkFun.kicad_mod","w").write(s)
 
 s=head("C_Ceramique_P2.54","Condensateur ceramique disque 5 mm, pas 2.54 mm")
 s+=txt("reference","REF**",1.27,-2.4,"F.SilkS",0.8)+txt("value","C",1.27,2.4,"F.Fab",0.8)
 s+=pad(1,0,0,0.9,1.6)+pad(2,2.54,0,0.9,1.6)
-s+=line("F.SilkS",-0.9,-1.2,3.44,-1.2,0.12)+line("F.SilkS",-0.9,1.2,3.44,1.2,0.12)+rect("F.Fab",-1.23,-1.25,3.77,1.25,0.1)+rect("F.CrtYd",-1.45,-1.45,3.99,1.45,0.05)+")\n"
+s+=line("F.SilkS",-0.9,-1.1,3.44,-1.1,0.12)+line("F.SilkS",-0.9,1.1,3.44,1.1,0.12)+rect("F.Fab",-1.23,-1.25,3.77,1.25,0.1)+rect("F.CrtYd",-1.3,-1.24,3.84,1.24,0.05)+MOD(K3+"Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P2.50mm.wrl")+")\n"
 open("pendant.pretty/C_Ceramique_P2.54.kicad_mod","w").write(s)
 s=head("Test_Masse_D4.2_T2.2","Point de test masse, trou 2,2 mm ou la pointe noire du multimetre tient")
-s+=txt("reference","REF**",0,-3,"F.SilkS",0.8)+txt("value","GND",0,3,"F.Fab",0.8)+pad(1,0,0,2.2,4.2)+rect("F.CrtYd",-2.4,-2.4,2.4,2.4,0.05)+")\n"
+s+=txt("reference","REF**",0,-3,"F.SilkS",0.8)+txt("value","GND",0,3,"F.Fab",0.8)+pad(1,0,0,2.2,4.2)+'  (fp_circle (center 0 0) (end 2.4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n'+")\n"
 open("pendant.pretty/Test_Masse_D4.2_T2.2.kicad_mod","w").write(s)
 for n in range(2,7):   # connecteurs XH chinois : pas 2,54 mm, trou 1,1 mm (accepte aussi le pas de 2,5)
     xr=2.54*(n-1); s=head(f"XH_2.54_1x{n:02d}",f"Connecteur XH droit, pas 2,54 mm, {n} broches")
     s+=txt("reference","REF**",xr/2,-3.6,"F.SilkS",0.8)+txt("value","XH",xr/2,4.6,"F.Fab",0.8)
     for i in range(n): s+=f'  (pad "{i+1}" thru_hole {"roundrect" if i==0 else "oval"} (at {2.54*i:.3f} 0) (size 1.7 2.0) (drill 1.1) (layers *.Cu *.Mask){" (roundrect_rratio 0.147)" if i==0 else ""})\n'
     a,c=-2.45,xr+2.45
-    s+=rect("F.Fab",a,-2.35,c,3.4,0.1)+rect("F.CrtYd",a-.2,-2.75,c+.2,3.8,0.05)+rect("F.SilkS",a-.1,-2.45,c+.1,3.5,0.12)+line("F.SilkS",a+.8,2.75,c-.8,2.75,0.12)+line("F.SilkS",a+.8,-0.2,a+.8,2.75,0.12)+line("F.SilkS",c-.8,-0.2,c-.8,2.75,0.12)+line("F.SilkS",a-.4,-2.75,a+.9,-2.75,0.12)+line("F.SilkS",a-.4,-2.75,a-.4,-1.4,0.12)+")\n"
+    s+=rect("F.Fab",a,-2.35,c,3.4,0.1)+rect("F.CrtYd",a-.2,-2.75,c+.2,3.8,0.05)+rect("F.SilkS",a-.1,-2.45,c+.1,3.5,0.12)+line("F.SilkS",a+.8,2.75,c-.8,2.75,0.12)+line("F.SilkS",a+.8,-0.2,a+.8,2.75,0.12)+line("F.SilkS",c-.8,-0.2,c-.8,2.75,0.12)+line("F.SilkS",a-.4,-2.75,a+.9,-2.75,0.12)+line("F.SilkS",a-.4,-2.75,a-.4,-1.4,0.12)+MOD(K3+f"Connector_JST.3dshapes/JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical.wrl")+")\n"
     open(f"pendant.pretty/XH_2.54_1x{n:02d}.kicad_mod","w").write(s)
 # ---- projet : classes de nets et regles
 PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK","SR_DOUT","LV_SER","LV_CLK","LV_RCK","H_LED","H_SER","H_CLK","H_RCK"]; AR=["AU_A","AU_B"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","VOY6","VOY7","VOY_AU","JOG_VCC"]
@@ -53,6 +55,24 @@ pro={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":
  "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4),cls("Moteur",1.2,0.3,1.2,0.6),cls("Hachage",0.3,0.26,0.8,0.4),cls("Rapide",0.3,0.26,0.8,0.4),cls("Analogique",0.3,0.26,0.8,0.4),cls("Codeurs",0.3,0.26,0.8,0.4),cls("Arret",1.2,0.3,1.2,0.6)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
  "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]+[{"netclass":k,"pattern":n} for k,l in(("Moteur",MO),("Hachage",HA),("Rapide",RA),("Analogique",AN),("Codeurs",CO),("Arret",AR)) for n in l]}}
 json.dump(pro,open("pendant.kicad_pro","w"),indent=1)
+open("pendant.kicad_dru","w").write("""(version 1)
+# Regles propres au pendant. Les limites generales viennent de JLCPCB, 4 couches, avec une marge.
+(rule "Arret d'urgence loin du 24 V"
+  (constraint clearance (min 1.5mm))
+  (condition "A.NetClass == 'Arret' && (B.NetName == '+24V' || B.NetName == '+24V_IN' || B.NetName == '+24V_F')"))
+(rule "Moteur loin du codeur et de l'analogique"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetClass == 'Moteur' && (B.NetClass == 'Codeurs' || B.NetClass == 'Analogique') && B.NetName != '*/SENSE'"))
+(rule "Boucle d'arret : piste large"
+  (constraint track_width (min 1.0mm))
+  (condition "A.NetClass == 'Arret'"))
+(rule "Anneau de cuivre"
+  (constraint annular_width (min 0.15mm)))
+(rule "Trou a trou"
+  (constraint hole_to_hole (min 0.4mm)))
+(rule "Cuivre au bord"
+  (constraint edge_clearance (min 0.4mm)))
+""")
 if os.path.exists("pendant.kicad_pcb"): os.remove("pendant.kicad_pcb")
 b=pcbnew.NewBoard("pendant.kicad_pcb")
 nets={}

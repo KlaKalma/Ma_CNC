@@ -20,23 +20,30 @@ with open(O+"nomenclature.csv","w",newline="",encoding="utf-8-sig") as f:
 xh=collections.Counter(C[r]["mpn"] for r in C if C[r]["mpn"].startswith("XH")); print(xh,sum(xh.values()))
 con="\n".join(f"| {r} | {C[r]['label']} | "+", ".join(f"{k} = {v}" for k,v in sorted(C[r]['names'].items()))+" |" for r in sorted((r for r in C if r[0]=="J"),key=key))
 nm={v:C["U1"]["nets"][str(k)] for k,v in C["U1"]["names"].items() if str(k) in C["U1"]["nets"]}
-md=f"""# PCB du pendant CNC, v1.4 (30/12/2026)
+md=f"""# PCB du pendant CNC, v1.5 (30/12/2026)
 
 Carte 168 x 90 mm, 4 couches (signaux, masse, 5 V et 24 V, signaux), composants traversants uniquement. Trous M3 a 5 mm des bords.
 
-## Changements de la v1.4
-- Pave numerique 4x4 (J24 colonnes, J28 lignes). Il utilise les quatre broches de la STM32 qui etaient libres.
-- Six touches sous l'ecran (J16 : F1 a F3, J29 : F4 a F6).
-- Toutes les puces ont 16 broches : 4x 74HC165N, CD74HCT367E, TPIC6C595N. Un seul modele de support.
-- Connecteurs XH au pas de 2,54 mm, 6 broches au plus. Trous de 1,1 mm : le vrai JST au pas de 2,5 mm entre aussi. Chaque ecran a donc deux connecteurs.
-- Quatrieme 74HC165 (U9) : dix entrees libres (E1 a E10) et une sortie voyant libre (V7).
-- La carte passe de 140 a 168 mm de large.
+## Changements de la v1.5
+- Vrai projet KiCad : schema en 9 feuilles, chaque composant de la carte lie a son symbole, bibliotheques incluses, modeles 3D, empilage JLCPCB 4 couches et regles de conception.
+- Boutons et voyants passent par USART2 en mode synchrone avec DMA : le processeur ne genere plus l'horloge lui-meme.
+- La WeAct est decalee de 22 mm : la fiche USB-C a la place de passer.
+- Le moteur, le codeur, les ecrans, la molette, les LED et la liaison UART4 gardent leurs broches.
+
+## Regles de conception (dans `pendant.kicad_pro` et `pendant.kicad_dru`)
+| Classe | Piste | Ecart |
+|---|---|---|
+| Signaux, codeur, horloges, analogique | 0,3 mm | 0,22 a 0,26 mm |
+| Alimentations 3,3 V et 5 V MCU | 0,6 mm | 0,22 mm |
+| 24 V, 5 V, moteur, boucle d'arret | 1,2 mm | 0,25 a 0,3 mm |
+
+En plus : boucle d'arret a 1,5 mm au moins du 24 V (mesure : 2,17), moteur a 0,5 mm au moins du codeur et de l'analogique, anneau de cuivre 0,15 mm au moins, trous espaces de 0,4 mm au moins, cuivre a 0,4 mm du bord au moins.
 
 ## Points de test
 Pastilles de 2,5 mm avec un trou de 1,2 mm pour caler la pointe du multimetre. Quatre points GND avec un trou de 2,2 mm, ou la pointe noire tient seule. Les cinq tensions sont en ligne au-dessus de U9, avec la valeur attendue imprimee dessous.
 
 ## Contenu
-- `pendant.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `pendant.pretty`, `pendant.kicad_sym` : vrai projet KiCad. Ouvrir `pendant.kicad_pro` avec KiCad 7 ou plus recent. EasyEDA Pro peut aussi l'importer (Fichier > Importer > KiCad), mais il faut alors recontroler les plans et les regles.
+- `pendant.kicad_pro`, `pendant.kicad_sch` et ses 8 feuilles, `pendant.kicad_pcb`, `pendant.kicad_dru` (regles), `pendant.pretty`, `pendant.kicad_sym`, `3d/` : projet KiCad complet. Ouvrir `pendant.kicad_pro` avec KiCad 7 ou plus recent. EasyEDA Pro peut aussi l'importer (Fichier > Importer > KiCad), mais il faut alors recontroler les plans et les regles.
 - `gerbers/` : Gerbers et percage pour JLCPCB (a zipper seuls pour la commande).
 - `pendant_schema.pdf`, `gabarit_echelle_1.pdf`, `nomenclature.csv`.
 
@@ -87,8 +94,8 @@ Six poussoirs simples (NO, sans verrouillage), avec un fil commun sur COM pour c
 
 ## Pave numerique
 Clavier matriciel 4x4 a 16 touches, par exemple Purecrea 4x4 (68 x 65 x 10 mm). Huit fils : lignes sur J28, colonnes sur J24. L'ordre des pastilles change d'une marque a l'autre : le trouver a l'ohmmetre, touche par touche, avant de souder.
-Lecture : mettre A1, A3, A15 et B2 en sortie a drain ouvert, sans rappel. Tirer une seule colonne a 0, attendre 1 ms (condensateurs de 22 nF), lire les lignes, passer a la suivante. Une ligne a 0 = touche enfoncee.
-Proposition : * = point, # = moins, A = valider, B = effacer un chiffre, C = tout effacer, D = annuler la saisie. Une valeur tapee ne doit rien deplacer avant un appui sur valider.
+Lecture : mettre A1, B2, B9 et C13 en sortie a drain ouvert, sans rappel. Tirer une seule colonne a 0, attendre 1 ms (condensateurs de 22 nF), lire les lignes, passer a la suivante. Une ligne a 0 = touche enfoncee.
+Proposition : touche * = point, touche # = moins, A = valider, B = effacer un chiffre, C = tout effacer, D = annuler la saisie. Une valeur tapee ne doit rien deplacer avant un appui sur valider.
 
 ## Bouton I/O (2NO)
 Un seul double bouton, sur J10 : fil commun sur COM, contact du vert sur I, contact du rouge sur O. Au repos les deux contacts sont ouverts. Le firmware memorise le dernier appui et revient sur O au demarrage, apres une coupure USB et apres un arret d'urgence. O gagne si les deux sont enfonces.
@@ -115,17 +122,21 @@ Inchange (deja valide dans le firmware) : moteur A8/B13/A9/B14/A10/B15, DIAG B12
 | Broche | Usage | Changement dans le firmware |
 |---|---|---|
 | B6, B7 | Molette A, B | TIM2 (A0/A1) devient TIM4 CH1/CH2. A0/A1 ne supportent que 3,6 V |
-| C6, B5, C13 | 74HC165 : horloge, /PL, donnee | Nouveau. Ne plus piloter C6 comme LED temoin |
-| B9 | Voyants : donnee du TPIC6C595 | Nouveau. Horloge et validation communes avec C6 et B5 |
+| B5, A15, A2 | Boutons et voyants : horloge (USART2_CK), donnee lue (USART2_RX), donnee envoyee (USART2_TX) | Nouveau, USART2 synchrone + DMA |
+| C6 | Chargement des 74HC165 et validation des voyants (SR_LOAD) | Nouveau. Ne plus piloter C6 comme LED temoin |
 | A0 | Donnee anneau LED | Nouveau, TIM2 CH1 + DMA |
 | C4 | Grand ecran : CS | Nouveau, SCK/MOSI/DC/RST partages |
 | A6 | Retroeclairage du grand ecran | Nouveau |
-| A2 | Potentiometre | Nouveau, ADC |
-| B11 | Courant moteur (shunt 0,12 ohm) | Facultatif, ADC |
+| A3 | Potentiometre | Nouveau, ADC1 voie 4 + DMA |
+| B11 | Courant moteur (shunt 0,12 ohm) | Facultatif, ADC1 voie 14 |
 | C10, C11 | Liaison UART4 vers une 2e STM32 | Reserve |
-| A1, A3, A15, B2 | Pave numerique : colonnes C1 a C4 | Nouveau, sorties a drain ouvert |
+| A1, B2, B9, C13 | Pave numerique : colonnes C1 a C4 | Nouveau, sorties a drain ouvert |
 
-Lecture des quatre 74HC165 : 32 bits dans l'ordre du tableau, puis un 33e bit toujours a 0. Avec le premier bit, toujours a 1, il permet de verifier la lecture.
+### Lire les boutons et ecrire les voyants
+USART2 en maitre synchrone, 8 bits, CPOL = 0, CPHA = 0, dernier coup d'horloge actif (LBCL = 1), bit de poids fort en premier, 2 Mbit/s. Une fois par milliseconde :
+1. C6 a 0 puis a 1 : les 74HC165 photographient les boutons, et le TPIC6C595 applique les voyants envoyes au tour d'avant.
+2. Lancer un DMA de 5 octets en envoi et de 5 octets en reception. Cela dure environ 25 us, sans le processeur.
+3. L'interruption de fin de DMA (priorite basse) range les 32 premiers bits recus. Le bit suivant est toujours a 0 ; avec le premier, toujours a 1, il permet de verifier la lecture.
 
 | Registre | Bits, dans l'ordre de sortie |
 |---|---|
@@ -136,7 +147,21 @@ Lecture des quatre 74HC165 : 32 bits dans l'ordre du tableau, puis un 33e bit to
 
 Contact ferme = 0, sauf AU : 1 = boucle fermee et sous tension, 0 = arret enfonce ou boucle sans tension.
 
-Ecriture des voyants, dans la meme passe : presenter chaque bit sur B9 avant le front montant de C6. Les 8 derniers bits envoyes restent dans U6, dans l'ordre : V7, VA, V6, V5, V4, V3, V2, V1. Puis B5 a 0 et a 1 : le front montant allume les voyants et recharge les entrees. Bit a 1 = voyant allume. Envoyer des zeros au demarrage, sinon l'etat des voyants est quelconque.
+Voyants : ils sont dans le 5e octet envoye, dans l'ordre V7, VA, V6, V5, V4, V3, V2, V1. Bit a 1 = voyant allume. Envoyer des zeros au demarrage, sinon l'etat des voyants est quelconque.
+
+## Pour ne jamais freiner le moteur et le codeur
+| Fonction | Peripherique | Temps processeur |
+|---|---|---|
+| Boucle moteur | TIM1, interruption toutes les 20 us, priorite 0 | la seule urgente |
+| Codeur MT6701 | SPI3, seul sur ce bus, lu dans la boucle moteur | environ 2,3 us par lecture |
+| Deux ecrans | SPI1 + DMA | un lancement par bloc d'image |
+| Boutons, voyants | USART2 + DMA | un lancement par ms |
+| Molette | TIM4 compte seul | une lecture de registre |
+| Anneau LED | TIM2 + DMA | un lancement par image |
+| Potentiometre | ADC1 + DMA | aucun |
+| Pi | USB | un message toutes les 20 ms |
+
+Toutes les autres interruptions doivent avoir une priorite plus basse que celle du moteur, et aucune ne doit la masquer.
 
 ## Premiere mise sous tension
 0. Mettre des lunettes (un condensateur a l'envers peut eclater). Prevoir un fusible 1 A temporise sur le +24 V cote armoire : FU1 ne protege pas le cable.
@@ -148,7 +173,7 @@ Ecriture des voyants, dans la meme passe : presenter chaque bit sur B9 avant le 
 ## Limites
 - Voyants : 24 V regule. Le TPIC6C595 supporte 33 V et 100 mA par sortie au maximum.
 - Si seule l'USB est branchee, le 5 V de U5 est absent : R16 a R19 (1 k) limitent alors le courant qui entre par ses entrees. Ne pas les remplacer par des fils.
-- Rien n'a ete fabrique ni essaye. Verifie par calcul : regles de dessin KiCad (0 erreur electrique, 0 piste manquante) et concordance schema/carte.
+- Rien n'a ete fabrique ni essaye. Verifie par calcul : controle DRC de KiCad 7 (0 defaut, 0 piste manquante), regles du `.kicad_dru` mesurees a part, et concordance schema/carte (467 broches, 0 ecart). Le controle ERC du schema n'a pas ete fait : le lancer dans KiCad (Inspection > Controle des regles electriques).
 - Des petits composants sont volontairement places sous la carte WeAct, qui est surelevee par ses barrettes femelles. Les coucher si besoin : il reste environ 11 mm.
 - L'anneau de 24 LED peut depasser 1 A en blanc plein : limiter a environ 0,3 A dans le firmware.
 """

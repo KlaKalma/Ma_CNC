@@ -12,6 +12,7 @@ def add(ref,val,fp,x,y,rot,nets,desc="",names=None,label=None,mpn=""):
     assert ref not in C, ref
     C[ref]=dict(val=val,fp=fp,x=x,y=y,rot=rot,nets={str(k):v for k,v in nets.items()},desc=desc,names=names or {},label=label,mpn=mpn)
 W,H=168.0,90.0
+DX=22.0   # la WeAct est reculee de 22 mm : la fiche USB-C se loge au-dessus de la carte
 
 # --- WeAct STM32G474, numerotation identique a la netlist EasyEDA du 01/11/2026
 bas=["GND","GND","5V","5V","B12","B13","B14","B15","C6","A8","A9","A10","A11","A12","A15","C10","C11","B3","B4","B5","B6","B7","B9","GND"]
@@ -20,11 +21,11 @@ WN={i+1:n for i,n in enumerate(bas+haut)}
 MAP={"GND":"GND","5V":"+5V_MCU","3V3":"+3V3",
  "A8":"UH","B13":"UL","A9":"VH","B14":"VL","A10":"WH","B15":"WL","B12":"DIAG","B11":"SENSE_ADC",
  "B3":"ENC_CLK","B4":"ENC_DO","B10":"ENC_CSN",
- "A5":"SPI_SCK","A7":"SPI_MOSI","A4":"LCD1_CS","B0":"LCD_DC","B1":"LCD_RST","A6":"LCD_BL","C4":"LCD2_CS","B2":"CL_C4",
- "B6":"JOG_A","B7":"JOG_B","A2":"POT_ADC",
- "C6":"SR_CLK","B5":"SR_LOAD","C13":"SR_DATA","C10":"LIEN_TX","C11":"LIEN_RX",
- "A0":"LED_3V3","B9":"SR_DOUT","A1":"CL_C1","A3":"CL_C2","A15":"CL_C3"}
-add("U1","WeAct STM32G474CEU6",("pendant","WeAct_STM32G474_Long"),0,22,0,{p:MAP[n] for p,n in WN.items() if n in MAP and p not in (45,46)},"Carte WeAct STM32G474 longue, sur 2 barrettes femelles 1x24",WN,mpn="WeAct STM32G474CEU6 Long V1.0")
+ "A5":"SPI_SCK","A7":"SPI_MOSI","A4":"LCD1_CS","B0":"LCD_DC","B1":"LCD_RST","A6":"LCD_BL","C4":"LCD2_CS","B2":"CL_C2",
+ "B6":"JOG_A","B7":"JOG_B","A3":"POT_ADC",
+ "B5":"SR_CLK","C6":"SR_LOAD","A15":"SR_DATA","C10":"LIEN_TX","C11":"LIEN_RX",
+ "A0":"LED_3V3","A2":"SR_DOUT","A1":"CL_C1","B9":"CL_C3","C13":"CL_C4"}
+add("U1","WeAct STM32G474CEU6",("pendant","WeAct_STM32G474_Long"),DX,22,0,{p:MAP[n] for p,n in WN.items() if n in MAP and p not in (45,46)},"Carte WeAct STM32G474 longue, sur 2 barrettes femelles 1x24",WN,mpn="WeAct STM32G474CEU6 Long V1.0")
 # --- TMC6300
 TN={1:"VIO",2:"UL",3:"UH",4:"VL",5:"VH",6:"WL",7:"WH",8:"VCP",9:"GND",10:"DIAG",11:"SEN",12:"W",13:"V",14:"U",15:"GND",16:"VIN"}
 add("U2","TMC6300 (module SparkFun)",("pendant","TMC6300_SparkFun"),23.5,43,0,{1:"+3V3",2:"UL",3:"UH",4:"VL",5:"VH",6:"WL",7:"WH",9:"GND",10:"DIAG",11:"SENSE",12:"MOT_W",13:"MOT_V",14:"MOT_U",15:"GND",16:"+5V"},"Driver moteur 3 phases, 2 a 11 V MAX, sur barrettes femelles 1x8",TN,mpn="ROB-21867 ou compatible")
@@ -48,23 +49,23 @@ add("U6","TPIC6C595N",("Package_DIP","DIP-16_W7.62mm_Socket"),143.5,14.4,0,{1:"+
     {1:"VCC",2:"SER",3:"D0",4:"D1",5:"D2",6:"D3",7:"/CLR",8:"/G",9:"SEROUT",10:"RCK",11:"D4",12:"D5",13:"D6",14:"D7",15:"SRCK",16:"GND"},mpn="TPIC6C595N (DIP-16)")
 # --- Alimentation
 add("PS1","R-78B5.0-2.0",("Converter_DCDC","Converter_DCDC_RECOM_R-78B-2.0_THT"),41.5,71.0,0,{1:"+24V",2:"GND",3:"+5V"},"Convertisseur 24 V vers 5 V, 2 A",{1:"VIN",2:"GND",3:"VOUT"},mpn="RECOM R-78B5.0-2.0")
-add("U7","LD1117V33",("Package_TO_SOT_THT","TO-220-3_Vertical"),67.5,34.5,0,{1:"GND",2:"+3V3_LCD",3:"+5V_MCU"},"3,3 V dedie aux deux ecrans",{1:"GND",2:"VOUT",3:"VIN"},mpn="LD1117V33 (TO-220)")
+add("U7","LD1117V33",("Package_TO_SOT_THT","TO-220-3_Vertical"),67.5,36.4,0,{1:"GND",2:"+3V3_LCD",3:"+5V_MCU"},"3,3 V dedie aux deux ecrans",{1:"GND",2:"VOUT",3:"VIN"},mpn="LD1117V33 (TO-220)")
 add("FU1","PTC 0,75 A 60 V",("Fuse","Fuse_Bourns_MF-RHT100"),4.5,70,0,{1:"+24V_IN",2:"+24V_F"},"Fusible rearmable",mpn="RXEF075 ou MF-R075")
 add("D1","1N5819",DIO,15.2,64.5,180,{2:"+24V_F",1:"+24V"},"Protection contre l'inversion du 24 V",{1:"K",2:"A"},mpn="1N5819")
-add("D2","P6KE30A",("Diode_THT","D_DO-15_P10.16mm_Horizontal"),17.5,60.9,0,{1:"+24V",2:"GND"},"Ecretage des surtensions du 24 V",{1:"K",2:"A"},mpn="P6KE30A")
+add("D2","P6KE30A",("Diode_THT","D_DO-15_P10.16mm_Horizontal"),17.5,60.7,0,{1:"+24V",2:"GND"},"Ecretage des surtensions du 24 V",{1:"K",2:"A"},mpn="P6KE30A")
 add("D3","1N5819",DIO,41.5,34.4,0,{2:"+5V",1:"+5V_MCU"},"Separe le 5 V moteur du 5 V de la carte",{1:"K",2:"A"},mpn="1N5819")
 add("C1","100uF 50V",("Capacitor_THT","CP_Radial_D8.0mm_P3.50mm"),33.5,62,0,{1:"+24V",2:"GND"},"Reservoir 24 V",mpn="100 uF 50 V radial, diam. 8, pas 3,5")
 add("C2","470uF 50V",("Capacitor_THT","CP_Radial_D10.0mm_P5.00mm"),4,54.8,0,{1:"+5V",2:"GND"},"Reservoir 5 V du moteur",mpn="470 uF 50 V radial, diam. 10, pas 5")
-add("C3","470uF 50V",("Capacitor_THT","CP_Radial_D10.0mm_P5.00mm"),75.5,17.6,0,{1:"+5V",2:"GND"},"Reservoir 5 V de l'anneau LED",mpn="470 uF 50 V radial, diam. 10, pas 5")
-add("C4","10uF 50V",("Capacitor_THT","CP_Radial_D5.0mm_P2.00mm"),70.0,39.9,0,{1:"+3V3_LCD",2:"GND"},"Sortie du 3,3 V ecrans",mpn="10 uF 50 V radial, diam. 5, pas 2")
+add("C3","470uF 50V",("Capacitor_THT","CP_Radial_D10.0mm_P5.00mm"),121,31,0,{1:"+5V",2:"GND"},"Reservoir 5 V de l'anneau LED",mpn="470 uF 50 V radial, diam. 10, pas 5")
+add("C4","10uF 50V",("Capacitor_THT","CP_Radial_D5.0mm_P2.00mm"),70.0,41.45,0,{1:"+3V3_LCD",2:"GND"},"Sortie du 3,3 V ecrans",mpn="10 uF 50 V radial, diam. 5, pas 2")
 def c(ref,x,y,rot,a,desc,val="100nF"): add(ref,val,CAP,x,y,rot,{1:a,2:"GND"},desc,mpn=val+" 50 V ceramique, pas 2,54 mm")
-c("C5",76.8,34.5,0,"+5V_MCU","Entree du 3,3 V ecrans")
+c("C5",76.8,36.4,0,"+5V_MCU","Entree du 3,3 V ecrans")
 c("C6",14.61,53.2,0,"+5V","Decouplage TMC6300")
 c("C7",XG[0],46.0,0,"+3V3","Decouplage U3")
 c("C8",XG[1],46.0,0,"+3V3","Decouplage U4")
 c("C17",XG[2],46.0,0,"+3V3","Decouplage U8")
 c("C9",85.7,18.1,0,"+5V","Decouplage U5")
-c("C10",9.3,8.95,270,"+5V_MCU","Decouplage grand ecran")
+c("C10",9.75,8.95,270,"+5V_MCU","Decouplage grand ecran")
 c("C11",36.4,8.95,270,"+3V3_LCD","Decouplage ecran rond")
 c("C12",141.1,8.95,270,"+3V3","Decouplage codeur moteur")
 c("C13",83.7,8.95,270,"JOG_VCC","Decouplage molette","47nF")
@@ -72,16 +73,16 @@ c("C14",35.2,73.8,90,"+24V","Decouplage entree PS1")
 # --- Resistances
 def r(ref,val,x,y,rot,a,b,desc): add(ref,val,RES,x,y,rot,{1:a,2:b},desc,mpn=val+" 1/4 W")
 r("R1","330R",82,33.7,0,"LED_5V","LED_DIN","Serie donnee LED")
-r("R2","47R",14,19.6,0,"LCD2_SCK","SPI_SCK","Serie SCK grand ecran")
-r("R3","47R",14,22.7,0,"LCD2_MOSI","SPI_MOSI","Serie MOSI grand ecran")
-r("R4","47R",50,19.6,180,"LCD1_SCK","SPI_SCK","Serie SCK ecran rond")
-r("R5","47R",50,22.7,180,"LCD1_MOSI","SPI_MOSI","Serie MOSI ecran rond")
+r("R2","47R",36,19.6,0,"LCD2_SCK","SPI_SCK","Serie SCK grand ecran")
+r("R3","47R",36,22.7,0,"LCD2_MOSI","SPI_MOSI","Serie MOSI grand ecran")
+r("R4","47R",72,19.6,180,"LCD1_SCK","SPI_SCK","Serie SCK ecran rond")
+r("R5","47R",72,22.7,180,"LCD1_MOSI","SPI_MOSI","Serie MOSI ecran rond")
 r("R6","1k",91,14.5,0,"JOG_A_IN","JOG_A","Serie molette A")
 r("R7","1k",91,17.7,0,"JOG_B_IN","JOG_B","Serie molette B")
 r("R8","4k7",91,37.5,0,"JOG_A_IN","+3V3","Rappel molette A")
 r("R9","4k7",91,40.7,0,"JOG_B_IN","+3V3","Rappel molette B")
-r("R10","1k",51.4,25.8,180,"POT_W","POT_ADC","Filtre potentiometre")
-r("R11","100R",13.2,25.8,0,"SENSE","SENSE_ADC","Filtre courant moteur")
+r("R10","1k",73.4,25.8,180,"POT_W","POT_ADC","Filtre potentiometre")
+r("R11","100R",35.2,25.8,0,"SENSE","SENSE_ADC","Filtre courant moteur")
 r("R12","10k",130.0,26.6,0,"ENC_CSN","+3V3","CSN du codeur au repos a 1")
 r("R16","1k",106.6,25.8,0,"LED_3V3","H_LED","Protection entree U5")
 r("R17","1k",106.6,28.9,0,"SR_DOUT","H_SER","Protection entree U5")
@@ -90,10 +91,10 @@ r("R19","1k",106.6,35.1,0,"SR_LOAD","H_RCK","Protection entree U5")
 r("R13","10k",18,73.2,0,"AU_B","AU_LU","Lecture de l'arret : pont diviseur, haut")
 r("R14","1k",18,70.1,0,"AU_M","AU_LU","Lecture de l'arret : pont diviseur, bas")
 r("R15","330R",18,67.1,0,"AU_M","GND","Lecture de l'arret : pont diviseur, bas")
-add("C15","1nF",CAP,11.66,16.7,0,{1:"SENSE_ADC",2:"GND"},"Filtre courant moteur",mpn="1nF 50 V ceramique, pas 2,54 mm")
+add("C15","1nF",CAP,33.66,16.84,0,{1:"SENSE_ADC",2:"GND"},"Filtre courant moteur",mpn="1nF 50 V ceramique, pas 2,54 mm")
 c("C19",XG[3],46.0,0,"+3V3","Decouplage U9")
 c("C18",140.2,14.4,180,"+5V","Decouplage U6","47nF")
-c("C16",42.14,16.7,0,"POT_ADC","Filtre potentiometre","47nF")
+c("C16",64.14,16.84,0,"POT_ADC","Filtre potentiometre","47nF")
 # --- Rappels boutons
 for k,g in enumerate(GR):
     add(f"RN{k+1}","8x10k",("Resistor_THT","R_Array_SIP9"),XG[k]-1.0+(0.15 if k==0 else 0),73.4,0,{1:"+3V3",**{q+2:n for q,n in enumerate(g) if n not in("AU_LU","+3V3")}},"Rappels au 3,3 V, SIP-9 commun",mpn="Bourns 4609X-101-103LF")
@@ -144,7 +145,7 @@ top("J17",5,125.4,{1:"+5V",2:"+3V3",3:"GND",4:"LIEN_TX",5:"LIEN_RX"},{1:"5V",2:"
 tp=[("+3V3_LCD",131.6,41.2),("+3V3",136.5,41.2),("+5V_MCU",141.4,41.2),("+5V",146.3,41.2),("+24V",151.2,41.2),
  ("MOT_U",20.6,56.6),("MOT_V",25,56.6),("MOT_W",29.4,56.6),("SENSE",36.5,48.8),("DIAG",41,48.8),
  ("UH",36.5,40.5),("UL",41,40.5),("ENC_CLK",45.7,44.2),("ENC_DO",45.7,49.4),("ENC_CSN",132.4,17.0),
- ("SPI_SCK",65.5,14.6),("SPI_MOSI",70,14.6),("JOG_A",61.8,46.5),("JOG_B",66.5,46.5),("LED_DIN",82,25.2),("POT_ADC",65.5,19.8),
+ ("SPI_SCK",54.5,40),("SPI_MOSI",59,40),("JOG_A",61.8,46.5),("JOG_B",66.5,46.5),("LED_DIN",97.6,34.2),("POT_ADC",63.5,40),
  ("SR_CLK",71.2,46.5),("SR_LOAD",75.9,46.5),("SR_DATA",89.5,46.5)]
 for i,(n,x,y) in enumerate(tp): add(f"TP{i+1}",n,TPAD,x,y,0,{1:n},"Point de test "+n)
 for i,(x,y) in enumerate([(13.2,59.4),(46.8,56.2),(124.0,20.2),(156.8,81.0)]): add(f"TP{30+i}","GND",TGND,x,y,0,{1:"GND"},"Point de test masse")

@@ -14,14 +14,16 @@ def draw(b,text,C,pcbnew):
             n=d["nets"]["1"]; up = n in ABOVE
             g=n=="GND"; dy=2.95 if g else 2.2
             if ref in RAILS: text(TPL[n],x,y-1.98,0.78); text(RAILS[ref],x,y+2.25,0.8)
+            elif n=="LED_DIN": text("LED",x+2.9,y,0.8)
+            elif n=="SR_CLK": text("SR CK",x,y-1.86,0.7)
             else: text(TPL[n],x,y+(-dy if up else dy),0.8)
         elif ref[0]=="R" and ref[1]!="N":
             w3=len(ref)>2; setref(cx-(2.05 if w3 else 1.7),cy); text(v,cx+(1.35 if w3 else 1.1),cy,0.8)
         elif ref.startswith("RN"): setref(cx-2.2,cy+2.3); text(v,cx+2.0,cy+2.3,0.8)
         elif ref=="U6": setref(cx,cy-6.2,90); text(v,cx,cy+1.8,0.9,90)
         elif ref in("U3","U4","U5","U8","U9"): setref(cx-4.2,cy); text(v,cx+1.8,cy,0.8)
-        elif ref=="U7": setref(cx-4.6,cy+2.05); text("LD1117V33",cx+0.4,cy+2.05,0.8)
-        elif ref=="U1": setref(8.8,26.2)
+        elif ref=="U7": setref(cx-4.6,cy+2.0); text("LD1117V33",cx+0.4,cy+1.94,0.72)
+        elif ref=="U1": setref(d["x"]+8.8,26.2)
         elif ref=="PS1": setref(cx,73.6); text("R-78B5.0-2.0",cx,75.0,0.8); text("5V 2A",cx,76.4,0.8)
         elif ref=="FU1": setref(cx-4.4,68.3); text("PTC 0,75A",cx+0.6,68.3,0.8)
         elif ref in("D1","D2","D3"):
@@ -37,7 +39,7 @@ def draw(b,text,C,pcbnew):
                 k=-1.5 if ref=="C2" else 0; setref(cx-3.1+dx+k,cy+sg*(rad+1.0)); text(v,cx+2.3+dx+k,cy+sg*(rad+1.0),0.8)
         elif ref[0]=="C":
             r.SetVisible(False); q=f"{ref} {v}"
-            if ref in("C10","C13"): text(q,cx-1.95,cy-(1.0 if ref=="C10" else 0),0.8,90)
+            if ref in("C10","C13"): text(q,cx-1.95,cy-(1.0 if ref=="C10" else 0.3),0.8 if ref=="C10" else 0.7,90)
             elif ref=="C12": text("C12",cx-1.75,8.8,0.75,90); text(v,cx+1.75,9.1,0.7,90)
             elif ref=="C11": text("C11",cx-1.75,8.8,0.8,90); text(v,cx+1.75,9.1,0.7,90)
             elif ref in("C15","C16"): text(q,cx+5.3,cy,0.8)
@@ -77,6 +79,6 @@ def draw(b,text,C,pcbnew):
             text("JP2 V MOLETTE",cx+0.4,cy+6.2,0.75)
         elif ref=="JP1":
             r.SetVisible(False); text("JP1 TEST USB",cx+0.6,cy+2.6,0.8)
-    text("PENDANT CNC",8.2,74.9,0.9); text("v1.4 12/2026",8.2,76.4,0.8)
+    text("PENDANT CNC",11,16.5,1.5); text("v1.5",11,19.2,1.3); text("12/2026",11,21.6,1.0); text("fiche USB-C",11,25.4,0.9); text("au-dessus",11,27.0,0.9)
     B=pcbnew.B_SilkS
-    text("PENDANT CNC  v1.4",92,75.6,2.0,0,B); text("STM32G474 + TMC6300 + MT6701",92,78.6,1.2,0,B); text("Entree 24 V DC  -  moteur en 5 V",92,80.9,1.1,0,B)
+    text("PENDANT CNC  v1.5",92,75.6,2.0,0,B); text("STM32G474 + TMC6300 + MT6701",92,78.6,1.2,0,B); text("Entree 24 V DC  -  moteur en 5 V",92,80.9,1.1,0,B)
