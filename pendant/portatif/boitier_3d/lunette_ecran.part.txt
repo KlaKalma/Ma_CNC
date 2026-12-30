@@ -1,22 +1,12 @@
 partdown 3
-part "Lunette orange" {
-  // why: the one orange accent of the design. It doesn't turn: only the grey ring below it does.
+part "Jonc orange" {
+  // why: the one orange accent of the design. Glued into the crown, it also traps the glass, so the glass isn't held by glue alone.
   material "PETG"
   color "#f26a1b"
-  made by print(walls: 4, infill: 100%)
-  param d = 48.4 mm in 48..54 mm "Diamètre"
-  param d_verre = 34.3 mm in 33.2..35.4 mm "Logement du verre de montre Ø34"
-  sketch profil on xz { p = polygon([[18.1 mm, -1.8 mm], [d / 2, -1.8 mm], [d / 2, -0.6 mm], [19.2 mm, 2.2 mm], [d_verre / 2, 2.2 mm], [d_verre / 2, 0.05 mm], [18.1 mm, 0.05 mm]]) }
+  made by print(walls: 3, infill: 100%)
+  param d = 38.2 mm in 38..38.3 mm "Diamètre"
+  sketch profil on xz { p = polygon([[16.6 mm, 0], [d / 2, 0], [d / 2, 1.15 mm], [17.3 mm, 1.15 mm], [16.6 mm, 0.45 mm]]) }
   corps = revolve(profil, axis: y)
-  // Room for the display's own ribbon, where it folds over the tongue.
-  sketch nappe_plan on xy(-0.9 mm) { n = rect(16 mm, 5 mm, center: [0, -18.6 mm], corner: 1 mm) }
-  nappe = cut(nappe_plan, depth: 2 mm)
-  sketch tetes_plan on xy(4 mm) { t = spin(circle(d: 4.2 mm, center: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg)]), count: 4) }
-  tetes = cut(tetes_plan, depth: 4.6 mm)
-  sketch trous_plan on xy(4 mm) { t = spin(circle(d: 2.3 mm, center: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg)]), count: 4) }
-  trous = cut(trous_plan)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_verre = place(origin: [0, 0, 0.1 mm], z: [0, 0, 1])
-  frame f_vis = spin(place(origin: [21.6 mm * cos(45 deg), 21.6 mm * sin(45 deg), -0.6 mm], z: [0, 0, 1]), count: 4, about: z)
-  frame print_bed = place(origin: [0, 0, -1.8 mm], z: [0, 0, -1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
 }

@@ -1,7 +1,7 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "4.161",
+ "format": "4.163",
  "physics": 8,
  "result": "simulated",
  "about": "Choisir l'axe, faire l'origine, usiner",
@@ -16,8 +16,8 @@
    "pendant.coque": [
     {
      "box": [
-      "252 mm",
-      "212 mm",
+      "246 mm",
+      "190 mm",
       "60 mm"
      ],
      "at": [
@@ -31,8 +31,8 @@
    "pendant.facade": [
     {
      "box": [
-      "240 mm",
-      "200 mm",
+      "234 mm",
+      "178 mm",
       "4 mm"
      ],
      "at": [
@@ -43,32 +43,67 @@
     }
    ],
    "pendant.carte.carte": [],
-   "pendant.glissiere": [],
    "pendant.support": [],
-   "pendant.cadre_28": [],
+   "pendant.cadre_40": [],
    "berceau": [
     {
      "box": [
-      "130 mm",
-      "60 mm",
-      "30 mm"
+      "32 mm",
+      "64 mm",
+      "137 mm"
      ],
      "at": [
-      0,
-      "24 mm",
-      "15 mm"
+      "91 mm",
+      "58 mm",
+      "90 mm"
      ]
     },
     {
      "box": [
-      "130 mm",
-      "30 mm",
-      "130 mm"
+      "32 mm",
+      "64 mm",
+      "137 mm"
+     ],
+     "at": [
+      "-91 mm",
+      "58 mm",
+      "90 mm"
+     ]
+    },
+    {
+     "box": [
+      "246 mm",
+      "157 mm",
+      "12 mm"
      ],
      "at": [
       0,
-      "47 mm",
-      "65 mm"
+      "11 mm",
+      "6 mm"
+     ]
+    },
+    {
+     "box": [
+      "32 mm",
+      "64 mm",
+      "14 mm"
+     ],
+     "at": [
+      "91 mm",
+      "-34 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "box": [
+      "32 mm",
+      "64 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-91 mm",
+      "-34 mm",
+      "18 mm"
      ]
     }
    ]
@@ -99,6 +134,41 @@
   },
   "pendant.arret": {
    "friction": "8 N"
+  },
+  "pendant.annuler": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.io_marche": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.io_arret": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f1": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f2": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f3": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.f4": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
   }
  },
  "props": {
@@ -462,17 +532,17 @@
    ]
   },
   "image": {
-   "on": "pendant.ecran_28",
+   "on": "pendant.ecran_40",
    "at": [
     0,
-    0,
+    "5.4 mm",
     "0.3 mm"
    ],
    "shapes": [
     {
      "box": [
-      "57.4 mm",
-      "43 mm",
+      "83.4 mm",
+      "44.6 mm",
       "0.3 mm"
      ],
      "color": "#0b1119",
@@ -481,17 +551,17 @@
    ]
   },
   "ligne_X": {
-   "on": "pendant.ecran_28",
+   "on": "pendant.ecran_40",
    "at": [
     0,
-    "14.2 mm",
+    "21 mm",
     "0.6 mm"
    ],
    "shapes": [
     {
      "box": [
-      "54 mm",
-      "9.4 mm",
+      "78 mm",
+      "10.4 mm",
       "0.2 mm"
      ],
      "color": "#0b1119",
@@ -502,17 +572,17 @@
    ]
   },
   "ligne_Y": {
-   "on": "pendant.ecran_28",
+   "on": "pendant.ecran_40",
    "at": [
     0,
-    "4.4 mm",
+    "10.2 mm",
     "0.6 mm"
    ],
    "shapes": [
     {
      "box": [
-      "54 mm",
-      "9.4 mm",
+      "78 mm",
+      "10.4 mm",
       "0.2 mm"
      ],
      "color": "#0b1119",
@@ -523,17 +593,17 @@
    ]
   },
   "ligne_Z": {
-   "on": "pendant.ecran_28",
+   "on": "pendant.ecran_40",
    "at": [
     0,
-    "-5.4 mm",
+    "-0.6 mm",
     "0.6 mm"
    ],
    "shapes": [
     {
      "box": [
-      "54 mm",
-      "9.4 mm",
+      "78 mm",
+      "10.4 mm",
       "0.2 mm"
      ],
      "color": "#0b1119",
@@ -544,17 +614,17 @@
    ]
   },
   "ligne_etat": {
-   "on": "pendant.ecran_28",
+   "on": "pendant.ecran_40",
    "at": [
     0,
-    "-15.6 mm",
+    "-11.6 mm",
     "0.6 mm"
    ],
    "shapes": [
     {
      "box": [
-      "54 mm",
-      "7 mm",
+      "78 mm",
+      "8 mm",
       "0.2 mm"
      ],
      "color": "#132430",
@@ -605,6 +675,9 @@
    },
    "au": {
     "joint": "pendant.arret"
+   },
+   "an": {
+    "joint": "pendant.annuler"
    }
   },
   "loop": {
@@ -612,8 +685,8 @@
    "sz": "v < -25 deg",
    "sy": "not(max(sx, sz))",
    "stop": "au < -2 mm",
-   "marche": "max(marche, rose(cy < -1.5 mm)) * not(max(stop, pz < -1.5 mm)) * (prog < 5)",
-   "prog": "if(marche, prog + dt / 1 s, if(rose(cy < -1.5 mm), 0, prog * (prog < 5)))",
+   "marche": "max(marche, rose(cy < -1.5 mm)) * not(max(max(stop, pz < -1.5 mm), an < -1.5 mm)) * (prog < 5)",
+   "prog": "if(marche, prog + dt / 1 s, if(max(rose(cy < -1.5 mm), an < -1.5 mm), 0, prog * (prog < 5)))",
    "dj": "(j - jp) / 3.6 deg * not(max(marche, stop))",
    "jp": "j",
    "x": "clamp(x - dj * sx, -120, 120)",
@@ -736,6 +809,12 @@
     "screen": "lettre",
     "when": "sz",
     "text": "Z"
+   },
+   {
+    "change": "pendant.tete_origine",
+    "when": "pose",
+    "glow": 1,
+    "color": "#4f9dff"
    }
   ]
  },
@@ -745,7 +824,7 @@
    "at": [
     0,
     0,
-    "5 mm"
+    "11 mm"
    ],
    "from": [
     0,
@@ -823,37 +902,50 @@
   "pendant.poignee_d": {
    "kind": "wrap",
    "at": [
-    "144 mm",
-    "2 mm",
-    "-29 mm"
+    "141 mm",
+    "-18 mm",
+    "-31 mm"
    ],
    "from": [
     1,
-    -0.5,
-    0.1
+    -0.4,
+    -0.7
    ],
    "thumb": [
-    0,
+    -0.4,
     1,
-    0
+    0.5
    ]
   },
   "pendant.poignee_g": {
    "kind": "wrap",
    "at": [
-    "-144 mm",
-    "2 mm",
+    "-141 mm",
+    "-18 mm",
     "-31 mm"
    ],
    "from": [
     -1,
-    -0.5,
-    0.5
+    -0.4,
+    -0.7
    ],
    "thumb": [
-    0,
+    0.4,
     1,
-    0
+    0.5
+   ]
+  },
+  "pendant.tete_annuler": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "6 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
    ]
   }
  },

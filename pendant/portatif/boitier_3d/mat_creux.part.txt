@@ -8,7 +8,7 @@ part "Mât creux de l'écran" {
   param d = 5 mm in 4.4..5.2 mm "Diamètre (aimant du moteur : 5,5 mm)"
   param d_fils = 3.2 mm in 2.6..3.4 mm "Passage des 8 fils"
   param haut_pied = 2.7 mm in 2.6..3 mm "Hauteur du pied"
-  let long = 31.4 mm
+  let long = 29.7 mm
   sketch pied_plan on xy { p = circle(d: 13.4 mm) }
   pied = extrude(pied_plan, haut_pied)
   sketch bras_plan on xy { b = rect(25.6 mm, 7.6 mm) }
@@ -26,7 +26,6 @@ part "Mât creux de l'écran" {
   logement_pattes = cut(pattes_plan, depth: haut_pied - 1.5 mm)
   alesage = hole(tube.end, at: [0, 0], d: d_fils)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_bas = place(origin: [0, 0, long - 8.2 mm], z: [0, 0, 1])
-  frame f_porte = place(origin: [0, 0, long - 5.5 mm], z: [0, 0, 1])
-  frame f_haut = place(origin: [0, 0, long - 3.1 mm], z: [0, 0, 1])
+  frame f_bas = place(origin: [0, 0, 23 mm], z: [0, 0, 1])
+  frame f_porte = place(origin: [0, 0, 22.5 mm], z: [0, 0, 1])
 }

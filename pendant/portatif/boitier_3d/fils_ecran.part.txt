@@ -1,26 +1,26 @@
 partdown 3
 part "Fils de l'écran" {
-  // Eight thin wires: from the display's tongue, down the stem, out beside the angle chip and through the sensor board's two slots.
-  // z = 0 is the chip side of the sensor board, as for the stem.
+  // Eight thin wires, from the display's tongue, down the hollow stem through the motor, out on each side of the angle chip, through the sensor board's two slots, then to one side.
+  // z = 0 is the chip side of the sensor board, as for the stem. The display and these wires never turn.
   material "Cuivre isolé" (density: 5000 kg/m3)
   color "#3f7fbf"
   bought
-  designation "8 fils fins souples, Ø0,5 mm isolant compris (AWG 32), 25 cm"
-  fil0 = tube(along: [[11.5 mm, -0.9 mm, -7 mm], [11.5 mm, -0.9 mm, 1.2 mm], [5 mm, -0.9 mm, 1.2 mm], [3.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 33.9 mm], [1 mm, -19.4 mm, 33.9 mm], [1 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  designation "8 fils souples silicone AWG 32, Ø0,5 mm isolant compris, 35 cm chacun"
+  fil0 = tube(along: [[18 mm, -0.9 mm, -6.45 mm], [11.5 mm, -0.9 mm, -6.45 mm], [11.5 mm, -0.9 mm, 1.2 mm], [5 mm, -0.9 mm, 1.2 mm], [3.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 30.6 mm], [1 mm, -19.4 mm, 30.6 mm], [1 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil0 "#d23b2f"
-  fil1 = tube(along: [[11.5 mm, -0.3 mm, -7 mm], [11.5 mm, -0.3 mm, 1.2 mm], [5 mm, -0.3 mm, 1.2 mm], [3.4 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 33.9 mm], [3 mm, -19.4 mm, 33.9 mm], [3 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil1 = tube(along: [[18 mm, -0.3 mm, -6.45 mm], [11.5 mm, -0.3 mm, -6.45 mm], [11.5 mm, -0.3 mm, 1.2 mm], [5 mm, -0.3 mm, 1.2 mm], [3.4 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 30.6 mm], [3 mm, -19.4 mm, 30.6 mm], [3 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil1 "#1d1f21"
-  fil2 = tube(along: [[11.5 mm, 0.3 mm, -7 mm], [11.5 mm, 0.3 mm, 1.2 mm], [5 mm, 0.3 mm, 1.2 mm], [3.4 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 33.9 mm], [5 mm, -19.4 mm, 33.9 mm], [5 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil2 = tube(along: [[18 mm, 0.3 mm, -6.45 mm], [11.5 mm, 0.3 mm, -6.45 mm], [11.5 mm, 0.3 mm, 1.2 mm], [5 mm, 0.3 mm, 1.2 mm], [3.4 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 30.6 mm], [5 mm, -19.4 mm, 30.6 mm], [5 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil2 "#2f7fd0"
-  fil3 = tube(along: [[11.5 mm, 0.9 mm, -7 mm], [11.5 mm, 0.9 mm, 1.2 mm], [5 mm, 0.9 mm, 1.2 mm], [3.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 33.9 mm], [7 mm, -19.4 mm, 33.9 mm], [7 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil3 = tube(along: [[18 mm, 0.9 mm, -6.45 mm], [11.5 mm, 0.9 mm, -6.45 mm], [11.5 mm, 0.9 mm, 1.2 mm], [5 mm, 0.9 mm, 1.2 mm], [3.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 30.6 mm], [7 mm, -19.4 mm, 30.6 mm], [7 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil3 "#e2c12b"
-  fil4 = tube(along: [[-11.5 mm, -0.9 mm, -7 mm], [-11.5 mm, -0.9 mm, 1.2 mm], [-5 mm, -0.9 mm, 1.2 mm], [-3.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 33.9 mm], [-1 mm, -19.4 mm, 33.9 mm], [-1 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil4 = tube(along: [[18 mm, -0.9 mm, -7.95 mm], [-11.5 mm, -0.9 mm, -7.95 mm], [-11.5 mm, -0.9 mm, 1.2 mm], [-5 mm, -0.9 mm, 1.2 mm], [-3.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 30.6 mm], [-1 mm, -19.4 mm, 30.6 mm], [-1 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil4 "#2f9e4f"
-  fil5 = tube(along: [[-11.5 mm, -0.3 mm, -7 mm], [-11.5 mm, -0.3 mm, 1.2 mm], [-5 mm, -0.3 mm, 1.2 mm], [-3.4 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 33.9 mm], [-3 mm, -19.4 mm, 33.9 mm], [-3 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil5 = tube(along: [[18 mm, -0.3 mm, -7.95 mm], [-11.5 mm, -0.3 mm, -7.95 mm], [-11.5 mm, -0.3 mm, 1.2 mm], [-5 mm, -0.3 mm, 1.2 mm], [-3.4 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 30.6 mm], [-3 mm, -19.4 mm, 30.6 mm], [-3 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil5 "#e9e7e0"
-  fil6 = tube(along: [[-11.5 mm, 0.3 mm, -7 mm], [-11.5 mm, 0.3 mm, 1.2 mm], [-5 mm, 0.3 mm, 1.2 mm], [-3.4 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 33.9 mm], [-5 mm, -19.4 mm, 33.9 mm], [-5 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil6 = tube(along: [[18 mm, 0.3 mm, -7.95 mm], [-11.5 mm, 0.3 mm, -7.95 mm], [-11.5 mm, 0.3 mm, 1.2 mm], [-5 mm, 0.3 mm, 1.2 mm], [-3.4 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 30.6 mm], [-5 mm, -19.4 mm, 30.6 mm], [-5 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil6 "#e07a24"
-  fil7 = tube(along: [[-11.5 mm, 0.9 mm, -7 mm], [-11.5 mm, 0.9 mm, 1.2 mm], [-5 mm, 0.9 mm, 1.2 mm], [-3.4 mm, 0.9 mm, 2.02 mm], [-0.4 mm, 0.9 mm, 2.02 mm], [-0.4 mm, 0.9 mm, 33.9 mm], [-7 mm, -19.4 mm, 33.9 mm], [-7 mm, -19.4 mm, 34.6 mm]], d: 0.5 mm, bend: 0.35 mm)
+  fil7 = tube(along: [[18 mm, 0.9 mm, -7.95 mm], [-11.5 mm, 0.9 mm, -7.95 mm], [-11.5 mm, 0.9 mm, 1.2 mm], [-5 mm, 0.9 mm, 1.2 mm], [-3.4 mm, 0.9 mm, 2.02 mm], [-0.4 mm, 0.9 mm, 2.02 mm], [-0.4 mm, 0.9 mm, 30.6 mm], [-7 mm, -19.4 mm, 30.6 mm], [-7 mm, -19.4 mm, 31.8 mm]], d: 0.5 mm, bend: 0.35 mm)
   color fil7 "#8a5bc4"
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

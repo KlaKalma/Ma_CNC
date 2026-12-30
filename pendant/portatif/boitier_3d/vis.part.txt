@@ -1,16 +1,16 @@
 partdown 3
-part "Vis à tête cylindrique" {
+part "Vis M3 à tête cylindrique" {
+  // why: the user only has M3 socket head screws, so every screw is one, but those of the motor.
   material "A2 stainless" (density: 7900 kg/m3)
   color "#d2d5d8"
   bought
-  designation "ISO 7380 M{d:mm} × {longueur:mm}"
-  param d = 3 mm in 2..5 mm "Filetage"
-  param longueur = 8 mm in 4..20 mm "Longueur"
-  // Button head, low enough to sit in the counterbores.
-  sketch tete_plan on xy { t = circle(d: d * 1.9) }
-  tete = extrude(tete_plan, d * 0.55)
-  bombe = fillet(edges(tete.end, tete.sides), d * 0.3)
-  empreinte = hole(tete.end, at: [0, 0], d: d * 0.6, depth: d * 0.35)
+  designation "ISO 4762 M{d:mm} × {longueur:mm}"
+  param d = 3 mm in 2.5..4 mm "Filetage"
+  param longueur = 10 mm in 4..20 mm "Longueur"
+  sketch tete_plan on xy { t = circle(d: d * 1.833) }
+  tete = extrude(tete_plan, d)
+  bord = chamfer(edges(tete.end, tete.sides), d * 0.1)
+  empreinte_plan_h = hole(tete.end, at: [0, 0], d: d * 0.9, depth: d * 0.5)
   sketch tige_plan on xy { t = circle(d: d) }
   tige = extrude(tige_plan, longueur, down: true)
   frame appui = place(origin: [0, 0, 0], z: [0, 0, 1])

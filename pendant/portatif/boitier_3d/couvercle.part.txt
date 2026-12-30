@@ -7,10 +7,11 @@ part "Couvercle arrière" {
   or made by mill, material "6061-T6"
 
   param ep = 6.5 mm in 6..7 mm "Épaisseur"
-  param largeur = 252 mm in 252..256 mm "Largeur"
-  param hauteur = 212 mm in 212..216 mm "Hauteur"
-  param carte_x = -5 mm in -8..0 mm "Centre de la carte, X"
-  param carte_y = 43 mm in 42..46 mm "Centre de la carte, Y"
+  param largeur = 246 mm in 246..250 mm "Largeur"
+  param hauteur = 190 mm in 190..194 mm "Hauteur"
+  param carte_x = 0 mm in -1..1 mm "Centre de la carte, X"
+  param carte_y = 41.5 mm in 41..42 mm "Centre de la carte, Y"
+  param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
   param entretoise = 5 mm in 4..6 mm "Hauteur sous la carte"
 
   let carte_pts = [[carte_x - 65 mm, carte_y - 40 mm], [carte_x + 65 mm, carte_y - 40 mm], [carte_x - 65 mm, carte_y + 40 mm], [carte_x + 65 mm, carte_y + 40 mm]]
@@ -22,34 +23,37 @@ part "Couvercle arrière" {
 
   // Lip that centres the cover in the shell and keeps splashes out of the seam.
   sketch levre_plan on xy(-60.5 mm) {
-    l = rect(245.4 mm, 205.4 mm, corner: 12.7 mm) - rect(241 mm, 201 mm, corner: 10.5 mm) - repeat(rect(15 mm, 15 mm), at: [[-117 mm, 97 mm], [117 mm, 97 mm], [-117 mm, -97 mm], [117 mm, -97 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-117 mm, -6 mm], [117 mm, -6 mm]]) - repeat(rect(27 mm, 20 mm), at: [[-46 mm, 97 mm], [46 mm, 97 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-54 mm, -97 mm], [54 mm, -97 mm]]) - repeat(rect(12 mm, 14 mm), at: [[-38 mm, -98 mm], [38 mm, -98 mm]]) - rect(22 mm, 12 mm, center: [-92 mm, 100 mm])
+    l = rect(239.4 mm, 183.4 mm, corner: 12.7 mm) - rect(235 mm, 179 mm, corner: 10.5 mm) - repeat(rect(18 mm, 18 mm), at: [[-112 mm, 84 mm], [112 mm, 84 mm], [-112 mm, -84 mm], [112 mm, -84 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-114 mm, 28 mm], [114 mm, 28 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-77 mm, 86 mm], [77 mm, 86 mm], [-52 mm, -86 mm], [52 mm, -86 mm]]) - rect(22 mm, 12 mm, center: [92 mm, 89 mm])
   }
   levre = extrude(levre_plan, 3.5 mm)
 
-  // Low ribs behind the push buttons, where the cradle pushes on the back.
+  // Low ribs behind the push buttons, where a push on the face reaches the back.
   sketch nervures_plan on xy(-60.5 mm) {
-    n = rect(200 mm, 3 mm, center: [0, -37.5 mm]) + rect(200 mm, 3 mm, center: [0, -68.5 mm]) + rect(62 mm, 3 mm, center: [0, -92 mm]) + rect(3 mm, 78 mm, center: [-34 mm, -47 mm]) + rect(3 mm, 78 mm, center: [34 mm, -47 mm]) + rect(3 mm, 86 mm, center: [0, -51 mm]) + rect(3 mm, 60 mm, center: [-80 mm, -53 mm]) + rect(3 mm, 60 mm, center: [80 mm, -53 mm])
+    n = rect(210 mm, 3 mm, center: [0, -8 mm]) + rect(210 mm, 3 mm, center: [0, -45 mm]) + rect(210 mm, 3 mm, center: [0, -73 mm]) + repeat(rect(3 mm, 66 mm), at: [[-90 mm, -40.5 mm], [-47 mm, -40.5 mm], [-15.5 mm, -40.5 mm], [15.5 mm, -40.5 mm], [47 mm, -40.5 mm], [90 mm, -40.5 mm]])
   }
   nervures = extrude(nervures_plan, 5.5 mm)
 
+  // why: the board is turned half a turn, so that its USB plug comes out under the flat handwheel and not under the tall I/O button.
   // Four posts under the board, for M3 heat-set inserts.
   sketch plots_plan on xy(-60.5 mm) { p = repeat(circle(d: 8 mm), at: carte_pts) }
   plots = extrude(plots_plan, entretoise + 0.5 mm)
   inserts_carte = hole(plots.end, at: carte_pts, d: 4 mm, depth: 7 mm)
 
-  // Tie bridges: a cable tie here takes a tug on either cable before the board does.
-  sketch ponts_plan on xy(-60.5 mm) { p = rect(9 mm, 11 mm, center: [-92 mm, 82 mm]) + rect(9 mm, 10 mm, center: [22 mm, 94.5 mm]) }
+  // Tie bridge: a cable tie here takes a tug on the USB cable before the board does. The gland holds the other cable.
+  sketch ponts_plan on xy(-60.5 mm) { p = rect(9 mm, 9 mm, center: [92 mm, 80 mm]) }
   ponts = extrude(ponts_plan, 6 mm)
-  sketch passage_plan on yz { t = rect(5 mm, 2.2 mm, center: [82 mm, -57.6 mm]) + rect(5 mm, 2.2 mm, center: [94.5 mm, -57.6 mm]) }
+  sketch passage_plan on yz { t = rect(5 mm, 2.2 mm, center: [80 mm, -57.6 mm]) }
   passages = cut(passage_plan)
 
-  vis = hole(plaque.end, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm], [-38 mm, 94 mm], [38 mm, 94 mm]], d: 3.4 mm, counterbore_d: 8 mm, counterbore_depth: 1.7 mm)
-  vis_glissiere = hole(plaque.end, at: [[-22 mm, 84 mm], [22 mm, 84 mm], [-22 mm, 53 mm], [22 mm, 53 mm], [-22 mm, 22 mm], [22 mm, 22 mm]], d: 4.5 mm)
+  vis = hole(plaque.end, at: [[-109 mm, -81 mm], [-77 mm, -81 mm], [77 mm, -81 mm], [109 mm, -81 mm], [-109 mm, -28 mm], [109 mm, -28 mm], [-109 mm, 81 mm], [-52 mm, 81 mm], [52 mm, 81 mm], [109 mm, 81 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.2 mm)
+  // why: magnets alone hold the back to the cradle, with no slide. The user asked for that. They have no plastic over them, since 5 × 3 mm magnets are weak through a wall.
+  aimants = hole(plaque.end, at: [[-49.5 mm, -31.5 mm], [-49.5 mm, -44.5 mm], [-62.5 mm, -31.5 mm], [-62.5 mm, -44.5 mm], [49.5 mm, -31.5 mm], [49.5 mm, -44.5 mm], [62.5 mm, -31.5 mm], [62.5 mm, -44.5 mm]], d: d_aimant, depth: 3.1 mm)
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_carte = place(origin: [carte_x, carte_y, -60 mm + entretoise], z: [0, 0, 1])
+  frame f_carte = place(origin: [carte_x, carte_y, -60 mm + entretoise], z: [0, 0, 1], x: [-1, 0, 0])
   frame f_vis_carte = axis(inserts_carte, at: plots.end)
   frame f_vis = axis(vis, at: vis.counterbore_floor)
-  frame f_vis_glis = axis(vis_glissiere, at: plaque.start)
+  frame f_aimants = axis(aimants, at: aimants.floor)
+  frame talon = place(origin: [0, -hauteur / 2, -60 mm - ep], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(plaque.end, at: [0, 0])
 }

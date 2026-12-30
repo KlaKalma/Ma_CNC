@@ -1,0 +1,90 @@
+{
+ "title": "Appui au bord du verre",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.6 mm",
+ "body": "pendant.moyeu",
+ "inputs": [
+  "60 N",
+  "pendant.moyeu.d",
+  "abs(pendant.bouton.r_int - pendant.moyeu.d / 2) < 0.4 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dtnolw52166136261;axis=z;parts=14y3z,1,0 2pidg,1,0 2ub2m,1,0 2uw6r,4,0 386ep,1,0 3ty2w,4,0 40b1b,2,0 42ncq,1,0 5wb0a,3,0 5xd7z,1,0 6ujfv,1,0 72eko,4,0 7co3e,1,0 7qhnx,1,0 8krdx,1,0 8my9v,1,0 9kief,1,0 aawb3,1,1 aq331,1,0 av6k6,1,0 ayxdt,8,4 b14xs,1,0 b5xad,1,0 cpifc,1,0 dbhx9,1,1 dinb5,1,0 e0tym,1,0 ekih0,1,0 elg8l,3,0 f0xya,1,1 f7pt9,3,0 fdp3j,1,0 fhab0,1,0 fq02e,1,1 fzl6i,1,0 ho0dp,1,0 hxvtm,1,1 i96v9,1,1 iwl5a,1,0 j959t,1,0 jnubq,1,0 jtsjm,1,0 k2ivo,42,3 kj6b2,1,0 m300x,1,0 m8nla,16,0 ma34e,1,0 menw1,1,0 mmaw3,1,0 mq7fx,2,0 n8yjq,1,0 nhjal,2,0 ov75i,4,0 pgb67,1,0 q194a,1,0 r713i,1,0 uaii9,1,0 ubsye,18,0 vel9b,1,0 vw5cw,1,0 vwmai,1,0 w2w9r,1,1 we9jf,5,0 wi3sj,42,3 wjmpn,1,1 wywn5,4,0 xflb6,1,1 xo77a,1,0 z5evn,1,1;aawb3:contact=-24.1,24.1,-24.1,24.1 -24.1,23.4,-24.1,23.4 0,6.8,0.6,6.8;ayxdt:contact=-24.1,24.1,-10.3,-2.3,-2.3,5.7,-5.7,2.3,2.3,10.3 -24.1,23.4,-10.3,-2.3,-2.3,5.7,-5.7,2.3,2.3,10.3 0,6.8,0,0,0,0,3.8,3.8,3.8,3.8;dbhx9:contact=-24.1,24.1,-17.2,17.3 -24.1,23.4,-17.2,17.2 0,6.8,0,0;f0xya:contact=-24.1,24.1,-11.7,18 -24.1,23.4,-19.6,1.1 0,6.8,0,6.8;fq02e:contact=-24.1,24.1,-20.8,20.8 -24.1,23.4,-19,20.8 0,6.8,3.3,6.8;hxvtm:contact=-24.1,24.1,-12.8,12.8 -24.1,23.4,-6.7,6.7 0,6.8,0,6.8;i96v9:contact=-24.1,24.1,-24.1,24.1 -24.1,23.4,-24.1,23.4 0,6.8,0,0;k2ivo:contact=-24.1,24.1,-23.9,-2.7,13.3,-13.3,2.7,23.9 -24.1,23.4,-15.4,-15.4,17,-6.1,-6.1,23.4 0,6.8,0.9,0.9,0.9,6.3,6.3,6.3;w2w9r:contact=-24.1,24.1,-4.6,4.6 -24.1,23.4,-4,4 0,6.8,0.5,3.2;wi3sj:contact=-24.1,24.1,-19.6,-2,13.2,-13.2,2,19.6 -24.1,23.4,-12.5,-12.5,16.4,-6.5,-6.5,21.4 0,6.8,1.6,1.6,1.6,5.6,5.6,5.6;wjmpn:contact=-24.1,24.1,-24.1,24.1 -24.1,23.4,-24.1,23.4 0,6.8,0,0;xflb6:contact=-24.1,24.1,-24.1,24.1 -24.1,23.4,-24.1,23.4 0,6.8,0,0;z5evn:contact=-24.1,24.1,-24.1,24.1 -24.1,23.4,-24.1,23.4 0,6.8,0,6.8;z5evn:material=PETG;aawb3:material=PETG;hxvtm:material=7075-T6;f0xya:material=Cuivre isolé;fq02e:material=PETG;ayxdt:material=A2 stainless;wjmpn:material=PETG;xflb6:material=PETG;i96v9:material=PETG;dbhx9:material=6061-T6;60 N @  @ 60=60;pendant.moyeu.d @ pendant.moyeu.d:mm1:48.2 @ pendant.moyeu.d=48.2;abs(pendant.bouton.r_int - pendant.moyeu.d / 2) < 0.4 mm @ pendant.bouton.r_int:mm1:24.3 pendant.moyeu.d:mm1:48.2 @ abs(pendant.bouton.r_int-pendant.moyeu.d/2) < 0.4=true;z5evn:layout=40100,0,80,6.1,-58.1,48.2,47.5,6.8;aawb3:layout=2850,0,0,0,9.2,48.2,47.5,6.8;fq02e:layout=1650,0,0,0.9,7.1,48.2,47.5,6.8;#=rbx4hn",
+  "touches": "0=1;0:z5evn=1;0:aawb3=1;0:hxvtm=1;0:f0xya=0.94;0:fq02e=1;0:ayxdt=1;1=1;1:z5evn=1;1:aawb3=1;1:hxvtm=0.46;1:fq02e=1;1:ayxdt=1;2=1;2:z5evn=1;2:aawb3=1;2:hxvtm=1;2:f0xya=0.93;2:fq02e=1;2:ayxdt=1;3=1;3:z5evn=1;3:aawb3=1;3:hxvtm=0.46;3:f0xya=1;3:fq02e=1;3:ayxdt=1;4=1;4:z5evn=1;4:wjmpn=1;4:xflb6=1;4:i96v9=1;4:dbhx9=1;4:aawb3=1;4:hxvtm=0.47;4:f0xya=0.51;5=1;5:z5evn=1;5:aawb3=1;5:fq02e=1",
+  "strength": "formed=",
+  "answer": "source=dx6iwbg2166136261;axis=z;solid=436474487;strength=2957819743;up=[0,0.94,0.342];asked=3913868228;seconds=21",
+  "edges": "2f9bxl=x 5.6~10.4 -20.38~20.38 median min0:6.6 max:20.38,y -2.4~2.4 -20.4~19.64 median min0:-1.4 max:19.64|vis hole [0,0,-1] from [6.6,-1.4,0] to [9.4,1.4,2.4] 0t7z-b7ig-269-pyjr-uu1y-@8dvg;1tfrpy3=x -2.4~2.4 -20.38~20.38 median min0:-1.4 max:20.38,y 5.6~10.4 -20.4~19.64 median min0:6.6 max:19.64|vis hole [0,0,-1] from [-1.4,6.6,0] to [1.4,9.4,2.4] 0t7z-ja68-269-1abi-4w93-@7g4t;99m7nd=x -10.4~-5.6 -20.38~20.38 median min0:-9.4 max:20.38,y -2.4~2.4 -20.4~19.64 median min0:-1.4 max:19.64|vis hole [0,0,-1] from [-9.4,-1.4,0] to [-6.6,1.4,2.4] 0t7z-nbtd-269-pyjr-uu1y-@7ufu;1820jwb=x -2.4~2.4 -20.38~20.38 median min0:-1.4 max:20.38,y -10.4~-5.6 -20.4~19.64 median min0:-9.4 max:19.64|vis hole [0,0,-1] from [-1.4,-9.4,0] to [1.4,-6.6,2.4] 0t7z-r8c9-269-1abi-4w93-@9tyz;yojddf=x -17~17 -24.1~24.1 middle min0:-5.2 max0:5.2,y -12~12 -24.1~23.42 middle min0:-5.2 max0:5.2|corps hole [0,0,-1] from [-5.2,-5.2,0] to [5.2,5.2,2.4] 0t7z-lpm3-72-@fa54;85hlok=x 19.23~19.23 -24.1~24.1 median max0:20.38 min:-24.1,y 11.1~11.1 -24.1~23.42 median max0:19.64 max1:-3.24,z 6.8~6.8 6.8~6.8 near min:6.8 min:6.8|corps concave [0,0,-1] from [5.5,-5.06,2.4] to [20.38,19.64,6.8] 0t7z-xghk-38-nt8j-ipri-@hbvi|plots flat [0.5,0.87,0] from [16.61,-5.06,2.4] to [19.76,-3.24,6.8] 0t7z-lpm3-115-@r4ms"
+ },
+ "partBox": [
+  [-24.1,-24.1,0],
+  [24.1,23.42,6.8]
+ ],
+ "partUp": [0,0.94,0.342],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Vis 1",
+   "faces": [
+    "corps flat [0,0,1] from [-20.38,-20.4,2.4] to [20.38,19.64,2.4] 0t7z-lpm3-65-@hvz3"
+   ],
+   "between": {
+    "x": ["5.6 mm","10.4 mm"],
+    "y": ["-2.4 mm","2.4 mm"]
+   }
+  },
+  {
+   "name": "Vis 2",
+   "faces": [
+    "corps flat [0,0,1] from [-20.38,-20.4,2.4] to [20.38,19.64,2.4] 0t7z-lpm3-65-@hvz3"
+   ],
+   "between": {
+    "x": ["-2.4 mm","2.4 mm"],
+    "y": ["5.6 mm","10.4 mm"]
+   }
+  },
+  {
+   "name": "Vis 3",
+   "faces": [
+    "corps flat [0,0,1] from [-20.38,-20.4,2.4] to [20.38,19.64,2.4] 0t7z-lpm3-65-@hvz3"
+   ],
+   "between": {
+    "x": ["-10.4 mm","-5.6 mm"],
+    "y": ["-2.4 mm","2.4 mm"]
+   }
+  },
+  {
+   "name": "Vis 4",
+   "faces": [
+    "corps flat [0,0,1] from [-20.38,-20.4,2.4] to [20.38,19.64,2.4] 0t7z-lpm3-65-@hvz3"
+   ],
+   "between": {
+    "x": ["-2.4 mm","2.4 mm"],
+    "y": ["-10.4 mm","-5.6 mm"]
+   }
+  },
+  {
+   "name": "Rotor",
+   "faces": [
+    "corps flat [0,0,-1] from [-24.1,-24.1,0] to [24.1,23.42,0] 0t7z-lpm3-71-@xnxv"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-17 mm","17 mm"],
+    "y": ["-12 mm","12 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pouce au bord",
+   "faces": [
+    "plots flat [0,0,1] from [-24.1,-24.1,6.8] to [24.1,23.42,6.8] 0t7z-lpm3-25-@bdb1"
+   ],
+   "spot": ["19.23 mm","11.1 mm","6.8 mm"],
+   "force": [0,0,"-60 N"]
+  }
+ ]
+}

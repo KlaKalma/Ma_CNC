@@ -1,0 +1,11 @@
+partdown 3
+part "Écrou de touche Ø12" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c9ccce"
+  bought
+  designation ""
+  // Comes with the key. Clamps it behind the 4 mm plate.
+  sketch plan on xy { e = ngon(6, across: 14 mm) - circle(d: 11.9 mm) }
+  ecrou = extrude(plan, 2.4 mm, down: true)
+  frame pose = place(origin: [0, 0, 4 mm], z: [0, 0, 1])
+}

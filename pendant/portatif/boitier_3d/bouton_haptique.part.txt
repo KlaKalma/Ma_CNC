@@ -1,24 +1,37 @@
 partdown 3
-part "Bague haptique" {
-  // why: it turns under the fixed display, so the display's tongue doesn't set its size.
+part "Couronne moletée" {
+  // why: the user wants the glass and the knurl to turn with the motor, up to the very top. Only the display inside stays still.
+  // z = 0 is the top of the rotor, level with the face plate.
   material "PETG"
   color "#dcdad3"
-  made by print(walls: 4, infill: 60%)
-  or made by turn then drill, material "6061-T6"
-  param d = 48.5 mm in 47..56 mm "Diamètre"
-  param haut = 9.4 mm in 8.6..9.6 mm "Hauteur au-dessus de la façade"
-  // why: the bearing takes a push on the display into the motor, not into the thin stem.
-  param d_roul = 27.05 mm in 26.95..27.2 mm "Logement du roulement 6704"
-  sketch profil on xz { p = polygon([[5.2 mm, 0], [d / 2, 0], [d / 2, haut], [21.4 mm, haut], [21.4 mm, 3.8 mm], [16.2 mm, 3.8 mm], [16.2 mm, 7.6 mm], [d_roul / 2, 7.6 mm], [d_roul / 2, 3.8 mm], [11.5 mm, 3.8 mm], [11.5 mm, 2.2 mm], [5.2 mm, 2.2 mm]]) }
+  made by print(walls: 4, infill: 100%)
+  or made by turn then mill, material "6061-T6"
+  param d = 53.4 mm in 53..58 mm "Diamètre"
+  // why: the corners of the display's tongue stand 23.85 mm from the middle, and this wall turns 0.45 mm outside them. A narrower tongue allows a smaller knob.
+  param r_int = 24.3 mm in 23.5..24.6 mm "Rayon intérieur"
+  param d_verre = 34.3 mm in 33.2..35.4 mm "Logement du verre de montre Ø34"
+  param stries: count = 72 in 36..90 "Nombre de stries"
+  let haut = 17.7 mm
+  sketch profil on xz { p = polygon([[r_int, 0.6 mm], [d / 2, 0.6 mm], [d / 2, haut - 0.7 mm], [d / 2 - 0.7 mm, haut], [19.2 mm, haut], [19.2 mm, 16.5 mm], [d_verre / 2, 16.5 mm], [d_verre / 2, 14.5 mm], [16.5 mm, 14.5 mm], [16.5 mm, 13.6 mm], [r_int, 13.6 mm]]) }
   corps = revolve(profil, axis: y)
-  sketch stries_plan on xy(haut) { s = spin(circle(d: 3.4 mm, center: [d / 2 + 0.9 mm, 0]), count: 36) }
-  stries = cut(stries_plan)
-  // Four M2.5 screws into the rotor, 2.8 mm of thread, 3 at most.
-  sketch vis_plan on xy(2.2 mm) { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
-  vis = cut(vis_plan)
+  // Straight knurl, from the foot to the top edge.
+  sketch stries_plan on xy { s = spin(circle(d: 2.2 mm, center: [d / 2 + 0.45 mm, 0]), count: stries) }
+  moletage = cut(stries_plan)
+  // Three pads inside the foot give the M3 screws 1.4 mm of plastic under their heads. They pass on each side of the display's tongue when the crown is lowered.
+  sketch plot_plan on yz { p = polygon([[24.6 mm, 0.6 mm], [21.6 mm, 0.6 mm], [21.6 mm, 6.2 mm], [24.6 mm, 8.9 mm]]) }
+  plot_a = extrude(plot_plan, 11 mm, both: true)
+  plots = spin(plot_a, count: 3, about: z)
+  // Socket heads sunk in the knurl, from the side.
+  frame cote = place(origin: [0, 27.5 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch tete_plan on cote { t = circle(d: 6 mm, center: [0, -3.6 mm]) + rect(6 mm, 5 mm, center: [0, -1.1 mm]) }
+  tete_a = cut(tete_plan, depth: 4.5 mm)
+  tetes = spin(tete_a, count: 3, about: z)
+  sketch trou_plan on cote { t = circle(d: 3.4 mm, center: [0, -3.6 mm]) }
+  trou_a = cut(trou_plan, depth: 8 mm)
+  trous = spin(trou_a, count: 3, about: z)
   frame siege = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_roul = place(origin: [0, 0, 3.8 mm], z: [0, 0, 1])
-  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_vis = spin(place(origin: [8 mm, 0, 2.2 mm], z: [0, 0, 1]), count: 4, about: z)
-  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame f_verre = place(origin: [0, 0, 14.5 mm], z: [0, 0, 1])
+  frame f_jonc = place(origin: [0, 0, 16.5 mm], z: [0, 0, 1])
+  frame f_vis = spin(place(origin: [0, 23 mm, 3.6 mm], z: [0, 1, 0]), count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, haut], z: [0, 0, 1])
 }

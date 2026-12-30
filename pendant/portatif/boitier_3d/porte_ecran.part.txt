@@ -1,35 +1,21 @@
 partdown 3
 part "Porte-écran fixe" {
-  // why: the display's tongue reaches 23 mm from the middle. So the fixed cap sits above the turning ring, not inside it, and the ring can be small.
-  // Clamped on the stem between two thin nuts: its height is set by hand, and the picture is turned upright before tightening.
+  // why: the only thing inside the crown that doesn't turn. It screws onto the stem and stays 0.8 mm clear of everything that moves.
+  // z = 0 is the top of the rotor. The display's front ends up 13 mm above it, 0.6 mm under the crown.
   material "PETG"
   color "#2b2f33"
   made by print(walls: 4, infill: 100%)
-  param d = 48.4 mm in 48..54 mm "Diamètre"
-  param d_moyeu = 19.95 mm in 19.8..20 mm "Moyeu du roulement"
   param languette = 20 mm in 17..21 mm "Largeur de la languette"
-  sketch bossage_plan on xy { b = circle(d: 9.2 mm) }
-  bossage = extrude(bossage_plan, 1.6 mm)
-  // This hub turns in nothing: the ring's bearing turns around it, up to the small shoulder.
-  sketch moyeu_plan on xy(0.9 mm) { m = circle(d: d_moyeu) }
-  moyeu = extrude(moyeu_plan, 5.9 mm)
-  sketch epaule_plan on xy(4.4 mm) { m = circle(d: 21.8 mm) }
-  epaule = extrude(epaule_plan, 1 mm)
-  sketch disque_plan on xy(4.8 mm) { c = circle(d: 41.6 mm) }
-  disque = extrude(disque_plan, 2 mm)
-  sketch corps_plan on xy(6.6 mm) { c = circle(d: d) }
-  corps = extrude(corps_plan, 4 mm)
-  // The board and its tongue drop in flush. Below them, a hollow where the thin wires loop.
-  sketch carte_plan on corps.end { c = circle(d: 38.1 mm) + rect(languette + 0.6 mm, 21.95 mm, center: [0, -10.975 mm], corner: [0.1 mm, 0.1 mm, 1.8 mm, 1.8 mm]) }
-  logement = cut(carte_plan, depth: 1.6 mm)
-  sketch creux_plan on corps.end { c = circle(d: 33 mm) }
-  creux = cut(creux_plan, depth: 3.4 mm)
-  sketch creux_l_plan on corps.end { c = rect(languette - 3 mm, 14 mm, center: [0, -13.9 mm], corner: 1.5 mm) }
-  creux_languette = cut(creux_l_plan, depth: 3 mm)
-  ecrou = hole(creux.floor, at: [0, 0], d: 13 mm, depth: 4.8 mm)
-  mat = hole(ecrou.floor, at: [0, 0], d: 5.2 mm)
-  vis = hole(corps.end, at: ring(center: [0, 0], d: 43.2 mm, count: 4, start: 45 deg), d: 2 mm, depth: 3.8 mm)
+  sketch profil on xz { p = polygon([[0, 3.3 mm], [4.6 mm, 3.3 mm], [4.6 mm, 4.5 mm], [13.8 mm, 4.5 mm], [15.2 mm, 5.9 mm], [15.2 mm, 7.4 mm], [18.4 mm, 8.6 mm], [20.8 mm, 8.6 mm], [20.8 mm, 11 mm], [18.95 mm, 11 mm], [18.95 mm, 9.6 mm], [13.6 mm, 9.6 mm], [13.6 mm, 6.2 mm], [4.6 mm, 6.2 mm], [4.6 mm, 7 mm], [0, 7 mm]]) }
+  corps = revolve(profil, axis: y)
+  // Opening on the tongue's side: the board can't turn in it, and the wires pass under the board.
+  sketch languette_plan on xy(11.5 mm) { c = rect(languette + 0.6 mm, 12 mm, center: [0, -22 mm]) }
+  passage_languette = cut(languette_plan, depth: 1.9 mm)
+  sketch fils_plan on xy(9.7 mm) { c = rect(17 mm, 14 mm, center: [0, -17.6 mm]) }
+  passage_fils = cut(fils_plan, depth: 3.5 mm)
+  frame dessous = place(origin: [0, 0, 3.3 mm], z: [0, 0, -1])
+  mat = hole(dessous, at: [0, 0], thread: "M5")
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_ecran = place(origin: [0, 0, 12.4 mm], z: [0, 0, 1])
-  frame print_bed = place(corps.end, at: [0, 0])
+  frame f_ecran = place(origin: [0, 0, 13 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 11 mm], z: [0, 0, 1])
 }

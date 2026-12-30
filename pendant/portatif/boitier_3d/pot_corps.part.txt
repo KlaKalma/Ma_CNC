@@ -10,7 +10,7 @@ part "Potentiomètre LA42DWQ-22" {
   param arriere = 46 mm in 38..52 mm "Encombrement sous la face"
   sketch fut_plan on xy(4 mm) { c = circle(d: 21.8 mm) }
   fut = extrude(fut_plan, 18 mm, down: true)
-  sketch ecrou_plan on xy(-ep) { c = ngon(6, across: 28 mm) }
+  sketch ecrou_plan on xy(-ep) { c = turn(ngon(6, across: 28 mm), 30 deg) }
   ecrou = extrude(ecrou_plan, 5 mm, down: true)
   // Black housing with its three screw terminals.
   sketch boitier_plan on xy(-ep - 6 mm) { c = rect(29 mm, 29 mm, corner: 3 mm) }

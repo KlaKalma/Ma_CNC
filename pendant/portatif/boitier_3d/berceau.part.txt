@@ -1,73 +1,61 @@
 partdown 3
 part "Berceau" {
-  // why: prints on its foot without supports, and bolts either to a table or to a wall.
+  // why: the user wanted something simpler than a slide. The pendant stands on two feet like a tablet, and magnets hold its back.
+  // Prints standing on its base, without supports.
   material "PETG"
   color "#3b4045"
-  made by print(walls: 5, infill: 35%)
+  made by print(walls: 8, infill: 60%)
   or made by weld as "Tôle soudée", material "1018 steel"
 
-  param angle = 20 deg in 10..35 deg "Inclinaison"
-  param largeur = 130 mm in 110..160 mm "Largeur du dos"
-  param jeu = 0.35 mm in 0.2..0.6 mm "Jeu de la queue d'aronde"
-  param h_butee = 40 mm in 34..60 mm "Hauteur de la butée"
-  param bas = 32 mm in 28..36 mm "Demi-largeur de la glissière"
-  param conicite = 4 mm in 3..6 mm "Élargissement de la glissière"
-  param prof_glis = 10 mm in 9..14 mm "Épaisseur de la glissière"
+  param angle = 20 deg in 15..30 deg "Inclinaison"
+  param h_pied = 26 mm in 24..50 mm "Hauteur sous le pendant"
+  param rebord = 6 mm in 5..7 mm "Hauteur du rebord avant"
+  param prof = 66.5 mm in 66..68 mm "Épaisseur du pendant"
   param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
-  param d_fix = 6.6 mm in 5.5..9 mm "Trous de fixation (M6)"
+  param d_fix = 3.4 mm in 3.2..6.6 mm "Trous de fixation"
 
   let s = sin(angle)
   let c = cos(angle)
-  let haut = 96 mm
-  let dos = 62 mm
-  let ztop = h_butee + haut * c
-  let f = 17 mm
+  let t_haut = 146 mm
+  let dos = 90 mm
+  let ni = prof + 1.1 mm
+  let ne = ni + 6.4 mm
+  let zt = h_pied + t_haut * c
 
-  // Side view of the wedge: foot, vertical back, leaning front.
-  sketch profil on yz(-largeur / 2) {
-    p = polygon([[-h_butee * s / c, 0], [dos, 0], [dos, ztop], [haut * s, ztop]], corner: [0.1 mm, 0.1 mm, 3 mm, 3 mm])
+  // Side view of a cheek: base, back, leaning rest, foot with its front lip.
+  sketch joue_plan on yz(75 mm) {
+    p = polygon([[rebord * s - ne * c, 0], [dos, 0], [dos, zt], [t_haut * s, zt], [0.2 mm * c - 0.2 mm * s, h_pied - 0.2 mm * s - 0.2 mm * c], [-ni * c - 0.2 mm * s, h_pied + ni * s - 0.2 mm * c], [rebord * s - ni * c, h_pied + rebord * c + ni * s], [rebord * s - ne * c, h_pied + rebord * c + ne * s]])
   }
-  coin = extrude(profil, largeur)
+  joue_d = extrude(joue_plan, 32 mm)
+  // why: solid cheeks. With an opening in them, a hard slap on the stop with the pendant docked broke them at the foot.
+  joue_g = mirror(joue_d, across: yz)
 
-  // why: arms reach out to the pendant's side posts. Pushed in the middle, the 4 mm back cover would bend.
-  frame glace = place(origin: [0, 0, h_butee], z: [0, -c, s], x: [1, 0, 0])
-  sketch bras_plan on glace { b = polygon([[-60 mm, 26 mm], [60 mm, 26 mm], [118 mm, 84 mm], [118 mm, 103 mm], [-118 mm, 103 mm], [-118 mm, 84 mm]], corner: [0.1 mm, 0.1 mm, 4 mm, 6 mm, 6 mm, 4 mm]) }
-  bras = extrude(bras_plan, f, down: true)
+  // Wide round relief in the inside corners, so that a slap doesn't start a crack there.
+  let gorge = [3 mm * s - 3 mm * c, h_pied + 3 mm * c + 3 mm * s]
+  sketch gorge_d_plan on yz(108 mm) { r = circle(d: 10 mm, center: gorge) }
+  gorge_d = cut(gorge_d_plan, depth: 34 mm)
+  sketch gorge_g_plan on yz(-74 mm) { r = circle(d: 10 mm, center: gorge) }
+  gorge_g = cut(gorge_g_plan, depth: 34 mm)
 
-  // Two bays open to the back lighten it and leave three full ribs. Their roofs slope, so they print without supports.
-  let y0 = -h_butee * s / c + f / c
-  sketch baie_plan on yz(-6 mm) {
-    b = polygon([[y0 + 9 mm * s / c, 9 mm], [dos + 5 mm, 9 mm], [dos + 5 mm, ztop - 7 mm], [dos - 2 mm, ztop - 7 mm], [y0 + (ztop - 44 mm) * s / c, ztop - 44 mm]], corner: [5 mm, 0.1 mm, 0.1 mm, 0.1 mm, 5 mm])
+  // Leaning panel between the cheeks: it carries the magnets.
+  sketch panneau_plan on yz(-80 mm) {
+    p = polygon([[-h_pied * s / c + 0.2 mm / c, 0], [-h_pied * s / c + 8.2 mm / c, 0], [t_haut * s + 8.2 mm * c, zt - 8.2 mm * s], [t_haut * s + 0.2 mm * c, zt - 0.2 mm * s]])
   }
-  baie_g = cut(baie_plan, depth: largeur / 2 - 14 mm)
-  baie_d = mirror(baie_g, across: yz)
+  panneau = extrude(panneau_plan, 160 mm)
 
-  // Ears for four M6 screws into a table, and four more into a wall.
-  sketch oreilles_plan on xy {
-    o = rect(largeur + 50 mm, dos + 8 mm, center: [0, (dos - 8 mm) / 2], corner: [8 mm, 8 mm, 0.1 mm, 0.1 mm])
-  }
-  oreilles = extrude(oreilles_plan, 9 mm)
-  sketch dos_plan on xz(-dos) { o = rect(largeur + 50 mm, ztop - 4 mm, center: [0, (ztop - 4 mm) / 2], corner: [0.1 mm, 0.1 mm, 14 mm, 14 mm]) - rect(largeur - 2 mm, ztop + 10 mm, center: [0, ztop / 2]) }
-  oreilles_dos = extrude(dos_plan, 9 mm)
-  vis_table = hole(oreilles.end, at: mirrored([[largeur / 2 + 13 mm, 6 mm], [largeur / 2 + 13 mm, 38 mm]], across: y), d: d_fix, counterbore_d: 12 mm, counterbore_depth: 1 mm)
-  vis_mur = hole(oreilles_dos.end, at: mirrored([[largeur / 2 + 13 mm, 26 mm], [largeur / 2 + 13 mm, 60 mm]], across: y), d: d_fix, counterbore_d: 12 mm, counterbore_depth: 1 mm)
+  // Ears for six M3 screws into a table, and four more into a wall. The holes can be opened up to M6.
+  sketch oreilles_plan on xy { o = rect(246 mm, 156 mm, center: [0, 12 mm], corner: 8 mm) - rect(160 mm, 180 mm, center: [0, 12 mm]) }
+  oreilles = extrude(oreilles_plan, 12 mm)
+  sketch dos_plan on xz(-dos) { o = rect(246 mm, 104 mm, center: [0, 52 mm], corner: [0.1 mm, 0.1 mm, 12 mm, 12 mm]) - rect(160 mm, 130 mm, center: [0, 52 mm]) }
+  oreilles_dos = extrude(dos_plan, 12 mm)
+  renfort = fillet(edges(oreilles.end, joue_d.end, concave) + edges(oreilles.end, joue_g.joue_d.end, concave), 6 mm)
+  vis_table = hole(oreilles.end, at: mirrored([[115.5 mm, -56 mm], [115.5 mm, 0], [115.5 mm, 56 mm]], across: y), d: d_fix, counterbore_d: 7 mm, counterbore_depth: 1 mm)
+  vis_mur = hole(oreilles_dos.end, at: mirrored([[115.5 mm, 28 mm], [115.5 mm, 92 mm]], across: y), d: d_fix, counterbore_d: 7 mm, counterbore_depth: 1 mm)
 
-  // Dovetail slot, open at the top, with its floor as the stop.
-  frame fond = place(origin: [0, (prof_glis + jeu) * c, h_butee - (prof_glis + jeu) * s], z: [0, -c, s], x: [1, 0, 0])
-  let pente = conicite / 90 mm
-  sketch entree_plan on glace { t = polygon([[-bas - jeu, 0], [bas + jeu, 0], [bas + jeu + pente * 110 mm, 110 mm], [-bas - jeu - pente * 110 mm, 110 mm]]) }
-  sketch fond_plan on fond { t = polygon([[-bas - 8 mm - jeu, 0], [bas + 8 mm + jeu, 0], [bas + 8 mm + jeu + pente * 110 mm, 110 mm], [-bas - 8 mm - jeu - pente * 110 mm, 110 mm]]) }
-  rainure = cut(loft: [entree_plan, fond_plan])
-
-  // The other half of the four magnet pairs, in the floor of the slot.
-  frame f_aimant = place(origin: [0, 5 mm * c, h_butee - 5 mm * s], z: [0, s, c], x: [1, 0, 0])
-  sketch aimants_plan on f_aimant { a = repeat(circle(d: d_aimant), at: [[-30 mm, 0], [-10 mm, 0], [10 mm, 0], [30 mm, 0]]) }
-  aimants = cut(aimants_plan, depth: 3.1 mm)
-  frame f_b0 = place(origin: [-30 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
-  frame f_b1 = place(origin: [-10 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
-  frame f_b2 = place(origin: [10 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
-  frame f_b3 = place(origin: [30 mm, 5 mm * c - 0.1 mm * s, h_butee - 5 mm * s - 0.1 mm * c], z: [0, s, c], x: [1, 0, 0])
-
-  frame rail = place(origin: [0, 0, h_butee], z: [0, s, c], x: [1, 0, 0])
+  // Eight magnets, high up, where they have the most leverage against a tug on the stop.
+  frame glace = place(origin: [0, 0.2 mm * c, h_pied - 0.2 mm * s], z: [0, -c, s], x: [1, 0, 0])
+  aimants = hole(panneau.side(p.edge[3]), at: [[-49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.1 mm)
+  frame f_aimants = axis(aimants, at: aimants.floor)
+  frame rail = place(origin: [0, 0, h_pied], z: [0, s, c], x: [1, 0, 0])
   frame print_bed = place(oreilles.start, at: [0, 0])
 }

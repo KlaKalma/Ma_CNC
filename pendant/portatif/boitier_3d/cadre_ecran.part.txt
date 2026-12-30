@@ -1,18 +1,21 @@
 partdown 3
-part "Cadre de l'écran 2,8 pouces" {
-  // why: grips the board by its edge, since the maker's mounting holes aren't known.
+part "Cadre de l'écran 4 pouces" {
+  // why: grips the board by its edge, so it fits any 4 inch module of this size, whatever the place of its holes.
   material "PETG"
   color "#3b4045"
   made by print(walls: 3, infill: 40%)
-  sketch plan on xy(-7.4 mm) { c = rect(76.6 mm, 54 mm, corner: 3 mm) + slot(from: [-42.5 mm, 18 mm], to: [42.5 mm, 18 mm], width: 8 mm) + slot(from: [-42.5 mm, -18 mm], to: [42.5 mm, -18 mm], width: 8 mm) }
-  corps = extrude(plan, 7.2 mm)
-  sketch log_plan on xy(-0.2 mm) { c = rect(73.7 mm, 51.1 mm, corner: 2 mm) }
-  logement = cut(log_plan, depth: 4.2 mm)
-  sketch jour_plan on xy { c = rect(68 mm, 45 mm, corner: 3 mm) }
+  param ep_module = 5.6 mm in 4.6..6.6 mm "Épaisseur du module, sans son connecteur"
+  let pts = [[-59.9 mm, 18 mm], [59.9 mm, 18 mm], [-59.9 mm, -18 mm], [59.9 mm, -18 mm]]
+  let fond = -ep_module - 3 mm
+  sketch plan on xy(fond) { c = rect(111.4 mm, 64.4 mm, corner: 3 mm) + slot(from: pts[0], to: pts[1], width: 8 mm) + slot(from: pts[2], to: pts[3], width: 8 mm) }
+  corps = extrude(plan, ep_module + 2.8 mm)
+  sketch log_plan on xy(-0.2 mm) { c = rect(108.7 mm, 62.4 mm, corner: 2 mm) }
+  logement = cut(log_plan, depth: ep_module - 0.1 mm)
+  sketch jour_plan on xy { c = rect(104.4 mm, 54 mm, corner: 3 mm) }
   jour = cut(jour_plan)
-  sketch pas_plan on xy(-0.2 mm) { c = repeat(circle(d: 8.6 mm), at: [[-42.5 mm, 18 mm], [42.5 mm, 18 mm], [-42.5 mm, -18 mm], [42.5 mm, -18 mm]]) }
+  sketch pas_plan on xy(-0.2 mm) { c = repeat(circle(d: 8.6 mm), at: pts) }
   pas = cut(pas_plan, depth: 4.1 mm)
-  vis = hole(corps.start, at: [[-42.5 mm, 18 mm], [42.5 mm, 18 mm], [-42.5 mm, -18 mm], [42.5 mm, -18 mm]], d: 3.4 mm)
+  vis = hole(corps.start, at: pts, d: 3.4 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_vis = axis(vis, at: corps.start)
   frame print_bed = place(corps.start, at: [0, 0])

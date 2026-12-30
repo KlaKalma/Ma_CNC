@@ -1,0 +1,16 @@
+partdown 3
+part "Vis M2,5 du moteur" {
+  // why: the motor's own threads are M2.5, so these eight can't be M3. Low heads, since the still display holder passes just above four of them.
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#d2d5d8"
+  bought
+  designation "ISO 7380 M2,5 × {longueur:mm}"
+  param longueur = 5 mm in 4..16 mm "Longueur"
+  sketch tete_plan on xy { t = circle(d: 4.7 mm) }
+  tete = extrude(tete_plan, 1.4 mm)
+  bombe = fillet(edges(tete.end, tete.sides), 0.7 mm)
+  empreinte = hole(tete.end, at: [0, 0], d: 1.5 mm, depth: 0.8 mm)
+  sketch tige_plan on xy { t = circle(d: 2.5 mm) }
+  tige = extrude(tige_plan, longueur, down: true)
+  frame appui = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
