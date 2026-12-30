@@ -59,11 +59,14 @@ part "Couvercle arrière" {
 
   vis = hole(plaque.end, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-112.5 mm, -41 mm], [113 mm, -24 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
   // why: magnets alone hold the back to the cradle, with no slide. The user asked for that. They have no plastic over them, since 5 × 3 mm magnets are weak through a wall.
-  aimants = hole(plaque.end, at: [[-37.5 mm, -4.5 mm], [-37.5 mm, -17.5 mm], [-50.5 mm, -4.5 mm], [-50.5 mm, -17.5 mm], [37.5 mm, -4.5 mm], [37.5 mm, -17.5 mm], [50.5 mm, -4.5 mm], [50.5 mm, -17.5 mm]], d: d_aimant, depth: 3.4 mm)
+  aimants = hole(plaque.end, at: [[-37.5 mm, -4.5 mm], [-37.5 mm, -17.5 mm], [-50.5 mm, -4.5 mm], [-50.5 mm, -17.5 mm], [37.5 mm, -4.5 mm], [37.5 mm, -17.5 mm], [50.5 mm, -4.5 mm], [50.5 mm, -17.5 mm]], d: d_aimant, countersink_d: 5.6 mm, depth: 3.4 mm)
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_carte = place(origin: [carte_x, carte_y, -63 mm + entretoise], z: [0, 0, 1], x: [-1, 0, 0])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
+  // Shallow release cuts, so that the wide back pulls less on the bed as it cools.
+  sketch saignees_plan on plaque.end { s = repeat(rect(1 mm, 216 mm), at: [[-75 mm, 0], [0, 0], [75 mm, 0]]) + repeat(rect(222 mm, 1 mm), at: [[0, -62 mm], [0, 62 mm]]) }
+  saignees = cut(saignees_plan, depth: 0.6 mm)
   frame f_aimants = axis(aimants, at: aimants.floor)
   frame talon = place(origin: [0, -hauteur / 2, -63 mm - ep], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(plaque.end, at: [0, 0])

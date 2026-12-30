@@ -12,17 +12,17 @@ part "Porte-écran fixe" {
   sketch bras_plan on xy(9 mm) { b = slot(from: [-9.7 mm, -17.5 mm], to: [-9.7 mm, -20.6 mm], width: 5.2 mm) + slot(from: [9.7 mm, -17.5 mm], to: [9.7 mm, -20.6 mm], width: 5.2 mm) }
   bras = extrude(bras_plan, 5.4 mm, down: true)
   // The arms' undersides rise with the hub that turns below them.
-  sketch biais_plan on xz { b = polygon([[0, 3 mm], [20.4 mm, 3 mm], [20.4 mm, 3.6 mm], [26 mm, 7.15 mm], [26 mm, 12 mm], [0, 12 mm]]) }
+  sketch biais_plan on xz { b = polygon([[0, 3 mm], [22.45 mm, 3 mm], [22.45 mm, 3.6 mm], [26 mm, 7.15 mm], [26 mm, 12 mm], [0, 12 mm]]) }
   biais = cut(biais_plan, axis: y, outside: true)
   // The rim is open for the display's tongue, and lower in the middle for its seven wires.
   sketch menton_plan on xy(12 mm) { c = rect(23.3 mm, 14 mm, center: [0, -21 mm]) }
   passage_menton = cut(menton_plan, depth: 3 mm)
   sketch fils_plan on xy(12 mm) { c = rect(13.6 mm, 16 mm, center: [0, -21.5 mm]) }
   passage_fils = cut(fils_plan, depth: 5.2 mm)
-  sketch vis_plan on xy(12 mm) { v = repeat(circle(d: 2.1 mm), at: [[-9.7 mm, -20.6 mm], [9.7 mm, -20.6 mm]]) }
+  sketch vis_plan on xy(12 mm) { v = repeat(circle(d: 2.45 mm), at: [[-9.7 mm, -20.6 mm], [9.7 mm, -20.6 mm]]) }
   avant_trous = cut(vis_plan, depth: 20 mm)
   frame dessous = place(origin: [0, 0, 3.6 mm], z: [0, 0, -1])
-  mat = hole(dessous, at: [0, 0], thread: "M5")
+  mat = hole(dessous, at: [0, 0], d: 4.95 mm, countersink_d: 5.6 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_ecran = place(origin: [0, 0, 12 mm], z: [0, 0, 1])
   frame f_vis0 = place(origin: [-9.7 mm, -20.6 mm, 10.6 mm], z: [0, 0, 1])

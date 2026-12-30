@@ -30,6 +30,10 @@ part "Support du moteur haptique" {
   sketch plats_plan on xy { p = rect(66.4 mm, 100 mm) }
   plats = cut(plats_plan, outside: true)
 
+  // why: the flats would leave the rim thinner than one wall there, so it stops cleanly instead.
+  sketch fenetres_bord_plan on xy { f = rect(8 mm, 17 mm, center: [35 mm, 0], corner: 0.5 mm) + rect(8 mm, 17 mm, center: [-35 mm, 0], corner: 0.5 mm) }
+  fenetres_bord = cut(fenetres_bord_plan, depth: 9.2 mm)
+
   // The face's three screw bosses reach into the rim.
   sketch passage_plan on xy { b = repeat(circle(d: 10.4 mm), at: oreilles) }
   passages = cut(passage_plan, depth: 10.5 mm)

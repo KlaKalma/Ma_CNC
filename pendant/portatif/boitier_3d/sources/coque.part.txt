@@ -60,6 +60,9 @@ part "Coque" {
   }
   basses = extrude(basses_plan, 40 mm)
 
+  // why: a squashed first layer inside the rim would keep the cover's lip from going in.
+  pied_dedans = chamfer(edges(colonnes.start + basses.start, colonnes.sides + basses.sides), 0.5 mm)
+
   // Two gussets on the top wall for the face, 45 degrees below.
   sketch gousset_g_plan on yz(-65 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
   gousset_g = extrude(gousset_g_plan, 10 mm)

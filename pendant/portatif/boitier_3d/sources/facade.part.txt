@@ -3,7 +3,7 @@ part "Façade" {
   // why: every control bolts to this one flat plate, so the wiring is done on the bench before it drops into the shell.
   material "PETG"
   color "#3b4045"
-  made by print(walls: 5, infill: 100%)
+  made by print(walls: 5, infill: 40)
   or made by mill then engrave then coat, material "6061-T6"
 
   param ep = 4 mm in 3..6 mm "Épaisseur de la façade"
@@ -16,7 +16,7 @@ part "Façade" {
   param pave_h = 57.6 mm in 50..65 mm "Découpe du pavé, hauteur (à mesurer)"
   param pave_dy = 3 mm in -5..5 mm "Découpe du pavé, décalage vers le haut (à mesurer)"
   // why: cut-out 43, holes 3.6 on a 50.5 circle, all from the maker's drawing that the user sent.
-  param volant_d = 43 mm in 42.8..44 mm "Découpe de la molette Ø60"
+  param volant_d = 43.2 mm in 42.8..44 mm "Découpe de la molette Ø60"
   param volant_pcd = 50.5 mm in 50..51 mm "Cercle des 3 goujons M3 de la molette"
   param d_m4 = 3.95 mm in 3.5..4 mm "Trou des vis M4, qui taraudent le plastique"
   use couronne = part("bouton_haptique.part")
@@ -48,11 +48,11 @@ part "Façade" {
     p = rect(largeur - 8 mm, hauteur - 8 mm, corner: 6 mm)
     unites = repeat(rect(31.6 mm, 42.4 mm, corner: 3 mm), at: boutons + [sel]) + repeat(rect(32.6 mm, 42.6 mm, corner: 3 mm), at: [stop, io]) + rect(33 mm, 33 mm, center: pot, corner: 4 mm)
     rangs = rect(100 mm, 38 mm, center: [0, -15 mm], corner: 3 mm) + rect(100 mm, 38 mm, center: [0, -80 mm], corner: 3 mm) + rect(50 mm, 33 mm, center: [84 mm, -15 mm], corner: 3 mm)
-    haptique = circle(d: 71 mm, center: hap)
-    ecran = rect(112.8 mm, 64.2 mm, center: [0, 71.2 mm]) + slot(from: [-32 mm, 70.4 mm], to: [-32 mm, 107.8 mm], width: 10.4 mm) + slot(from: [32 mm, 70.4 mm], to: [32 mm, 107.8 mm], width: 10.4 mm)
+    haptique = circle(d: 71 mm, center: hap) + rect(16 mm, 36 mm, center: [-112 mm, -69.5 mm])
+    ecran = rect(114.05 mm, 65.2 mm, center: [-0.625 mm, 71.7 mm]) + slot(from: [-32 mm, 70.4 mm], to: [-32 mm, 107.8 mm], width: 10.4 mm) + slot(from: [32 mm, 70.4 mm], to: [32 mm, 107.8 mm], width: 10.4 mm)
     clavier = rect(69.4 mm, 70.5 mm, center: [81.5 mm, 68.15 mm]) + slot(from: [61.5 mm, 67.3 mm], to: [61.5 mm, 107.8 mm], width: 10.4 mm) + slot(from: [91.5 mm, 67.3 mm], to: [91.5 mm, 107.8 mm], width: 10.4 mm)
     petites = repeat(circle(d: 18 mm), at: touches) + rect(85 mm, 14 mm, center: [0, 26.5 mm])
-    ecrous = repeat(circle(d: 10 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg))
+    ecrous = repeat(circle(d: 10 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) + rect(12 mm, 10 mm, center: [113.87 mm, -82.12 mm]) + rect(4 mm, 4.5 mm, center: [-115.6 mm, 41 mm])
     d = p - round(unites + rangs, 2 mm) - haptique - ecran - clavier - petites - ecrous
   }
   doublure = extrude(doublure_plan, 3 mm, down: true)
@@ -94,9 +94,13 @@ part "Façade" {
   sketch glissieres_p_plan on xz(-28.7 mm) { f = rect(11 mm, 3.2 mm, center: [61.5 mm, -ep - 7.2 mm], corner: 0.4 mm) + rect(11 mm, 3.2 mm, center: [99.5 mm, -ep - 7.2 mm], corner: 0.4 mm) }
   glissieres_pave = cut(glissieres_p_plan, depth: 6 mm)
 
+  // why: the diffuser's collar sits in this 45 degree seat, so that it prints without a flat overhang. The bosses below fill it again where they stand.
+  sketch evasement_plan on xz(-hap[1]) { p = polygon([[hap[0], -ep + 1.4 mm], [hap[0] + 33.4 mm, -ep + 1.4 mm], [hap[0] + 34.8 mm, -ep], [hap[0] + 34.8 mm, -ep - 1 mm], [hap[0], -ep - 1 mm]]) }
+  evasement = cut(evasement_plan, axis: y, at: hap[0])
+
   // Bosses for the M4 screws, with a wide round foot. No screw shows in front.
-  sketch bossages_hap on xy(-ep) { b = repeat(circle(d: 9.6 mm), at: hap_vis) }
-  bossages_haptique = extrude(bossages_hap, 6.5 mm, down: true)
+  sketch bossages_hap on xy(-ep + 1.4 mm) { b = repeat(circle(d: 9.6 mm), at: hap_vis) }
+  bossages_haptique = extrude(bossages_hap, 7.9 mm, down: true)
   sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 9.4 mm), at: ecr_vis) }
   bossages_ecrans = extrude(bossages_ecr, 5.5 mm, down: true)
 
@@ -124,6 +128,8 @@ part "Façade" {
   // Handwheel body and its three screws, put in from behind.
   sketch vol_plan on xy { trou = circle(d: volant_d, center: vol) + repeat(circle(d: 3.6 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) }
   ouverture_molette = cut(vol_plan)
+
+  pied_molette = chamfer(edges(plaque.start, ouverture_molette.walls), 0.5 mm)
 
   // Window of the wide display, bevelled so that the edge doesn't hide the picture. The round one sits in the dial.
   sketch fen_plan on xy { rect1 = rect(85 mm, 57.2 mm, center: lcd, corner: 1.5 mm) }

@@ -19,6 +19,8 @@ part "Poignée" {
   rond = fillet(edges(corps.start + corps.end, corps.sides), 13 mm)
   appui = cut(below: yz(x0))
 
+  pied = chamfer(edges(appui.floor, corps.sides), 0.5 mm)
+
   // Shallow ridges give a wet or gloved hand something to hold.
   sketch stries_plan on xy { s = repeat(rect(2 mm, 2 mm, center: [x0 + saillie, 0]), at: row(from: [-2.33 mm, -56 mm], to: [-0.53 mm, 0], count: 10)) }
   stries = cut(stries_plan)

@@ -54,13 +54,14 @@ part "Berceau" {
   bord_base = chamfer(edges(base.end, base.side(dehors.left) + base.side(dehors.right) + base.side(dehors.bottom) + base.side(dehors.top) + base.side(dehors.corner)), 1.5 mm)
 
   pied_base = chamfer(edges(base.start, base.side(dehors.left) + base.side(dehors.right) + base.side(dehors.bottom) + base.side(dehors.top) + base.side(dehors.corner)), 0.5 mm)
+  pied_vide = chamfer(edges(base.start, base.side(vide)), 0.5 mm)
 
   // Broad rounds where the cheeks meet the base.
   conge_d = fillet(edges(base.end, joue_d.end + joue_d.start, concave), 4 mm)
   conge_g = fillet(edges(base.end, joue_g.joue_d.end + joue_g.joue_d.start, concave), 4 mm)
 
   // Pointed windows: their 45 degree tops print without supports.
-  sketch fenetres_plan on xz(-80 mm) { f = repeat(polygon([[-20 mm, 26 mm], [20 mm, 26 mm], [20 mm, 86 mm], [0, 106 mm], [-20 mm, 86 mm]], corner: [6 mm, 6 mm, 5 mm, 4 mm, 5 mm]), at: [[-50 mm, 0], [0, 0], [50 mm, 0]]) }
+  sketch fenetres_plan on xz(-80 mm) { f = repeat(polygon([[-20 mm, 26 mm], [20 mm, 26 mm], [20 mm, 86 mm], [0, 106 mm], [-20 mm, 86 mm]], corner: [6 mm, 6 mm, 5 mm, 0.5 mm, 5 mm]), at: [[-50 mm, 0], [0, 0], [50 mm, 0]]) }
   fenetres = cut(fenetres_plan)
 
   vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 8 mm, counterbore_depth: 2 mm)

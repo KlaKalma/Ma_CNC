@@ -6,25 +6,25 @@ part "Couronne moletée" {
   color "#dcdad3"
   made by print(walls: 4, infill: 100, layer: 0.12 mm)
   or made by print(process: "SLA"), material "Résine rigide" (density: 1180 kg/m3)
-  param paroi = 1.1 mm in 0.95..2 mm "Paroi au niveau de la languette"
+  param paroi = 1.45 mm in 1.3..2 mm "Paroi au niveau de la languette"
   use ecran = part("ecran_rond.part")
   // The display's cut edge, then 0.35 mm of air.
   let r_int = ecran.coupe + 0.35 mm
   let d = 2 * (r_int + paroi)
-  param d_haut = 47.2 mm in 44..52 mm "Diamètre en haut du biseau"
+  param d_haut = 50 mm in 48..52 mm "Diamètre en haut du biseau"
   param d_verre = 34.3 mm in 34..34.8 mm "Logement du verre de montre Ø34"
   param stries: count = 48 in 36..80 "Nombre de stries"
   let haut = 15.6 mm
   let z_bande = 11.5 mm
   let glisse = (d / 2 - d_haut / 2) / (haut - z_bande)
-  // The glass sits on a ledge 0.9 mm thick. The display's front stays 0.5 mm below it, and the inside follows the bevel.
-  sketch profil on xz { p = polygon([[r_int, 6.55 mm], [d / 2, 6.55 mm], [d / 2, z_bande], [d_haut / 2, haut], [d_verre / 2 + 0.4 mm, haut], [d_verre / 2, haut - 0.4 mm], [d_verre / 2, 13.4 mm], [16.4 mm, 13.4 mm], [16.4 mm, 12.5 mm], [18.2 mm, 12.5 mm], [19.4 mm, 13.9 mm], [r_int - 2.95 mm * glisse, 13.9 mm], [r_int, 10.95 mm]], corner: [0.2 mm, 0.4 mm, 2 mm, 1.2 mm, 0, 0, 0, 0, 0, 0.2 mm, 0.4 mm, 0.5 mm, 0.6 mm]) }
+  // The glass sits on a ledge that slopes at 45 degrees, so it centres itself and the ledge prints without supports. The display's front stays 0.5 mm below it, and the inside follows the bevel.
+  sketch profil on xz { p = polygon([[r_int, 6.55 mm], [d / 2, 6.55 mm], [d / 2, z_bande], [d_haut / 2, haut], [d_verre / 2 + 0.4 mm, haut], [d_verre / 2, haut - 0.4 mm], [d_verre / 2, 13.4 mm], [16.7 mm, 12.95 mm], [16.7 mm, 12.5 mm], [18.2 mm, 12.5 mm], [19.4 mm, 13.9 mm], [r_int - 2.95 mm * glisse, 13.9 mm], [r_int, 10.95 mm]], corner: [0.2 mm, 0.4 mm, 2 mm, 1.2 mm, 0, 0, 0, 0, 0, 0.2 mm, 0.4 mm, 0.5 mm, 0.6 mm]) }
   corps = revolve(profil, axis: y)
   // Straight knurl that follows the band, then the bevel, up to the top edge.
   strie = cut(along: [[d / 2 + 0.75 mm, 0, 6 mm], [d / 2 + 0.75 mm, 0, z_bande + 0.35 mm], [d_haut / 2 + 0.05 mm, 0, haut + 0.95 mm]], d: 2.1 mm, bend: 1.3 mm)
   moletage = spin(strie, count: stries, about: z)
   // Groove for the hub's three beads, and three keys that turn it.
-  sketch gorge_plan on xz { g = polygon([[r_int - 0.5 mm, 6.45 mm], [r_int + 0.4 mm, 7.1 mm], [r_int + 0.4 mm, 7.5 mm], [r_int - 0.5 mm, 8.3 mm]]) }
+  sketch gorge_plan on xz { g = polygon([[r_int - 0.5 mm, 6.2 mm], [r_int + 0.4 mm, 7.1 mm], [r_int + 0.4 mm, 7.5 mm], [r_int - 0.5 mm, 8.3 mm]]) }
   gorge = cut(gorge_plan, axis: y)
   sketch cles_plan on xy(6.65 mm) { c = spin(rect(2.9 mm, 3 mm, center: [0, r_int - 0.75 mm + 1.5 mm]), count: 3) & circle(r: r_int + 0.6 mm) }
   cles = extrude(cles_plan, 1.25 mm)
