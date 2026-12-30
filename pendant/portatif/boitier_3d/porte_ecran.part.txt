@@ -1,0 +1,24 @@
+partdown 3
+part "Porte-écran fixe" {
+  // why: clamped on the stem between two thin nuts, so its height is set by hand and the picture can be turned upright before tightening.
+  material "PETG"
+  color "#2b2f33"
+  made by print(walls: 4, infill: 60%)
+  param d = 46 mm in 45..47 mm "Diamètre"
+  sketch bossage_plan on xy { b = circle(d: 9.2 mm) }
+  bossage = extrude(bossage_plan, 2 mm)
+  sketch corps_plan on xy(1.7 mm) { c = circle(d: d) }
+  corps = extrude(corps_plan, 7.2 mm)
+  // The board sits on a ledge, its parts and its plug in the hollow below.
+  sketch carte_plan on corps.end { c = circle(d: 38.1 mm) + rect(41.2 mm, 17.8 mm, corner: 2.4 mm) }
+  logement = cut(carte_plan, depth: 1.6 mm)
+  creux = hole(logement.floor, at: [0, 0], d: 33 mm, depth: 3.6 mm)
+  sketch prise_plan on corps.end { c = rect(21 mm, 10 mm, center: [0, -12 mm], corner: 1 mm) }
+  prise = cut(prise_plan)
+  ecrou = hole(creux.floor, at: [0, 0], d: 10.6 mm, depth: 0.6 mm)
+  mat = hole(ecrou.floor, at: [0, 0], d: 5.2 mm)
+  vis = hole(corps.end, at: ring(center: [0, 0], d: 41.8 mm, count: 4, start: 45 deg), d: 2 mm, depth: 6.4 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_ecran = place(origin: [0, 0, 10.7 mm], z: [0, 0, 1])
+  frame print_bed = place(corps.start, at: [0, 0])
+}

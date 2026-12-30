@@ -15,17 +15,15 @@ part "Façade" {
   param volant_d = 43 mm in 42.8..44 mm "Découpe de la molette Ø60"
   param volant_pcd = 50.5 mm in 50..51 mm "Cercle des 3 goujons M3 de la molette"
 
-  let hap = [-78 mm, 18 mm]
-  let rond = [-78 mm, 76 mm]
+  let hap = [-78 mm, 40 mm]
   let lcd = [10 mm, 52 mm]
   let stop = [93 mm, 70 mm]
   let vol = [82 mm, -46 mm]
-  let pot = [-78 mm, -58 mm]
+  let pot = [-78 mm, -50 mm]
   let col = [-30 mm, 1 mm, 32 mm]
-  let rang = [-24 mm, -69 mm]
-  let vis_pts = [[-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm], [-114 mm, -6 mm], [114 mm, -6 mm], [-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm]]
-  let hap_vis = [[-46.2 mm, 44.7 mm], [-109.8 mm, 44.7 mm], [-78 mm, -23.5 mm]]
-  let rond_vis = [[-104.2 mm, 76 mm], [-51.8 mm, 76 mm]]
+  let rang = [-24 mm, -74 mm]
+  let vis_pts = [[-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm], [-114 mm, -6 mm], [114 mm, -6 mm], [-114 mm, -94 mm], [-54 mm, -94 mm], [54 mm, -94 mm], [114 mm, -94 mm]]
+  let hap_vis = [[-46.2 mm, 66.7 mm], [-109.8 mm, 66.7 mm], [-78 mm, -1.5 mm]]
   let lcd_vis = [[-32.5 mm, 34 mm], [-32.5 mm, 70 mm], [52.5 mm, 34 mm], [52.5 mm, 70 mm]]
 
   // The plate, its front face at z = 0.
@@ -36,14 +34,14 @@ part "Façade" {
   // Bosses behind the plate take the inserts, so no screw shows in front.
   sketch bossages_hap on xy(-ep) { b = repeat(circle(d: 8 mm), at: hap_vis) }
   bossages_haptique = extrude(bossages_hap, 6 mm, down: true)
-  sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 8 mm), at: rond_vis) + repeat(circle(d: 8 mm), at: lcd_vis) }
+  sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 8 mm), at: lcd_vis) }
   bossages_ecrans = extrude(bossages_ecr, 4.2 mm, down: true)
 
   // why: without these ribs a slap on the stop bent the plate by 4 mm. They run in the lanes between the parts behind it.
   sketch nervures_plan on xy(-ep) {
     n = rect(153 mm, 3.4 mm, center: [39.5 mm, 4 mm]) + rect(153 mm, 3.4 mm, center: [39.5 mm, 18 mm])
-    v = rect(3.4 mm, 114 mm, center: [52.2 mm, -39 mm]) + rect(3.4 mm, 80 mm, center: [61 mm, 56 mm]) + rect(3.4 mm, 80 mm, center: [-54 mm, -56 mm])
-    h = rect(107 mm, 3 mm, center: [-0.8 mm, -46.5 mm]) + rect(55 mm, 3.4 mm, center: [88.5 mm, 46 mm])
+    v = rect(3.4 mm, 106 mm, center: [52.2 mm, -35 mm]) + rect(3.4 mm, 80 mm, center: [61 mm, 56 mm]) + rect(3.4 mm, 72 mm, center: [-54 mm, -52 mm])
+    h = rect(107 mm, 4.4 mm, center: [-0.8 mm, -49 mm]) + rect(55 mm, 3.4 mm, center: [88.5 mm, 46 mm])
   }
   nervures = extrude(nervures_plan, 11 mm, down: true)
 
@@ -62,9 +60,8 @@ part "Façade" {
   sketch vol_plan on xy { trou = circle(d: volant_d, center: vol) + repeat(circle(d: 3.6 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) }
   ouverture_molette = cut(vol_plan)
 
-  // Windows of the two displays, bevelled so that the edge doesn't hide the picture.
-  sketch fen_plan on xy { rond = circle(d: 33.4 mm, center: rond)
-    rect1 = rect(58.6 mm, 44.2 mm, center: lcd, corner: 1.5 mm) }
+  // Window of the wide display, bevelled so that the edge doesn't hide the picture. The round one sits in the dial.
+  sketch fen_plan on xy { rect1 = rect(58.6 mm, 44.2 mm, center: lcd, corner: 1.5 mm) }
   fenetres = cut(fen_plan)
   biseaux = chamfer(edges(plaque.start, fenetres.walls), 2 mm)
 
@@ -73,25 +70,21 @@ part "Façade" {
 
   // Blind holes for M3 heat-set inserts.
   inserts_haptique = hole(bossages_haptique.end, at: [[hap_vis[0][0], -hap_vis[0][1]], [hap_vis[1][0], -hap_vis[1][1]], [hap_vis[2][0], -hap_vis[2][1]]], d: 4 mm, depth: 7 mm)
-  inserts_ecrans = hole(bossages_ecrans.end, at: [[rond_vis[0][0], -rond_vis[0][1]], [rond_vis[1][0], -rond_vis[1][1]], [lcd_vis[0][0], -lcd_vis[0][1]], [lcd_vis[1][0], -lcd_vis[1][1]], [lcd_vis[2][0], -lcd_vis[2][1]], [lcd_vis[3][0], -lcd_vis[3][1]]], d: 4 mm, depth: 5.6 mm)
+  inserts_ecrans = hole(bossages_ecrans.end, at: [[lcd_vis[0][0], -lcd_vis[0][1]], [lcd_vis[1][0], -lcd_vis[1][1]], [lcd_vis[2][0], -lcd_vis[2][1]], [lcd_vis[3][0], -lcd_vis[3][1]]], d: 4 mm, depth: 5.6 mm)
 
   // Engraved names. The functions are a proposal, so each is its own line.
   // why: no lit button is red, since red reads as stop next to a machine and is kept for the mushroom.
   sketch noms on plaque.start {
-    cycle = text("CYCLE", height: 3 mm, font: bold, at: [col[0], -6.6 mm], align: center)
-    pause = text("PAUSE", height: 3 mm, font: bold, at: [col[1], -6.6 mm], align: center)
-    origine = text("ORIGINE", height: 3 mm, font: bold, at: [col[2], -6.6 mm], align: center)
-    axe = text("AXE", height: 3 mm, font: bold, at: [col[0], -46 mm], align: center)
-    sel1 = text("SÉL. 1", height: 3 mm, font: bold, at: [col[1], -46 mm], align: center)
-    sel2 = text("SÉL. 2", height: 3 mm, font: bold, at: [col[2], -46 mm], align: center)
-    x = text("X", height: 2.6 mm, font: bold, at: [col[0] - 13 mm, -57 mm], align: center)
-    y = text("Y", height: 2.6 mm, font: bold, at: [col[0], -52 mm], align: center)
-    z = text("Z", height: 2.6 mm, font: bold, at: [col[0] + 13 mm, -57 mm], align: center)
-    z1 = text("0", height: 2.6 mm, font: bold, at: [col[1] - 13 mm, -57 mm], align: center)
-    u1 = text("1", height: 2.6 mm, font: bold, at: [col[1] + 13 mm, -57 mm], align: center)
-    z2 = text("0", height: 2.6 mm, font: bold, at: [col[2] - 13 mm, -57 mm], align: center)
-    u2 = text("1", height: 2.6 mm, font: bold, at: [col[2] + 13 mm, -57 mm], align: center)
-    avance = text("AVANCE %", height: 3 mm, font: bold, at: [pot[0], -34 mm], align: center)
+    axe = text("AXE", height: 3 mm, font: bold, at: [col[0], 4 mm], align: center)
+    sel1 = text("INTER 1", height: 3 mm, font: bold, at: [col[1], 4 mm], align: center)
+    sel2 = text("INTER 2", height: 3 mm, font: bold, at: [col[2], 4 mm], align: center)
+    x = text("X", height: 2.6 mm, font: bold, at: [col[0] - 13 mm, -12 mm], align: center)
+    y = text("Y", height: 2.6 mm, font: bold, at: [col[0], -7 mm], align: center)
+    z = text("Z", height: 2.6 mm, font: bold, at: [col[0] + 13 mm, -12 mm], align: center)
+    cycle = text("CYCLE", height: 3 mm, font: bold, at: [col[0], -57 mm], align: center)
+    pause = text("PAUSE", height: 3 mm, font: bold, at: [col[1], -57 mm], align: center)
+    origine = text("ORIGINE", height: 3 mm, font: bold, at: [col[2], -57 mm], align: center)
+    avance = text("AVANCE %", height: 3 mm, font: bold, at: [pot[0], -26 mm], align: center)
     arret = text("ARRÊT D'URGENCE", height: 3 mm, font: bold, at: [stop[0], 39 mm], align: center)
   }
   gravure = cut(noms, depth: 0.5 mm)
@@ -99,17 +92,16 @@ part "Façade" {
 
   frame avant = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_haptique = place(origin: [hap[0], hap[1], 0], z: [0, 0, 1])
-  frame f_rond = place(origin: [rond[0], rond[1], -ep], z: [0, 0, 1])
   frame f_lcd = place(origin: [lcd[0], lcd[1], -ep], z: [0, 0, 1])
   frame f_stop = place(origin: [stop[0], stop[1], 0], z: [0, 0, 1])
   frame f_molette = place(origin: [vol[0], vol[1], 0], z: [0, 0, 1])
   frame f_pot = place(origin: [pot[0], pot[1], 0], z: [0, 0, 1])
-  frame f_b1 = place(origin: [col[0], rang[0], 0], z: [0, 0, 1])
-  frame f_b2 = place(origin: [col[1], rang[0], 0], z: [0, 0, 1])
-  frame f_b3 = place(origin: [col[2], rang[0], 0], z: [0, 0, 1])
-  frame f_s1 = place(origin: [col[0], rang[1], 0], z: [0, 0, 1])
-  frame f_s2 = place(origin: [col[1], rang[1], 0], z: [0, 0, 1])
-  frame f_s3 = place(origin: [col[2], rang[1], 0], z: [0, 0, 1])
+  frame f_b1 = place(origin: [col[0], rang[1], 0], z: [0, 0, 1])
+  frame f_b2 = place(origin: [col[1], rang[1], 0], z: [0, 0, 1])
+  frame f_b3 = place(origin: [col[2], rang[1], 0], z: [0, 0, 1])
+  frame f_s1 = place(origin: [col[0], rang[0], 0], z: [0, 0, 1])
+  frame f_s2 = place(origin: [col[1], rang[0], 0], z: [0, 0, 1])
+  frame f_s3 = place(origin: [col[2], rang[0], 0], z: [0, 0, 1])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
   frame f_ins_hap = axis(inserts_haptique, at: bossages_haptique.end)
   frame f_ins_ecr = axis(inserts_ecrans, at: bossages_ecrans.end)

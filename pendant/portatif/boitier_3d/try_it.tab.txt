@@ -4,7 +4,7 @@
  "format": "4.161",
  "physics": 8,
  "result": "simulated",
- "about": "Choisir l'axe, faire l'origine, lancer l'usinage",
+ "about": "Choisir l'axe, faire l'origine, usiner",
  "place": {
   "like": "workbench",
   "wall": "750 mm",
@@ -46,7 +46,32 @@
    "pendant.glissiere": [],
    "pendant.support": [],
    "pendant.cadre_28": [],
-   "pendant.cadre_rond": []
+   "berceau": [
+    {
+     "box": [
+      "130 mm",
+      "60 mm",
+      "30 mm"
+     ],
+     "at": [
+      0,
+      "24 mm",
+      "15 mm"
+     ]
+    },
+    {
+     "box": [
+      "130 mm",
+      "30 mm",
+      "130 mm"
+     ],
+     "at": [
+      0,
+      "47 mm",
+      "65 mm"
+     ]
+    }
+   ]
   }
  },
  "joints": {
@@ -543,14 +568,14 @@
    "on": "pendant.ecran_rond",
    "at": [
     0,
-    0,
+    "-1 mm",
     "0.4 mm"
    ],
    "shapes": [
     {
      "box": [
       "19 mm",
-      "16 mm",
+      "17 mm",
       "0.3 mm"
      ],
      "color": "#0b0d10",
@@ -595,6 +620,7 @@
    "y": "clamp(y - dj * sy, -50, 50)",
    "retrait": "max(retrait, prog > 4.9) * (z < -0.5)",
    "z": "clamp(z - dj * sz + retrait * 60 * dt / 1 s, -60, 60)",
+   "pose": "max(pose, og < -1.5 mm)",
    "ox": "if(og < -1.5 mm, x, ox)",
    "oy": "if(og < -1.5 mm, y, oy)",
    "oz": "if(og < -1.5 mm, z, oz)",
@@ -603,9 +629,9 @@
    "py": "if(marche, 21 * cos(a), y)",
    "pz2": "if(marche, -62, z)",
    "fini": "max(fini, prog > 4.5)",
-   "dx": "px - ox",
-   "dy": "py - oy",
-   "dz": "pz2 - oz"
+   "dx": "px - ox + 125.4 * not(pose)",
+   "dy": "py - oy - 38.2 * not(pose)",
+   "dz": "pz2 - oz + 72 * not(pose)"
   },
   "outputs": [
    {
@@ -719,7 +745,7 @@
    "at": [
     0,
     0,
-    "9 mm"
+    "15 mm"
    ],
    "from": [
     0,
@@ -759,8 +785,8 @@
    ],
    "from": [
     0,
-    -0.6,
-    0.8
+    0,
+    1
    ],
    "thumb": [
     -1,
@@ -817,12 +843,12 @@
    "at": [
     "-144 mm",
     "2 mm",
-    "-29 mm"
+    "-31 mm"
    ],
    "from": [
     -1,
     -0.5,
-    0.1
+    0.5
    ],
    "thumb": [
     0,
@@ -846,7 +872,7 @@
  "scenes": [
   {
    "title": "Prise d'origine",
-   "duration": "18 s",
+   "duration": "17 s",
    "expect": [
     "joint of pendant.volant under -40 deg",
     "joint of pendant.jog over 200 deg"

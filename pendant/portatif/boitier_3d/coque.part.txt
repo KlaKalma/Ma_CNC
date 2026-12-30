@@ -14,7 +14,7 @@ part "Coque" {
   param ep_facade = 4 mm in 3..6 mm "Épaisseur de la façade"
   param cable_usb_x = -92 mm in -94..-90 mm "Position du câble USB"
 
-  let vis_pts = [[-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm], [-114 mm, -6 mm], [114 mm, -6 mm], [-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm]]
+  let vis_pts = [[-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm], [-114 mm, -6 mm], [114 mm, -6 mm], [-114 mm, -94 mm], [-54 mm, -94 mm], [54 mm, -94 mm], [114 mm, -94 mm]]
   let ix = largeur / 2 - paroi
   let iy = hauteur / 2 - paroi
 
@@ -47,13 +47,13 @@ part "Coque" {
     lat = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [(ix + 1 mm + 109.5 mm) / 2, -6 mm])
     lat2 = rect(ix + 1 mm - 109.5 mm, 9 mm, center: [-(ix + 1 mm + 109.5 mm) / 2, -6 mm])
     haut = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, (iy + 1 mm + 89.5 mm) / 2]), at: [[-46 mm, 0], [46 mm, 0]])
-    bas = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, -(iy + 1 mm + 89.5 mm) / 2]), at: [[-46 mm, 0], [46 mm, 0]])
+    bas = repeat(rect(9 mm, iy + 1 mm - 89.5 mm, center: [0, -(iy + 1 mm + 89.5 mm) / 2]), at: [[-54 mm, 0], [54 mm, 0]])
   }
   colonnes = extrude(colonnes_plan, prof - ep_facade)
 
   // Holes for M3 heat-set inserts, front for the face, back for the cover.
   inserts_avant = hole(colonnes.end, at: vis_pts, d: 4 mm, depth: 8 mm)
-  inserts_arriere = hole(colonnes.start, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-46 mm, 94 mm], [46 mm, 94 mm], [114 mm, 94 mm]], d: 4 mm, depth: 8 mm)
+  inserts_arriere = hole(colonnes.start, at: [[-114 mm, -94 mm], [-46 mm, -94 mm], [46 mm, -94 mm], [114 mm, -94 mm], [-114 mm, 6 mm], [114 mm, 6 mm], [-114 mm, 94 mm], [-54 mm, 94 mm], [54 mm, 94 mm], [114 mm, 94 mm]], d: 4 mm, depth: 8 mm)
 
   // Thicker patches where the grips bolt on, so four M4 screws spread their pull.
   sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(100 mm, 34 mm, center: [2 mm, -33 mm], corner: 4 mm) - rect(14 mm, 40 mm, center: [-6 mm, -33 mm]) }

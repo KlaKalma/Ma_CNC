@@ -5,8 +5,10 @@ part "Support du moteur haptique" {
   color "#3b4045"
   made by print(walls: 4, infill: 50%)
   or made by mill, material "6061-T6"
-  param z_moteur = -9.5 mm in -11..-8 mm "Plan de pose du moteur"
-  param entrefer = 1 mm in 0.6..2 mm "Entrefer aimant - puce"
+  param z_moteur = -13 mm in -14..-12.5 mm "Plan de pose du moteur"
+  // why: the stem's foot and its wires pass between magnet and chip. The chip's maker allows 2 mm at most.
+  param entrefer = 1.3 mm in 1.2..1.8 mm "Entrefer aimant - puce"
+  let z_led = -9.5 mm
   let ep = 4.5 mm + entrefer + 1.7 mm
   let oreilles = [[31.8 mm, 26.7 mm], [-31.8 mm, 26.7 mm], [0, -41.5 mm]]
 
@@ -15,22 +17,23 @@ part "Support du moteur haptique" {
   sketch bord_plan on xy(-10.2 mm) { b = circle(d: 74 mm) - circle(d: 66.8 mm) }
   bord = extrude(bord_plan, 4.5 mm)
   sketch plateau_plan on xy(-10.2 mm) { b = circle(d: 67 mm) }
-  plateau = extrude(plateau_plan, z_moteur + 10.2 mm)
-  // Groove between motor and light ring: less plastic, and room for the wires.
-  sketch gorge_plan on xy(z_moteur) { g = circle(d: 51 mm) - circle(d: 37 mm) }
-  gorge = cut(gorge_plan, depth: 3.5 mm)
+  plateau = extrude(plateau_plan, z_led + 10.2 mm)
+  // Well that lowers the motor, with room for its wires around it.
+  sketch gorge_plan on xy(z_led) { g = circle(d: 51 mm) }
+  gorge = cut(gorge_plan, depth: z_led - z_moteur)
   // The magnet and the chip meet in this bore.
   puits = hole(corps.start, at: [0, 0], d: 13.8 mm)
   sketch degag_plan on corps.start { d = rect(8 mm, 26 mm) + rect(26 mm, 8 mm) }
   degagement = cut(degag_plan, depth: 2 mm)
   vis_moteur = hole(corps.start, at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg), d: 2.8 mm)
-  vis_facade = hole(corps.start, at: [[oreilles[0][0], -oreilles[0][1]], [oreilles[1][0], -oreilles[1][1]], [oreilles[2][0], -oreilles[2][1]]], d: 3.4 mm)
-  sketch passe_plan on xy(z_moteur) { p = slot(from: [-4 mm, 22 mm], to: [4 mm, 22 mm], width: 5 mm) + slot(from: [-3 mm, 29.4 mm], to: [3 mm, 29.4 mm], width: 3.4 mm) + rect(6 mm, 7 mm, center: [0, 18.5 mm]) }
+  vis_facade = hole(corps.start, at: [[oreilles[0][0], -oreilles[0][1]], [oreilles[1][0], -oreilles[1][1]], [oreilles[2][0], -oreilles[2][1]]], d: 3.4 mm, counterbore_d: 7 mm, counterbore_depth: 3.8 mm)
+  sketch passe_plan on xy(z_led) { p = slot(from: [-4 mm, 22 mm], to: [4 mm, 22 mm], width: 5 mm) + slot(from: [-3 mm, 29.4 mm], to: [3 mm, 29.4 mm], width: 3.4 mm) + rect(6 mm, 7 mm, center: [0, 18.5 mm]) }
   passe_fils = cut(passe_plan)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_moteur = place(origin: [0, 0, z_moteur], z: [0, 0, 1])
+  frame f_led = place(origin: [0, 0, z_led], z: [0, 0, 1])
   frame f_capteur = place(origin: [0, 0, z_moteur - ep], z: [0, 0, 1])
-  frame f_vis = axis(vis_facade, at: corps.start)
+  frame f_vis = axis(vis_facade, at: vis_facade.counterbore_floor)
   frame f_vis_moteur = spin(place(origin: [9.5 mm * cos(45 deg), 9.5 mm * sin(45 deg), z_moteur - ep - 1.6 mm], z: [0, 0, -1]), count: 4, about: z)
   frame print_bed = place(corps.start, at: [0, 0])
 }

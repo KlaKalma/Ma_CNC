@@ -1,0 +1,19 @@
+partdown 3
+part "Lunette orange" {
+  // why: the one orange accent of the design. It doesn't turn: only the grey ring around it does.
+  material "PETG"
+  color "#f26a1b"
+  made by print(walls: 4, infill: 100%)
+  param d = 46 mm in 45..47 mm "Diamètre"
+  sketch plan on xy(-1.8 mm) { c = circle(d: d) }
+  corps = extrude(plan, 2.7 mm)
+  bord = fillet(edges(corps.end, corps.sides), 0.8 mm)
+  verre = hole(corps.start, at: [0, 0], d: 36.2 mm, depth: 1.8 mm)
+  sketch jour_plan on corps.end { j = circle(d: 33.4 mm) }
+  jour = cut(jour_plan)
+  biseau = chamfer(edges(corps.end, jour.walls), 0.5 mm)
+  vis = hole(corps.end, at: ring(center: [0, 0], d: 41.8 mm, count: 4, start: 45 deg), d: 2.3 mm, counterbore_d: 4 mm, counterbore_depth: 1.3 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_vis = axis(vis, at: vis.counterbore_floor)
+  frame print_bed = place(corps.start, at: [0, 0])
+}
