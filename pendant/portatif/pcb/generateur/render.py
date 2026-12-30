@@ -1,10 +1,10 @@
 import subprocess,cairosvg,io,pcbnew,numpy as np
 from PIL import Image,ImageDraw
-SRC="out/pendant_cnc_pcb/pendant.kicad_pcb"; W=2400; s=W/140.0; H=int(90*s)
+SRC="out/pendant_cnc_pcb/pendant.kicad_pcb"; W=2400; s=W/168.0; H=int(90*s)
 b=pcbnew.LoadBoard(SRC)
 def lay(n):
     subprocess.run(["kicad-cli","pcb","export","svg","--layers",n+",Edge.Cuts","--black-and-white","--exclude-drawing-sheet","--page-size-mode","2","-o","/tmp/l.svg",SRC],stdout=subprocess.DEVNULL,check=True)
-    im=Image.open(io.BytesIO(cairosvg.svg2png(url="/tmp/l.svg",output_width=int(round(140.1*s)),background_color="white"))).convert("L"); o=int(round(.05*s)); im=im.crop((o,o,o+W,o+H)); return 1-np.asarray(im,float)/255
+    im=Image.open(io.BytesIO(cairosvg.svg2png(url="/tmp/l.svg",output_width=int(round(168.1*s)),background_color="white"))).convert("L"); o=int(round(.05*s)); im=im.crop((o,o,o+W,o+H)); return 1-np.asarray(im,float)/255
 def make(side,out):
     cu,ms,sk=lay(side+".Cu"),lay(side+".Mask"),lay(side+".SilkS"); im=np.zeros((H,W,3)); im[:]=(14,74,58)
     def mix(m,c,a=1): 

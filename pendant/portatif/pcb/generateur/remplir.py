@@ -6,7 +6,7 @@ total=0
 for tour in range(3):
     for z in outer: z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pads=[(p.GetPosition(),max(p.GetSize().x,p.GetSize().y)/2,p.GetNetname(),p) for p in b.GetPads()]
+    pads=[(p.GetPosition(),max(p.GetSize().x,p.GetSize().y)/2 if p.GetShape() in(pcbnew.PAD_SHAPE_CIRCLE,pcbnew.PAD_SHAPE_OVAL) else math.hypot(p.GetSize().x,p.GetSize().y)/2,p.GetNetname(),p) for p in b.GetPads()]
     trk=[t for t in b.GetTracks() if t.GetClass()!="PCB_VIA"]; vias=[t for t in b.GetTracks() if t.GetClass()=="PCB_VIA"]
     texts=[d.GetBoundingBox() for d in b.GetDrawings() if d.GetClass()=="PCB_TEXT" and d.GetLayer()==pcbnew.F_SilkS]
     def libre(c,strict):

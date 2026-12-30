@@ -46,12 +46,12 @@ def sym(ref):
     if hidn=="": t=t.replace("(pin_numbers) ","")
     return name,t,P,hh,hw
 BL=[("ALIMENTATION : 24 V vers 5 V et 3,3 V",["J1","FU1","D1","D2","C1","C14","PS1","D3","JP1","U7","C5","C4"],190),
-("ECRANS (bus SPI1 partage)",["J5","J4","R2","R3","R4","R5","C10","C11"],190),
+("ECRANS (bus SPI1 partage)",["J5","J25","J4","J26","R2","R3","R4","R5","C10","C11"],190),
 ("MOLETTE ET POTENTIOMETRE",["J6","JP2","J8","R6","R7","R8","R9","R10","C13","C16"],190),
-("CARTE STM32G474",["U1","J17","J24"],150),
+("CARTE STM32G474",["U1","J17"],150),
 ("MOTEUR ET CODEUR",["U2","J2","J3","C2","C6","R11","C15","R12","C12"],190),
-("ANNEAU LED ET VOYANTS 24 V",["U5","U6","J7","J15","R1","C3","C9","C18"],190),
-("BOUTONS ET SELECTEURS",["U3","U4","U8","RN1","RN2","RN3","J9","J10","J12","J13","J14","J21","J22","J23","J16","J18","J19","C7","C8","C17"]+[f"C{i}" for i in range(20,43)],250),
+("ANNEAU LED ET VOYANTS 24 V",["U5","U6","J7","J15","J27","R1","R16","R17","R18","R19","C3","C9","C18"],190),
+("BOUTONS ET SELECTEURS",["U3","U4","U8","U9","RN1","RN2","RN3","RN4","J9","J10","J12","J13","J14","J21","J22","J23","J16","J29","J24","J28","J11","J18","J19","C7","C8","C17","C19"]+[f"C{i}" for i in range(20,51)],250),
 ("ARRET D'URGENCE : boucle directe J1 - J20, lecture par pont diviseur",["J20","R13","R14","R15"],190),
 ("POINTS DE TEST",[r for r in C if r.startswith("TP")],190)]
 assert sorted(sum((b[1] for b in BL),[]))==sorted(C)
@@ -84,4 +84,4 @@ BL[8]=(BL[8][0],BL[8][1],170); BL[3]=(BL[3][0],BL[3][1],170); BL[6]=(BL[6][0],BL
 col([0,7,1,2],15,15); col([3,8],211,15); col([4,5],387,15); col([6],211,194)
 lib='(kicad_symbol_lib (version 20220914) (generator pendant)\n'+"\n".join(t.replace("{LIB}","") for t in libs.values())+"\n)\n"
 open("pendant.kicad_sym","w").write(lib)
-open("pendant.kicad_sch","w").write(f'(kicad_sch (version 20230121) (generator eeschema)\n(uuid {ROOT})\n(paper "A2")\n(title_block (title "Pendant CNC - carte principale") (date "2026-12-30") (rev "1.3") (company "Ma_CNC"))\n(lib_symbols\n'+"\n".join(t.replace("{LIB}","pendant:") for t in libs.values())+"\n)\n"+"\n".join(out)+'\n(sheet_instances (path "/" (page "1")))\n)\n')
+open("pendant.kicad_sch","w").write(f'(kicad_sch (version 20230121) (generator eeschema)\n(uuid {ROOT})\n(paper "A2")\n(title_block (title "Pendant CNC - carte principale") (date "2026-12-30") (rev "1.4") (company "Ma_CNC"))\n(lib_symbols\n'+"\n".join(t.replace("{LIB}","pendant:") for t in libs.values())+"\n)\n"+"\n".join(out)+'\n(sheet_instances (path "/" (page "1")))\n)\n')

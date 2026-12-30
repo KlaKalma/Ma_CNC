@@ -1,6 +1,6 @@
 import pcbnew,collections,math,sys
 b=pcbnew.LoadBoard(sys.argv[1]); mm=pcbnew.ToMM
-A=139*89
+A=167*89
 Z={}
 for z in b.Zones():
     p=z.GetFilledPolysList(z.GetLayer()); Z.setdefault((b.GetLayerName(z.GetLayer()),z.GetNetname()),p); print(b.GetLayerName(z.GetLayer()),z.GetNetname(),"morceaux",p.OutlineCount(),"aire %.0f mm2 = %.0f %%"%(p.Area()/1e12,100*p.Area()/1e12/A))
@@ -23,7 +23,7 @@ print("pistes (mm)",{k:round(v) for k,v in L.items()},"vias",nv); print("points 
 import numpy as np
 from math import hypot
 bad=0;tot=0;mx=0
-for i in range(2,278):
+for i in range(2,334):
     for j in range(2,178):
         x,y=40+i*.5,40+j*.5; q=pcbnew.VECTOR2I(pcbnew.FromMM(x),pcbnew.FromMM(y)); tot+=1
         if not g.Contains(q): bad+=1

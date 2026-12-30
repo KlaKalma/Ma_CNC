@@ -14,4 +14,4 @@ for (a,x),(c,y) in itertools.combinations(B.items(),2):
     dx=min(x[2],y[2])-max(x[0],y[0]); dy=min(x[3],y[3])-max(x[1],y[1])
     if dx>0.05 and dy>0.05: print(a,c,"%.1f x %.1f"%(dx,dy))
 for r,x in B.items():
-    if x and (x[0]<o or x[1]<o or x[2]>o+140 or x[3]>o+90): print("hors carte",r,[round(v-o,1) for v in x])
+    if x and (x[0]<o or x[1]<o or x[2]>o+168 or x[3]>o+90): print("hors carte",r,[round(v-o,1) for v in x])
