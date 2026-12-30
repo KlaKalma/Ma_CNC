@@ -1,6 +1,12 @@
-# PCB du pendant CNC, v1.6 (30/12/2026)
+# PCB du pendant CNC, v1.7 (30/12/2026)
 
 Carte 168 x 90 mm, 4 couches (signaux, masse, 5 V et 24 V, signaux), composants traversants uniquement. Trous M3 a 5 mm des bords.
+
+## Changements de la v1.7
+- PS1 : le modele prevu devient le Mornsun K7805-2000R3 (5 V, 2 A, entree 8 a 36 V). Le RECOM R-78B5.0-2.0 se monte toujours, meme brochage. Ne pas prendre la version « L » du Mornsun : ses broches sont pliees.
+- C53 (22 uF 50 V, entree) et C54 (22 uF 25 V ou plus, sortie) : condensateurs ceramiques demandes par la fiche du Mornsun, a 4 mm de ses broches. Pas de 5,08 mm, un seul jeu de trous.
+- Total sur le 5 V : environ 592 uF. Le Mornsun en accepte 680 au plus : ne pas ajouter de gros condensateur.
+- La piste qui lit l'etat de l'arret contourne C54. La boucle AU A / AU B n'a pas change.
 
 ## Changements de la v1.6
 Corrections tirees du controle de la v1.5. Le brochage de la STM32 ne change pas.
@@ -34,7 +40,7 @@ Pastilles de 2,5 mm avec un trou de 1,2 mm pour caler la pointe du multimetre. Q
 ## Avant de commander
 1. Imprimer `gabarit_echelle_1.pdf` a 100 % et y poser la carte WeAct, le module TMC6300, un connecteur XH et un bornier. Prendre le module TMC6300 de SparkFun (ROB-21867). La carte TMC6300-BOB de Trinamic a un autre brochage et ne va pas.
 2. Verifier que le module TMC6300 se monte composants vers le haut, VIO en haut a gauche.
-3. Mesurer l'epaisseur des condensateurs ceramiques : 2,9 mm au plus, sinon ils se touchent sur la rangee des boutons.
+3. Mesurer l'epaisseur des condensateurs ceramiques : 2,9 mm au plus, sinon ils se touchent sur la rangee des boutons. C53 et C54 : 4,4 mm au plus.
 
 ## Connecteurs
 | Repere | Fonction | Broches |
@@ -98,14 +104,15 @@ AU A et AU B sont dans deux paires separees, chacune avec un fil a 0 V. Si le ca
 Embouts sertis sur chaque fil. Blindage a la terre cote armoire seulement. Controler chaque fil a l'ohmmetre avant de brancher. Pas de cable plat (fils trop fins).
 
 ## Composants
-Toutes les resistances, tous les condensateurs et les 1N5819 sont dans le kit 1500 pieces ; les valeurs ont ete choisies pour cela et sont imprimees sur la carte.
+Toutes les resistances, tous les condensateurs sauf C53 et C54, et les 1N5819 sont dans le kit 1500 pieces ; les valeurs ont ete choisies pour cela et sont imprimees sur la carte.
 - Les 10 condensateurs de 47 nF du kit sont tous utilises. Il faut 11 condensateurs de 100 nF (10 dans le kit) et 24 de 22 nF (10 dans le kit) : prendre un sachet de chaque.
-- Condensateurs ceramiques : pas de 2,54 mm (le plus courant pour ces kits, non confirme sur le tien). Presenter un condensateur sur le gabarit avant de commander. Ils n'ont pas de sens.
+- C53 et C54 : 22 uF 50 V ceramique radial, pas de 5 mm, par exemple Murata RDEC71H226MWK1H03B pour les deux. Ils ne sont pas dans le kit.
+- Autres condensateurs ceramiques : pas de 2,54 mm (le plus courant pour ces kits, non confirme sur le tien). Presenter un condensateur sur le gabarit avant de commander. Ils n'ont pas de sens.
 - Condensateurs chimiques C1 a C4, C51 et C52 : patte longue (+) dans la pastille carree, cote marque +. La bande claire du boitier est le moins, cote plein du cercle imprime. Monte a l'envers sur le 24 V, C1 peut eclater.
 - Diodes : l'anneau du composant cote K.
 - Les 22 nF servent dans cet ordre : C27 a C40 (BP3 a BP6, F1 a F6, lignes du pave), puis C41 a C50, qui ne servent que pour les entrees libres.
 
-A acheter : 4x 74HC165N, CD74HCT367E (ou CD74HCT365E, meme brochage), TPIC6C595N, LD1117V33 (TO-220), R-78B5.0-2.0, P6KE30A, fusible rearmable 0,75 A / 60 V, 4x reseau 10k SIP-9 (4609X-101-103LF), 6 supports DIP-16, barrettes, borniers et connecteurs XH.
+A acheter : 4x 74HC165N, CD74HCT367E (ou CD74HCT365E, meme brochage), TPIC6C595N, LD1117V33 (TO-220), K7805-2000R3 (ou RECOM R-78B5.0-2.0), 2x condensateur 22 uF 50 V ceramique, P6KE30A, fusible rearmable 0,75 A / 60 V, 4x reseau 10k SIP-9 (4609X-101-103LF), 6 supports DIP-16, barrettes, borniers et connecteurs XH.
 
 ## Touches F1 a F6
 Six poussoirs simples (NO, sans verrouillage), avec un fil commun sur COM pour chaque connecteur. Leur fonction est decidee par le firmware et affichee au-dessus de chaque touche. A la mise en route, apres une coupure USB et apres un arret d'urgence, aucune fonction ne doit rester active : il faut un nouvel appui.
@@ -200,7 +207,6 @@ Toutes les autres interruptions doivent avoir une priorite plus basse que celle 
 ## Limites
 - Voyants : 24 V regule. Le TPIC6C595 supporte 33 V et 100 mA par sortie au maximum.
 - Si seule l'USB est branchee, le 5 V de U5 est absent : R16 a R19 (1 k) limitent alors le courant qui entre par ses entrees. Ne pas les remplacer par des fils.
-- Rien n'a ete fabrique ni essaye. Verifie par calcul : controle DRC de KiCad 7 (0 defaut, 0 piste manquante), regles du `.kicad_dru` mesurees a part, et concordance schema/carte (500 broches, 0 ecart).
-- La v1.5 est passee au DRC de KiCad 10.0.9 le 30/12/2026 : 0 defaut, 0 piste manquante, 171 avertissements d'etiquettes, corriges dans la v1.6. La v1.6 reste a repasser dans KiCad 10, avec l'ERC du schema (cocher Erreurs et Avertissements avant d'enregistrer le rapport, sinon il est toujours vide).
+- Rien n'a ete fabrique ni essaye. Verifie par calcul : la v1.7 passe l'ERC et le DRC de KiCad 10.0.9 le 30/12/2026, avertissements compris, avec 0 defaut, 0 piste manquante et 0 ecart schema/carte.
 - Des petits composants sont volontairement places sous la carte WeAct, qui est surelevee par ses barrettes femelles. Les coucher si besoin : il reste environ 11 mm.
 - L'anneau de 24 LED peut depasser 1 A en blanc plein : limiter a environ 0,3 A dans le firmware.

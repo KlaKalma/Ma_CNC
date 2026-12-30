@@ -14,7 +14,7 @@ Boîtier de commande tenu en main, posé sur un berceau aimanté : arrêt, écra
 
 | Dossier | Contenu |
 |---|---|
-| `pcb/` | Projet KiCad v1.6 (ouvrir `pendant.kicad_pro`), Gerbers, nomenclature, schéma en PDF, gabarit à l'échelle 1 |
+| `pcb/` | Projet KiCad v1.7 (ouvrir `pendant.kicad_pro`), Gerbers, nomenclature, schéma en PDF, gabarit à l'échelle 1 |
 | `pcb/carte_couleurs.html` | La carte en couleurs, une par fonction, couche par couche (télécharger puis double-clic) |
 | `pcb/LISEZMOI.md` | Connecteurs, brochage STM32, première mise sous tension, limites |
 | `pcb/generateur/` | Scripts Python qui ont produit la carte et le schéma, gardés comme trace (chemins à adapter) |
@@ -51,5 +51,6 @@ Exception : `mat_creux`, buse de 0,2 et couches de 0,1 mm, debout. Sa paroi de 0
 | v1.4 | 168 × 90 mm, pavé numérique, touches F1 à F6, toutes les puces en 16 broches |
 | v1.5 | Projet KiCad complet, boutons et voyants en USART2 + DMA |
 | v1.6 | Pistes de la boucle d'arrêt écartées (0,36 à 2,0 mm), voyants effacés à la mise sous tension, horloges amorties, champs du schéma recopiés dans la carte |
+| v1.7 | Régulateur Mornsun K7805-2000R3 (le RECOM se monte toujours), deux condensateurs de 22 µF contre ses broches |
 
 Les versions d'avant la v1.5 et les anciens boîtiers sont dans l'historique git : ils ont été ajoutés après coup, depuis les copies de travail.

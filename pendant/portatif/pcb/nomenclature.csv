@@ -6,6 +6,8 @@ C5, C6, C7, C8, C9, C10, C11, C12, C14, C17, C19;11;100nF;100nF 50 V ceramique, 
 C13, C16, C18, C20, C21, C22, C23, C24, C25, C26;10;47nF;47nF 50 V ceramique, pas 2,54 mm;;oui (10 sur 10)
 C15;1;1nF;1nF 50 V ceramique, pas 2,54 mm;Filtre courant moteur;oui (1 sur 10)
 C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50;24;22nF;22nF 50 V ceramique, pas 2,54 mm;;en partie (10 sur 24)
+C53;1;22uF 50V;22 uF 50 V ceramique radial, pas 5,08 mm (Murata RDEC71H226MWK1H03B);Entree PS1, contre la broche 1;non
+C54;1;22uF 25V;22 uF 25 V ou 50 V ceramique radial, pas 5,08 mm (meme reference que C53);Sortie PS1, contre la broche 3;non
 D1, D3;2;1N5819;1N5819;;oui (2 sur 10)
 D2;1;P6KE30A;P6KE30A;Ecretage des surtensions du 24 V;non
 FU1;1;PTC 0,75 A 60 V;RXEF075 ou MF-R075;Fusible rearmable;non
@@ -19,7 +21,7 @@ J15, J27;2;XH 2,54 mm, 6 broches;XH 2,54 mm, 6 broches;;non
 J20;1;Bornier 2 x 5,08 mm;Bornier 2 x 5,08 mm;Contact NF du bouton d'arret d'urgence, relie directement a J1;non
 JP1;1;TEST USB;Barrette 1x2 + cavalier;Ferme : tout le 5 V vient de l'USB, pour essais sans 24 V;non
 JP2;1;5V / 3V3;Barrette 1x3 + cavalier;Tension de la molette : 1-2 = 5 V, 2-3 = 3,3 V;non
-PS1;1;R-78B5.0-2.0;RECOM R-78B5.0-2.0;Convertisseur 24 V vers 5 V, 2 A;non
+PS1;1;K7805-2000R3;Mornsun K7805-2000R3 (ou RECOM R-78B5.0-2.0);Convertisseur 24 V vers 5 V, 2 A;non
 R1, R15;2;330R;330R 1/4 W;;oui (2 sur 20)
 R2, R3, R4, R5, R24, R25;6;47R;47R 1/4 W;;oui (6 sur 20)
 R6, R7, R10, R14, R16, R17, R18, R19;8;1k;1k 1/4 W;;oui (8 sur 20)
