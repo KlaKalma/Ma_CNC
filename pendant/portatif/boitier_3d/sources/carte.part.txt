@@ -13,7 +13,13 @@ part "Carte principale" {
   pastilles = extrude(or_plan, 0.05 mm)
   color pastilles "#d9b65a"
   trous_vis = hole(pastilles.end, at: mirrored([[largeur / 2 - 5 mm, hauteur / 2 - 5 mm]], across: both), d: 3.2 mm)
-  sketch res_p0 on yz(-64.07 mm) { r = circle(d: 2.4 mm, center: [-28.2 mm, 3 mm]) + circle(d: 2.4 mm, center: [-25.1 mm, 3 mm]) + circle(d: 2.4 mm, center: [-22.1 mm, 3 mm]) }
+  sketch rev_p0 on xz(-26.17 mm) { r = circle(d: 2.4 mm, center: [-4.5 mm, 3 mm]) }
+  rev0 = extrude(rev_p0, 6.3 mm)
+  color rev0 "#c9a77a"
+  sketch rev_p1 on xz(-26.17 mm) { r = circle(d: 2.4 mm, center: [-8 mm, 3 mm]) }
+  rev1 = extrude(rev_p1, 6.3 mm)
+  color rev1 "#c9a77a"
+  sketch res_p0 on yz(-64.07 mm) { r = circle(d: 2.4 mm, center: [-25.1 mm, 3 mm]) + circle(d: 2.4 mm, center: [-28.2 mm, 3 mm]) + circle(d: 2.4 mm, center: [-22.1 mm, 3 mm]) }
   res0 = extrude(res_p0, 6.3 mm)
   color res0 "#c9a77a"
   sketch res_p1 on yz(-46.87 mm) { r = circle(d: 2.4 mm, center: [19.2 mm, 3 mm]) }
@@ -22,25 +28,31 @@ part "Carte principale" {
   sketch res_p2 on yz(-46.07 mm) { r = circle(d: 2.4 mm, center: [25.4 mm, 3 mm]) + circle(d: 2.4 mm, center: [22.3 mm, 3 mm]) }
   res2 = extrude(res_p2, 6.3 mm)
   color res2 "#c9a77a"
-  sketch res_p3 on yz(-20.23 mm) { r = circle(d: 2.4 mm, center: [25.4 mm, 3 mm]) + circle(d: 2.4 mm, center: [22.3 mm, 3 mm]) }
+  sketch res_p3 on yz(-33.47 mm) { r = circle(d: 2.4 mm, center: [27 mm, 3 mm]) + circle(d: 2.4 mm, center: [20.8 mm, 3 mm]) + circle(d: 2.4 mm, center: [23.9 mm, 3 mm]) }
   res3 = extrude(res_p3, 6.3 mm)
   color res3 "#c9a77a"
-  sketch res_p4 on yz(-18.83 mm) { r = circle(d: 2.4 mm, center: [19.2 mm, 3 mm]) }
+  sketch res_p4 on yz(-20.23 mm) { r = circle(d: 2.4 mm, center: [22.3 mm, 3 mm]) + circle(d: 2.4 mm, center: [25.4 mm, 3 mm]) }
   res4 = extrude(res_p4, 6.3 mm)
   color res4 "#c9a77a"
-  sketch res_p5 on yz(-0.07 mm) { r = circle(d: 2.4 mm, center: [11.3 mm, 3 mm]) }
+  sketch res_p5 on yz(-18.83 mm) { r = circle(d: 2.4 mm, center: [19.2 mm, 3 mm]) }
   res5 = extrude(res_p5, 6.3 mm)
   color res5 "#c9a77a"
-  sketch res_p6 on yz(8.93 mm) { r = circle(d: 2.4 mm, center: [7.5 mm, 3 mm]) + circle(d: 2.4 mm, center: [30.5 mm, 3 mm]) + circle(d: 2.4 mm, center: [4.3 mm, 3 mm]) + circle(d: 2.4 mm, center: [27.3 mm, 3 mm]) }
+  sketch res_p6 on yz(-0.07 mm) { r = circle(d: 2.4 mm, center: [11.3 mm, 3 mm]) }
   res6 = extrude(res_p6, 6.3 mm)
   color res6 "#c9a77a"
-  sketch res_p7 on yz(24.53 mm) { r = circle(d: 2.4 mm, center: [16.1 mm, 3 mm]) + circle(d: 2.4 mm, center: [19.2 mm, 3 mm]) + circle(d: 2.4 mm, center: [13 mm, 3 mm]) + circle(d: 2.4 mm, center: [9.9 mm, 3 mm]) }
+  sketch res_p7 on yz(8.93 mm) { r = circle(d: 2.4 mm, center: [27.3 mm, 3 mm]) + circle(d: 2.4 mm, center: [4.3 mm, 3 mm]) + circle(d: 2.4 mm, center: [7.5 mm, 3 mm]) + circle(d: 2.4 mm, center: [30.5 mm, 3 mm]) }
   res7 = extrude(res_p7, 6.3 mm)
   color res7 "#c9a77a"
-  sketch res_p8 on yz(47.93 mm) { r = circle(d: 2.4 mm, center: [18.4 mm, 3 mm]) }
+  sketch res_p8 on yz(24.53 mm) { r = circle(d: 2.4 mm, center: [16.1 mm, 3 mm]) + circle(d: 2.4 mm, center: [19.2 mm, 3 mm]) + circle(d: 2.4 mm, center: [9.9 mm, 3 mm]) + circle(d: 2.4 mm, center: [13 mm, 3 mm]) }
   res8 = extrude(res_p8, 6.3 mm)
   color res8 "#c9a77a"
-  sketch pattes_plan on xy(1.6 mm) { p = rect(10.8 mm, 0.6 mm, center: [-43.72 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 7.5 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 16.1 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -28.2 mm]) + rect(10.8 mm, 0.6 mm, center: [51.08 mm, 18.4 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 30.5 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 4.3 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 13 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -25.1 mm]) + rect(10.8 mm, 0.6 mm, center: [-15.68 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [-17.08 mm, 25.4 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 27.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-17.08 mm, 22.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -22.1 mm]) + rect(10.8 mm, 0.6 mm, center: [3.08 mm, 11.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-42.92 mm, 25.4 mm]) + rect(10.8 mm, 0.6 mm, center: [-42.92 mm, 22.3 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 9.9 mm]) + rect(10.8 mm, 0.6 mm, center: [-73.88 mm, -19.5 mm]) + rect(10.8 mm, 0.6 mm, center: [-61.42 mm, -15.7 mm]) + rect(10.8 mm, 0.6 mm, center: [-37.42 mm, 10.6 mm]) }
+  sketch res_p9 on yz(47.53 mm) { r = circle(d: 2.4 mm, center: [9.4 mm, 3 mm]) }
+  res9 = extrude(res_p9, 6.3 mm)
+  color res9 "#c9a77a"
+  sketch res_p10 on yz(47.93 mm) { r = circle(d: 2.4 mm, center: [18.4 mm, 3 mm]) }
+  res10 = extrude(res_p10, 6.3 mm)
+  color res10 "#c9a77a"
+  sketch pattes_plan on xy(1.6 mm) { p = rect(10.8 mm, 0.6 mm, center: [50.68 mm, 9.4 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -25.1 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 16.1 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -28.2 mm]) + rect(10.8 mm, 0.6 mm, center: [-17.08 mm, 22.3 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [-42.92 mm, 25.4 mm]) + rect(10.8 mm, 0.6 mm, center: [3.08 mm, 11.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-17.08 mm, 25.4 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 9.9 mm]) + rect(10.8 mm, 0.6 mm, center: [-30.32 mm, 27 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 27.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-60.92 mm, -22.1 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 4.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-30.32 mm, 20.8 mm]) + rect(10.8 mm, 0.6 mm, center: [27.68 mm, 13 mm]) + rect(10.8 mm, 0.6 mm, center: [-15.68 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 7.5 mm]) + rect(10.8 mm, 0.6 mm, center: [51.08 mm, 18.4 mm]) + rect(10.8 mm, 0.6 mm, center: [-30.32 mm, 23.9 mm]) + rect(10.8 mm, 0.6 mm, center: [12.08 mm, 30.5 mm]) + rect(10.8 mm, 0.6 mm, center: [-42.92 mm, 22.3 mm]) + rect(10.8 mm, 0.6 mm, center: [-43.72 mm, 19.2 mm]) + rect(10.8 mm, 0.6 mm, center: [-73.88 mm, -19.5 mm]) + rect(10.8 mm, 0.6 mm, center: [-61.42 mm, -15.7 mm]) + rect(10.8 mm, 0.6 mm, center: [-37.42 mm, 10.6 mm]) + rect(0.6 mm, 10.8 mm, center: [-4.5 mm, 23.02 mm]) + rect(0.6 mm, 10.8 mm, center: [-8 mm, 23.02 mm]) }
   pattes = extrude(pattes_plan, 1.3 mm)
   color pattes "#cfd3d6"
   sketch dio_p0 on yz(-76.48 mm) { r = circle(d: 2.7 mm, center: [-19.5 mm, 3.2 mm]) }
@@ -64,7 +76,7 @@ part "Carte principale" {
   sketch cer_p0 on xz(7.3 mm) { r = circle(d: 3.4 mm, center: [-68.12 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-68.12 mm, 2.4 mm]) }
   cer0 = extrude(cer_p0, 1.8 mm)
   color cer0 "#d98a2b"
-  sketch cer_p1 on xz(0.1 mm) { r = circle(d: 3.4 mm, center: [-3.13 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-3.13 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [23.87 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [23.87 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [50.87 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [50.87 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [-30.13 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-30.13 mm, 2.4 mm]) }
+  sketch cer_p1 on xz(0.1 mm) { r = circle(d: 3.4 mm, center: [-30.13 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-30.13 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [-3.13 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-3.13 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [23.87 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [23.87 mm, 2.4 mm]) + circle(d: 3.4 mm, center: [50.87 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [50.87 mm, 2.4 mm]) }
   cer1 = extrude(cer_p1, 1.8 mm)
   color cer1 "#d98a2b"
   sketch cer_p2 on xz(-9.5 mm) { r = circle(d: 3.4 mm, center: [-5.93 mm, 4 mm]) + rect(2.2 mm, 1.6 mm, center: [-5.93 mm, 2.4 mm]) }
@@ -115,10 +127,10 @@ part "Carte principale" {
   cesd_suite = repeat(cesd, count: 8, by: [2.95 mm, 0, 0])
   color cesd_suite "#d98a2b"
   // Test points: a gold pad with a hole for the probe tip.
-  sketch tp_plan on xy(1.6 mm) { t = circle(d: 2 mm, center: [-54.6 mm, -11.6 mm]) + circle(d: 2 mm, center: [-8.1 mm, -1.5 mm]) + circle(d: 2 mm, center: [-59 mm, -11.6 mm]) + circle(d: 2 mm, center: [-47.5 mm, -3.8 mm]) + circle(d: 2 mm, center: [-43 mm, -3.8 mm]) + circle(d: 2 mm, center: [-47.5 mm, 4.5 mm]) + circle(d: 2 mm, center: [13.6 mm, 10.8 mm]) + circle(d: 2 mm, center: [-63.4 mm, -11.6 mm]) + circle(d: 2 mm, center: [-12.8 mm, -1.5 mm]) + circle(d: 2 mm, center: [5.5 mm, -1.5 mm]) + circle(d: 2 mm, center: [-43 mm, 4.5 mm]) + circle(d: 2 mm, center: [-25 mm, 5 mm]) + circle(d: 2 mm, center: [47.6 mm, 3.8 mm]) + circle(d: 2 mm, center: [72.8 mm, -36 mm]) + circle(d: 2 mm, center: [-20.5 mm, 5 mm]) + circle(d: 2 mm, center: [-38.3 mm, -4.4 mm]) + circle(d: 2 mm, center: [-37.2 mm, -11.2 mm]) + circle(d: 2 mm, center: [40 mm, 24.8 mm]) + circle(d: 2 mm, center: [-29.5 mm, 5 mm]) + circle(d: 2 mm, center: [62.3 mm, 3.8 mm]) + circle(d: 2 mm, center: [48.4 mm, 28 mm]) + circle(d: 2 mm, center: [52.5 mm, 3.8 mm]) + circle(d: 2 mm, center: [-38.3 mm, 0.8 mm]) + circle(d: 2 mm, center: [-22.2 mm, -1.5 mm]) + circle(d: 2 mm, center: [-17.5 mm, -1.5 mm]) + circle(d: 2 mm, center: [67.2 mm, 3.8 mm]) + circle(d: 2 mm, center: [-70.8 mm, -14.4 mm]) + circle(d: 2 mm, center: [57.4 mm, 3.8 mm]) }
+  sketch tp_plan on xy(1.6 mm) { t = circle(d: 2 mm, center: [-63.4 mm, -11.6 mm]) + circle(d: 2 mm, center: [-43 mm, 4.5 mm]) + circle(d: 2 mm, center: [-37.2 mm, -11.2 mm]) + circle(d: 2 mm, center: [-47.5 mm, 4.5 mm]) + circle(d: 2 mm, center: [-12.8 mm, -1.5 mm]) + circle(d: 2 mm, center: [-22.2 mm, -1.5 mm]) + circle(d: 2 mm, center: [-38.3 mm, -4.4 mm]) + circle(d: 2 mm, center: [-29.5 mm, 5 mm]) + circle(d: 2 mm, center: [5.5 mm, -1.5 mm]) + circle(d: 2 mm, center: [-8.1 mm, -1.5 mm]) + circle(d: 2 mm, center: [-70.8 mm, -14.4 mm]) + circle(d: 2 mm, center: [-47.5 mm, -3.8 mm]) + circle(d: 2 mm, center: [-17.5 mm, -1.5 mm]) + circle(d: 2 mm, center: [-59 mm, -11.6 mm]) + circle(d: 2 mm, center: [-20.5 mm, 5 mm]) + circle(d: 2 mm, center: [-25 mm, 5 mm]) + circle(d: 2 mm, center: [-54.6 mm, -11.6 mm]) + circle(d: 2 mm, center: [62.3 mm, 3.8 mm]) + circle(d: 2 mm, center: [57.4 mm, 3.8 mm]) + circle(d: 2 mm, center: [72.8 mm, -36 mm]) + circle(d: 2 mm, center: [67.2 mm, 3.8 mm]) + circle(d: 2 mm, center: [13.6 mm, 10.8 mm]) + circle(d: 2 mm, center: [52.5 mm, 3.8 mm]) + circle(d: 2 mm, center: [48.4 mm, 28 mm]) + circle(d: 2 mm, center: [-38.3 mm, 0.8 mm]) + circle(d: 2 mm, center: [47.6 mm, 3.8 mm]) + circle(d: 2 mm, center: [-43 mm, -3.8 mm]) + circle(d: 2 mm, center: [40 mm, 24.8 mm]) }
   points_test = extrude(tp_plan, 0.05 mm)
   color points_test "#d9b65a"
-  trous_test = hole(points_test.end, at: [[-54.6 mm, -11.6 mm], [-8.1 mm, -1.5 mm], [-59 mm, -11.6 mm], [-47.5 mm, -3.8 mm], [-43 mm, -3.8 mm], [-47.5 mm, 4.5 mm], [13.6 mm, 10.8 mm], [-63.4 mm, -11.6 mm], [-12.8 mm, -1.5 mm], [5.5 mm, -1.5 mm], [-43 mm, 4.5 mm], [-25 mm, 5 mm], [47.6 mm, 3.8 mm], [72.8 mm, -36 mm], [-20.5 mm, 5 mm], [-38.3 mm, -4.4 mm], [-37.2 mm, -11.2 mm], [40 mm, 24.8 mm], [-29.5 mm, 5 mm], [62.3 mm, 3.8 mm], [48.4 mm, 28 mm], [52.5 mm, 3.8 mm], [-38.3 mm, 0.8 mm], [-22.2 mm, -1.5 mm], [-17.5 mm, -1.5 mm], [67.2 mm, 3.8 mm], [-70.8 mm, -14.4 mm], [57.4 mm, 3.8 mm]], d: 1 mm)
+  trous_test = hole(points_test.end, at: [[-63.4 mm, -11.6 mm], [-43 mm, 4.5 mm], [-37.2 mm, -11.2 mm], [-47.5 mm, 4.5 mm], [-12.8 mm, -1.5 mm], [-22.2 mm, -1.5 mm], [-38.3 mm, -4.4 mm], [-29.5 mm, 5 mm], [5.5 mm, -1.5 mm], [-8.1 mm, -1.5 mm], [-70.8 mm, -14.4 mm], [-47.5 mm, -3.8 mm], [-17.5 mm, -1.5 mm], [-59 mm, -11.6 mm], [-20.5 mm, 5 mm], [-25 mm, 5 mm], [-54.6 mm, -11.6 mm], [62.3 mm, 3.8 mm], [57.4 mm, 3.8 mm], [72.8 mm, -36 mm], [67.2 mm, 3.8 mm], [13.6 mm, 10.8 mm], [52.5 mm, 3.8 mm], [48.4 mm, 28 mm], [-38.3 mm, 0.8 mm], [47.6 mm, 3.8 mm], [-43 mm, -3.8 mm], [40 mm, 24.8 mm]], d: 1 mm)
   // White legend beside each connector, as on the real board.
   sketch serigraphie on xy(1.6 mm) {
     l0 = text("CODEUR", height: 1.4 mm, font: bold, at: [65.23 mm, 35.2 mm], align: center)
@@ -168,8 +180,10 @@ part "Carte principale" {
   frame f_arret = place(origin: [-47.86 mm, -39.6 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_cap1 = place(origin: [-48.75 mm, -17 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_cap2 = place(origin: [-77.5 mm, -9.8 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame f_cap3 = place(origin: [39.5 mm, 14 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_cap3 = place(origin: [39.55 mm, 14 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_cap4 = place(origin: [-13 mm, 3.55 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_cap51 = place(origin: [54 mm, 24.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame f_cap52 = place(origin: [0.5 mm, 4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_j_codeur = place(origin: [65.23 mm, 41.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_j_led = place(origin: [-5.91 mm, 41.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame f_j_rond = place(origin: [-40.74 mm, 41.4 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
