@@ -39,12 +39,12 @@ s=head("Test_Masse_D4.2_T2.2","Point de test masse, trou 2,2 mm ou la pointe noi
 s+=txt("reference","REF**",0,-3,"F.SilkS",0.8)+txt("value","GND",0,3,"F.Fab",0.8)+pad(1,0,0,2.2,4.2)+rect("F.CrtYd",-2.4,-2.4,2.4,2.4,0.05)+")\n"
 open("pendant.pretty/Test_Masse_D4.2_T2.2.kicad_mod","w").write(s)
 # ---- projet : classes de nets et regles
-PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","JOG_VCC"]
+PW=["+24V_IN","+24V_F","+24V","+5V"]; MO=["MOT_U","MOT_V","MOT_W"]; HA=["UH","UL","VH","VL","WH","WL"]; RA=["SPI_SCK","SPI_MOSI","LCD1_SCK","LCD1_MOSI","LCD2_SCK","LCD2_MOSI","LED_5V","LED_DIN","LED_3V3","SR_CLK","SR_DOUT","LV_SER","LV_CLK","LV_RCK"]; AR=["AU_A","AU_B"]; AN=["POT_W","POT_ADC","SENSE","SENSE_ADC"]; CO=["ENC_CLK","ENC_DO","ENC_CSN","JOG_A","JOG_B","JOG_A_IN","JOG_B_IN"]; MID=["+5V_MCU","+3V3","+3V3_LCD","VOY1","VOY2","VOY3","VOY4","VOY5","VOY6","VOY_AU","JOG_VCC"]
 def cls(n,w,c,v,d): return {"bus_width":12,"clearance":c,"diff_pair_gap":0.25,"diff_pair_via_gap":0.25,"diff_pair_width":0.2,"line_style":0,"microvia_diameter":0.3,"microvia_drill":0.1,"name":n,"pcb_color":"rgba(0, 0, 0, 0.000)","schematic_color":"rgba(0, 0, 0, 0.000)","track_width":w,"via_diameter":v,"via_drill":d,"wire_width":6}
 pro={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":0.2,"min_via_diameter":0.6,"min_through_hole_diameter":0.3,"min_hole_to_hole":0.25,"min_copper_edge_clearance":0.4,"min_silk_clearance":0.0,"min_text_height":0.7,"min_text_thickness":0.08,"min_resolved_spokes":1}}},
  "meta":{"filename":"pendant.kicad_pro","version":1},
- "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4),cls("Moteur",1.2,0.3,1.2,0.6),cls("Hachage",0.3,0.26,0.8,0.4),cls("Rapide",0.3,0.26,0.8,0.4),cls("Analogique",0.3,0.26,0.8,0.4),cls("Codeurs",0.3,0.26,0.8,0.4)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
- "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]+[{"netclass":k,"pattern":n} for k,l in(("Moteur",MO),("Hachage",HA),("Rapide",RA),("Analogique",AN),("Codeurs",CO)) for n in l]}}
+ "net_settings":{"classes":[cls("Default",0.3,0.22,0.8,0.4),cls("Puissance",1.2,0.25,1.2,0.6),cls("Alim",0.6,0.22,0.9,0.4),cls("Moteur",1.2,0.3,1.2,0.6),cls("Hachage",0.3,0.26,0.8,0.4),cls("Rapide",0.3,0.26,0.8,0.4),cls("Analogique",0.3,0.26,0.8,0.4),cls("Codeurs",0.3,0.26,0.8,0.4),cls("Arret",1.2,0.3,1.2,0.6)],"meta":{"version":3},"net_colors":None,"netclass_assignments":None,
+ "netclass_patterns":[{"netclass":"Puissance","pattern":n} for n in PW]+[{"netclass":"Alim","pattern":n} for n in MID]+[{"netclass":k,"pattern":n} for k,l in(("Moteur",MO),("Hachage",HA),("Rapide",RA),("Analogique",AN),("Codeurs",CO),("Arret",AR)) for n in l]}}
 json.dump(pro,open("pendant.kicad_pro","w"),indent=1)
 if os.path.exists("pendant.kicad_pcb"): os.remove("pendant.kicad_pcb")
 b=pcbnew.NewBoard("pendant.kicad_pcb")
@@ -94,9 +94,10 @@ for i,(x,y) in enumerate(HOLES):
 # 4 couches : signaux / masse / 5 V et 24 V / signaux
 b.SetCopperLayerCount(4); b.SetLayerType(pcbnew.In1_Cu,pcbnew.LT_POWER); b.SetLayerType(pcbnew.In2_Cu,pcbnew.LT_POWER)
 FULL=((0.5,0.5),(W-0.5,0.5),(W-0.5,H-0.5),(0.5,H-0.5))
-P24=((0.5,57.9),(43.9,57.9),(43.9,77.6),(131.2,77.6),(131.2,43.4),(124.4,43.4),(124.4,37.4),(131.2,37.4),(131.2,29.4),(123.2,29.4),(123.2,11.0),(W-0.5,11.0),(W-0.5,H-0.5),(0.5,H-0.5))
-P5=((0.5,0.5),(W-0.5,0.5),(W-0.5,10.4),(122.6,10.4),(122.6,30.0),(130.6,30.0),(130.6,36.8),(123.8,36.8),(123.8,44.0),(130.6,44.0),(130.6,77.0),(44.5,77.0),(44.5,57.3),(0.5,57.3))
-for l,nn,pts,nom in ((pcbnew.F_Cu,"GND",FULL,"MASSE_DESSUS"),(pcbnew.In1_Cu,"GND",FULL,"PLAN_MASSE"),(pcbnew.B_Cu,"GND",FULL,"MASSE_DESSOUS"),(pcbnew.In2_Cu,"+5V",P5,"PLAN_5V"),(pcbnew.In2_Cu,"+24V",P24,"PLAN_24V")):
+P24=((0.5,57.9),(43.9,57.9),(43.9,77.6),(131.2,77.6),(131.2,44.2),(124.4,44.2),(124.4,38.2),(131.2,38.2),(131.2,11.0),(W-0.5,11.0),(W-0.5,H-0.5),(41.5,H-0.5),(41.5,80.0),(31.0,80.0),(31.0,65.8),(0.5,65.8))
+GAU=((0.5,66.4),(30.4,66.4),(30.4,80.6),(40.9,80.6),(40.9,H-0.5),(0.5,H-0.5))   # sous la boucle d'arret : masse, pas de 24 V
+P5=((0.5,0.5),(W-0.5,0.5),(W-0.5,10.4),(130.6,10.4),(130.6,37.6),(123.8,37.6),(123.8,44.8),(130.6,44.8),(130.6,77.0),(44.5,77.0),(44.5,57.3),(0.5,57.3))
+for l,nn,pts,nom in ((pcbnew.F_Cu,"GND",FULL,"MASSE_DESSUS"),(pcbnew.In1_Cu,"GND",FULL,"PLAN_MASSE"),(pcbnew.B_Cu,"GND",FULL,"MASSE_DESSOUS"),(pcbnew.In2_Cu,"+5V",P5,"PLAN_5V"),(pcbnew.In2_Cu,"+24V",P24,"PLAN_24V"),(pcbnew.In2_Cu,"GND",GAU,"MASSE_ARRET")):
     z=pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(net(nn)); o=z.Outline(); o.NewOutline()
     for x,y in pts: o.Append(MM(OX+x),MM(OY+y))
     z.SetLocalClearance(MM(0.32)); z.SetMinThickness(MM(0.25)); z.SetThermalReliefGap(MM(0.3)); z.SetThermalReliefSpokeWidth(MM(0.5)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetZoneName(nom); b.Add(z)
