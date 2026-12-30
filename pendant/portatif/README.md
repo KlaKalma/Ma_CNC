@@ -8,14 +8,17 @@ Boîtier de commande tenu en main, posé sur un berceau aimanté : arrêt, écra
 
 ![Face avant](boitier_3d/face.png)
 
+![Les 4 couches de la carte](pcb/carte_4_couches.png)
+
 ## Contenu
 
 | Dossier | Contenu |
 |---|---|
-| `pcb/` | Projet KiCad v1.5 (ouvrir `pendant.kicad_pro`), Gerbers, nomenclature, schéma en PDF, gabarit à l'échelle 1 |
+| `pcb/` | Projet KiCad v1.6 (ouvrir `pendant.kicad_pro`), Gerbers, nomenclature, schéma en PDF, gabarit à l'échelle 1 |
+| `pcb/carte_couleurs.html` | La carte en couleurs, une par fonction, couche par couche (télécharger puis double-clic) |
 | `pcb/LISEZMOI.md` | Connecteurs, brochage STM32, première mise sous tension, limites |
 | `pcb/generateur/` | Scripts Python qui ont produit la carte et le schéma, gardés comme trace (chemins à adapter) |
-| `boitier_3d/stl/` | Les 14 pièces à imprimer, déjà tournées dans le sens d'impression |
+| `boitier_3d/stl/` | Les 15 pièces à imprimer, déjà tournées dans le sens d'impression |
 | `boitier_3d/pendant_complet.step` | Assemblage complet pour Fusion ou un autre logiciel de CAO |
 | `boitier_3d/sources/` | Sources du modèle 3D (texte) |
 | `ecrans/` | Ce que montrent les deux écrans, page par page |
@@ -24,6 +27,8 @@ Boîtier de commande tenu en main, posé sur un berceau aimanté : arrêt, écra
 
 PETG, buse de 0,4, sans supports d'après le calcul. Couches de 0,12 mm pour `lunette`, `bouton` et `porte_ecran`. Imprimer d'abord `lunette` et `bouton` pour essayer leur clip.
 
+Exception : `mat_creux`, buse de 0,2 et couches de 0,1 mm, debout. Sa paroi de 0,9 mm avant filetage peut casser au serrage ; sa forme reste à revoir.
+
 | Fichier | Pièce |
 |---|---|
 | `facade`, `coque`, `couvercle`, `berceau` | boîtier et berceau |
@@ -31,6 +36,7 @@ PETG, buse de 0,4, sans supports d'après le calcul. Couches de 0,12 mm pour `lu
 | `cadre_40`, `cadre_pave` | cadres de l'écran et du pavé |
 | `support`, `bouton`, `lunette`, `porte_ecran`, `diffuseur` | bouton haptique : support moteur, moyeu, couronne, porte-écran, halo |
 | `bride` | passage du câble USB |
+| `mat_creux` | tube qui tient l'écran rond et laisse passer ses fils |
 
 À mesurer sur les vraies pièces avant d'imprimer : découpe du pavé, épaisseur de l'écran 4 pouces, profondeur des boutons.
 
@@ -44,5 +50,6 @@ PETG, buse de 0,4, sans supports d'après le calcul. Couches de 0,12 mm pour `lu
 | v1.3 | Boucle d'arrêt sur borniers, BP5 et BP6, voyants 24 V par registre de puissance |
 | v1.4 | 168 × 90 mm, pavé numérique, touches F1 à F6, toutes les puces en 16 broches |
 | v1.5 | Projet KiCad complet, boutons et voyants en USART2 + DMA |
+| v1.6 | Pistes de la boucle d'arrêt écartées (0,36 à 2,0 mm), voyants effacés à la mise sous tension, horloges amorties, champs du schéma recopiés dans la carte |
 
 Les versions d'avant la v1.5 et les anciens boîtiers sont dans l'historique git : ils ont été ajoutés après coup, depuis les copies de travail.
