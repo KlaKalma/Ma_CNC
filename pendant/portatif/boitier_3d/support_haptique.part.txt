@@ -1,40 +1,61 @@
 partdown 3
 part "Support du moteur haptique" {
   // why: the motor and its sensor board share the same four screws, so a push on the knob can't change the gap between magnet and chip.
+  // A thin funnel on three legs: 45 degrees everywhere, so it prints on its foot without supports. z = 0 is the face.
   material "PETG"
   color "#3b4045"
-  made by print(walls: 4, infill: 50%)
-  or made by mill, material "6061-T6"
-  param z_moteur = -15 mm in -16..-14 mm "Plan de pose du moteur"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param z_moteur = -18.5 mm in -19..-18 mm "Plan de pose du moteur"
   // why: the stem's foot and its wires pass between magnet and chip. The chip's maker allows 2 mm at most.
   param entrefer = 1.3 mm in 1.2..1.8 mm "Entrefer aimant - puce"
-  let z_led = -9.5 mm
   let ep = 4.5 mm + entrefer + 1.7 mm
-  // why: one ear each side above and one below, clear of the shell posts and of the push buttons.
-  let oreilles = [[-17.5 mm, 37.6 mm], [17.5 mm, 37.6 mm], [15 mm, -36.5 mm]]
+  let zb = z_moteur - ep
+  let oreilles = [[-25.5 mm, 28.5 mm], [25.5 mm, 28.5 mm], [0, -38 mm]]
+  let z_led = -9.2 mm
 
-  sketch plan on xy(z_moteur - ep) { c = (circle(d: 74 mm) + slot(from: [0, 0], to: oreilles[0], width: 9 mm) + slot(from: [0, 0], to: oreilles[1], width: 9 mm) + slot(from: [0, 0], to: oreilles[2], width: 9 mm)) & rect(66.4 mm, 110 mm) }
-  corps = extrude(plan, -10 mm - z_moteur + ep)
-  sketch bord_plan on xy(-10.2 mm) { b = ((circle(d: 74 mm) - circle(d: 66.8 mm)) & rect(66.4 mm, 90 mm)) - circle(d: 9 mm, center: oreilles[2]) }
-  bord = extrude(bord_plan, 4.5 mm)
-  sketch plateau_plan on xy(-10.2 mm) { b = circle(d: 67 mm) & rect(66.4 mm, 90 mm) }
-  plateau = extrude(plateau_plan, z_led + 10.2 mm)
-  // Well that lowers the motor, with room for its wires around it.
-  sketch gorge_plan on xy(z_led) { g = circle(d: 51 mm) }
-  gorge = cut(gorge_plan, depth: z_led - z_moteur)
+  // Funnel, solid at first, and three legs whose undersides rise at 45 degrees.
+  sketch dehors_plan on xz { p = polygon([[0, zb], [21 mm, zb], [34.9 mm, zb + 13.9 mm], [34.9 mm, -5.7 mm], [0, -5.7 mm]], corner: [0.1 mm, 1.5 mm, 4 mm, 0.5 mm, 0.1 mm]) }
+  dehors = revolve(dehors_plan, axis: y)
+  sketch pattes_plan on xy(-10.5 mm) { p = slot(from: [-11.475 mm, 12.825 mm], to: [-25.5 mm, 28.5 mm], width: 10 mm) + slot(from: [11.475 mm, 12.825 mm], to: [25.5 mm, 28.5 mm], width: 10 mm) + slot(from: [0, -17.1 mm], to: [0, -38 mm], width: 10 mm) }
+  pattes = extrude(pattes_plan, -10.5 mm - zb, down: true)
+  sketch biais_plan on xz { p = polygon([[0, zb - 1 mm], [32.2 mm, zb - 1 mm], [32.2 mm, zb], [43.6 mm, zb + 11.4 mm], [43.6 mm, 0], [0, 0]]) }
+  biais = cut(biais_plan, axis: y, outside: true)
+  conges = fillet(edges(pattes.sides, dehors.sides, concave), 2.5 mm)
+
+  // Inside: the motor's seat on a low hub, a rounded groove around it, the funnel's 2.4 mm wall, then a ledge and a rim for the LED ring.
+  sketch dedans_plan on xz { p = polygon([[0, z_moteur], [15 mm, z_moteur], [15.6 mm, zb + 3 mm], [20.6 mm, zb + 3 mm], [31.6 mm, zb + 14 mm], [31.6 mm, z_led], [33.1 mm, z_led], [33.1 mm, 0], [0, 0]], corner: [0.1 mm, 0.5 mm, 2 mm, 2 mm, 1.5 mm, 0.3 mm, 0.1 mm, 0.1 mm, 0.1 mm]) }
+  dedans = cut(dedans_plan, axis: y)
+  // Flat on both sides, where the push buttons and the shell's wall stand close.
+  sketch plats_plan on xy { p = rect(66.4 mm, 100 mm) }
+  plats = cut(plats_plan, outside: true)
+
+  // The face's three screw bosses reach into the rim.
+  sketch passage_plan on xy { b = repeat(circle(d: 10.4 mm), at: oreilles) }
+  passages = cut(passage_plan, depth: 10.5 mm)
+
   // The magnet and the chip meet in this bore.
-  puits = hole(corps.start, at: [0, 0], d: 13.8 mm)
-  sketch degag_plan on corps.start { d = rect(8 mm, 26 mm) + rect(26 mm, 8 mm) }
-  degagement = cut(degag_plan, depth: 2 mm)
-  vis_moteur = hole(corps.start, at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg), d: 2.8 mm)
-  vis_facade = hole(corps.start, at: [[oreilles[0][0], -oreilles[0][1]], [oreilles[1][0], -oreilles[1][1]], [oreilles[2][0], -oreilles[2][1]]], d: 3.4 mm, counterbore_d: 7 mm, counterbore_depth: 3.8 mm)
-  sketch passe_plan on xy(z_led) { p = slot(from: [-4 mm, 22 mm], to: [4 mm, 22 mm], width: 5 mm) + slot(from: [-3 mm, 29.4 mm], to: [3 mm, 29.4 mm], width: 3.4 mm) + rect(6 mm, 7 mm, center: [0, 18.5 mm]) }
-  passe_fils = cut(passe_plan)
+  sketch puits_plan on xy { c = circle(d: 13.8 mm) }
+  puits = cut(puits_plan)
+  sketch degag_plan on xy(zb + 2 mm) { d = rect(8 mm, 26 mm) + rect(26 mm, 8 mm) }
+  degagement = cut(degag_plan, depth: 3 mm)
+  sketch vis_plan on xy { v = repeat(circle(d: 2.8 mm), at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg)) }
+  vis_moteur = cut(vis_plan)
+  // M4 screws from behind, their heads in the legs.
+  sketch oreilles_plan on xy { v = repeat(circle(d: 4.5 mm), at: oreilles) }
+  vis_facade = cut(oreilles_plan)
+  sketch tetes_plan on xy(-14.5 mm) { v = repeat(circle(d: 7.8 mm), at: oreilles) }
+  tetes = cut(tetes_plan, depth: 20 mm)
+  // Window for the motor's and the LED ring's wires.
+  sketch fenetre_plan on xz(-18 mm) { f = rect(11 mm, 6 mm, center: [0, -16.4 mm], corner: 1.5 mm) }
+  fenetre = cut(fenetre_plan, depth: 22 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_moteur = place(origin: [0, 0, z_moteur], z: [0, 0, 1])
   frame f_led = place(origin: [0, 0, z_led], z: [0, 0, 1])
-  frame f_capteur = place(origin: [0, 0, z_moteur - ep], z: [0, 0, 1])
-  frame f_vis = axis(vis_facade, at: vis_facade.counterbore_floor)
-  frame f_vis_moteur = spin(place(origin: [9.5 mm * cos(45 deg), 9.5 mm * sin(45 deg), z_moteur - ep - 1.6 mm], z: [0, 0, -1]), count: 4, about: z)
-  frame print_bed = place(corps.start, at: [0, 0])
+  frame f_capteur = place(origin: [0, 0, zb], z: [0, 0, 1])
+  frame f_vis0 = place(origin: [-25.5 mm, 28.5 mm, -14.5 mm], z: [0, 0, -1])
+  frame f_vis1 = place(origin: [25.5 mm, 28.5 mm, -14.5 mm], z: [0, 0, -1])
+  frame f_vis2 = place(origin: [0, -38 mm, -14.5 mm], z: [0, 0, -1])
+  frame f_vis_moteur = spin(place(origin: [9.5 mm * cos(45 deg), 9.5 mm * sin(45 deg), zb - 1.6 mm], z: [0, 0, -1]), count: 4, about: z)
+  frame print_bed = place(origin: [0, 0, zb], z: [0, 0, -1])
 }

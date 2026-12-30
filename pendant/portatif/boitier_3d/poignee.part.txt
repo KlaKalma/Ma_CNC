@@ -3,11 +3,12 @@ part "Poignée" {
   // why: a separate piece, so that the 246 mm shell still fits a 256 mm printer bed.
   material "PETG"
   color "#3b4045"
-  made by print(walls: 4, infill: 20%)
+  made by print(walls: 4, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
   param saillie = 34 mm in 28..40 mm "Largeur de prise"
   param ep = 38 mm in 32..46 mm "Épaisseur de prise"
+  param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
   param x0 = 123 mm in 123..125 mm "Plan d'appui sur la coque"
 
   // Drawn 14 mm too deep, rounded all round, then cut flat where it meets the shell.
@@ -22,13 +23,8 @@ part "Poignée" {
   sketch stries_plan on xy { s = repeat(rect(2 mm, 2 mm, center: [x0 + saillie, 0]), at: row(from: [-2.33 mm, -46 mm], to: [-0.53 mm, 8 mm], count: 10)) }
   stries = cut(stries_plan)
 
-  // M3 heat-set inserts, screwed from inside the shell.
-  sketch inserts_plan on yz(x0 + 9 mm) { i = repeat(circle(d: 4 mm), at: [[-54 mm, -22 mm], [16 mm, -22 mm], [-54 mm, -42 mm], [16 mm, -42 mm]]) }
-  inserts = cut(inserts_plan, depth: 12 mm)
-  frame i0 = place(origin: [x0, -54 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame i1 = place(origin: [x0, 16 mm, -22 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame i2 = place(origin: [x0, -54 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame i3 = place(origin: [x0, 16 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  // Holes for M4 screws that cut their own thread, screwed from inside the shell, with a lead-in.
+  trous = hole(appui.near([x0, -20 mm, -31 mm]), at: [[x0, -54 mm, -22 mm], [x0, 16 mm, -22 mm], [x0, -54 mm, -42 mm], [x0, 16 mm, -42 mm]], d: d_m4, countersink_d: 4.8 mm, depth: 12 mm)
   frame print_bed = place(origin: [x0, 0, -31 mm], z: [-1, 0, 0])
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

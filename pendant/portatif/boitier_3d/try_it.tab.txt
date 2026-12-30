@@ -1,7 +1,7 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "4.163",
+ "format": "4.161",
  "physics": 8,
  "result": "simulated",
  "about": "Choisir l'axe, faire l'origine, usiner",
@@ -48,62 +48,62 @@
    "berceau": [
     {
      "box": [
-      "32 mm",
-      "64 mm",
-      "137 mm"
+      "10 mm",
+      "20 mm",
+      "140 mm"
      ],
      "at": [
-      "91 mm",
-      "58 mm",
-      "90 mm"
+      "84 mm",
+      "46 mm",
+      "76 mm"
      ]
     },
     {
      "box": [
-      "32 mm",
-      "64 mm",
-      "137 mm"
+      "10 mm",
+      "20 mm",
+      "140 mm"
      ],
      "at": [
-      "-91 mm",
-      "58 mm",
-      "90 mm"
+      "-84 mm",
+      "46 mm",
+      "76 mm"
      ]
     },
     {
      "box": [
-      "246 mm",
-      "157 mm",
-      "12 mm"
+      "212 mm",
+      "152 mm",
+      "6 mm"
      ],
      "at": [
       0,
-      "11 mm",
-      "6 mm"
+      "9.6 mm",
+      "3 mm"
      ]
     },
     {
      "box": [
-      "32 mm",
-      "64 mm",
-      "14 mm"
+      "10 mm",
+      "62 mm",
+      "12 mm"
      ],
      "at": [
-      "91 mm",
+      "84 mm",
       "-34 mm",
-      "18 mm"
+      "16 mm"
      ]
     },
     {
      "box": [
-      "32 mm",
-      "64 mm",
-      "14 mm"
+      "10 mm",
+      "62 mm",
+      "12 mm"
      ],
      "at": [
-      "-91 mm",
+      "-84 mm",
       "-34 mm",
-      "18 mm"
+      "16 mm"
      ]
     }
    ]
@@ -136,6 +136,16 @@
    "friction": "8 N"
   },
   "pendant.annuler": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.arrosage": {
+   "spring": "1.5 N/mm",
+   "damping": "0.02 N·s/mm",
+   "rest": 0
+  },
+  "pendant.palpeur": {
    "spring": "1.5 N/mm",
    "damping": "0.02 N·s/mm",
    "rest": 0
@@ -824,7 +834,7 @@
    "at": [
     0,
     0,
-    "11 mm"
+    "12 mm"
    ],
    "from": [
     0,

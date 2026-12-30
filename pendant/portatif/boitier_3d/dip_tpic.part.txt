@@ -1,10 +1,10 @@
 partdown 3
-part "Commande des voyants ULN2003" {
+part "Commande des voyants TPIC6B595" {
   material "Epoxy" (density: 1900 kg/m3)
   color "#26292c"
   bought
-  designation "ULN2003AN, DIP-16, avec son support"
-  param broches: count = 16 in 16..16 "Broches"
+  designation "TPIC6B595N, DIP-20, avec son support"
+  param broches: count = 20 in 20..20 "Broches"
   let lg = broches / 2 * 2.54 mm
   sketch support_plan on xy { s = rect(lg, 10.2 mm) }
   support = extrude(support_plan, 4 mm)
@@ -14,7 +14,7 @@ part "Commande des voyants ULN2003" {
   sketch pattes_plan on xy(4 mm) { p = repeat(rect(1.2 mm, 0.6 mm), at: row(from: [-lg / 2 + 1.27 mm, 3.7 mm], to: [lg / 2 - 1.27 mm, 3.7 mm], count: broches / 2)) + repeat(rect(1.2 mm, 0.6 mm), at: row(from: [-lg / 2 + 1.27 mm, -3.7 mm], to: [lg / 2 - 1.27 mm, -3.7 mm], count: broches / 2)) + rect(lg - 2 mm, 5 mm) }
   pattes = extrude(pattes_plan, 2 mm)
   color pattes "#cfd3d6"
-  sketch marque_plan on corps.end { t = text("ULN2003AN", height: 1.7 mm, font: bold, at: [0, -0.8 mm], align: center) }
+  sketch marque_plan on corps.end { t = text("TPIC6B595N", height: 1.7 mm, font: bold, at: [0, -0.8 mm], align: center) }
   marque = extrude(marque_plan, 0.04 mm)
   color marque "#d9d9d4"
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -1,11 +1,11 @@
 partdown 3
-part "Gaine des 8 fils" {
+part "Gaine des 7 fils" {
   // The wires' way from the dial to the board's round-screen plug, in the lane between the push buttons and the board.
   // Same origin as the dial: its middle, on the face.
   material "Gaine tressée PET" (density: 900 kg/m3)
   color "#2c5f86"
   bought
   designation "Gaine tressée ou thermorétractable Ø4 mm, 20 cm"
-  gaine = tube(along: [[16.5 mm, 0, -29.7 mm], [22 mm, 0, -29.7 mm], [25 mm, 40 mm, -34 mm], [34 mm, 46.4 mm, -37 mm], [102.5 mm, 46.6 mm, -37 mm], [102.5 mm, 45.6 mm, -45 mm]], d: 4 mm, bend: 4 mm, wall: 0.4 mm)
+  gaine = tube(along: [[16.5 mm, 0, -33.2 mm], [22 mm, 0, -33.2 mm], [25 mm, 38 mm, -36 mm], [34 mm, 44.4 mm, -37 mm], [102.5 mm, 44.6 mm, -37 mm], [102.5 mm, 43.6 mm, -45 mm]], d: 4 mm, bend: 4 mm, wall: 0.4 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

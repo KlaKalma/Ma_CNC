@@ -1,28 +1,26 @@
 partdown 3
-part "Écran rond 1,28 pouce" {
-  // Round board 37.5 with a tongue below: 40.4 mm in all, from the maker's page. The tongue's width and the thicknesses are estimated.
-  // why: its plug is unsoldered. Eight thin wires go straight onto the pads, since no plug passes through the motor.
+part "Écran rond 1,28 pouce, recoupé" {
+  // Sizes from the module's drawing: board Ø38 and 46 mm tall, tongue 23 wide, panel 35.6 with a chin, picture 32.4, 3 mm thick in all.
+  // why: the user offered to cut the corners. The cut runs on an arc just under the glass, so the crown that turns around it can be small.
+  // rough: the small parts on the board's back, and so the exact cut line, are still to be checked on a photo of the back.
   material "FR4" (density: 1850 kg/m3)
   color "#1d3f8f"
-  mass 8 g
+  mass 7 g
   bought
-  designation "Waveshare 1.28inch LCD Module, GC9A01, 240×240"
-  param languette = 20 mm in 17..21 mm "Largeur de la languette"
-  let bas = 40.4 mm - 18.75 mm
-  sketch carte_plan on xy(-1.8 mm) { c = circle(d: 37.5 mm) + rect(languette, bas, center: [0, -bas / 2], corner: [0.1 mm, 0.1 mm, 2 mm, 2 mm]) }
+  designation "Module GC9A01 1,28 pouce 240×240 SPI, 7 broches, coupé au rayon {coupe:mm}"
+  // This one number sets the size of the crown, the halo and the hole in the face. 26.9 mm keeps the seven pins.
+  param coupe = 22 mm in 21.7..26.9 mm "Rayon de coupe de l'écran"
+  sketch carte_plan on xy(-1.4 mm) { c = (circle(d: 38 mm) + rect(23 mm, 27 mm, center: [0, -13.5 mm])) & circle(r: coupe) - repeat(circle(d: 2.6 mm), at: [[-9.7 mm, -20.6 mm], [9.7 mm, -20.6 mm]]) }
   carte = extrude(carte_plan, 1.6 mm, down: true)
-  sketch verre_plan on xy(-1.8 mm) { v = circle(d: 35.6 mm) }
-  verre = extrude(verre_plan, 1.8 mm)
+  sketch verre_plan on xy(-1.4 mm) { v = circle(d: 35.6 mm) + polygon([[-10.6 mm, -14.3 mm], [-6.3 mm, -20.3 mm], [6.3 mm, -20.3 mm], [10.6 mm, -14.3 mm]]) }
+  verre = extrude(verre_plan, 1.4 mm)
   color verre "#0b0d10"
-  // The panel's own ribbon folds over the tongue.
-  sketch nappe_plan on xy(-1.8 mm) { n = rect(12 mm, 3.4 mm, center: [0, -18.6 mm]) }
-  nappe = extrude(nappe_plan, 0.5 mm)
-  color nappe "#b5651d"
-  sketch pads_plan on xy(-3.4 mm) { p = repeat(circle(d: 1.5 mm), at: row(from: [-7 mm, -19.4 mm], to: [7 mm, -19.4 mm], count: 8)) }
-  pastilles = extrude(pads_plan, 0.3 mm, down: true)
-  color pastilles "#d8b04a"
-  sketch puces on xy(-3.4 mm) { a = rect(3 mm, 3 mm, center: [-8 mm, 6 mm]) + rect(4 mm, 1.6 mm, center: [8 mm, 7 mm]) + rect(1.6 mm, 0.9 mm, center: [8 mm, 3 mm]) + rect(1.6 mm, 0.9 mm, center: [-8 mm, 1 mm]) }
+  // Small parts and solder joints: within 2 mm of the back.
+  sketch puces on xy(-3 mm) { a = rect(3 mm, 3 mm, center: [-7 mm, -10 mm]) + repeat(rect(1.6 mm, 0.9 mm), at: row(from: [-5.4 mm, -12.6 mm], to: [5.4 mm, -12.6 mm], count: 5)) + rect(2 mm, 1.3 mm, center: [7.6 mm, -9 mm]) }
   composants = extrude(puces, 1 mm, down: true)
   color composants "#1b1d1f"
+  sketch joints_plan on xy(-3 mm) { j = repeat(circle(d: 1.2 mm), at: row(from: [-6.3 mm, -15 mm], to: [6.3 mm, -15 mm], count: 7)) }
+  soudures = extrude(joints_plan, 0.4 mm, down: true)
+  color soudures "#c9ccd0"
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,61 +1,70 @@
 partdown 3
 part "Berceau" {
-  // why: the user wanted something simpler than a slide. The pendant stands on two feet like a tablet, and magnets hold its back.
-  // Prints standing on its base, without supports.
+  // why: the user wanted something simpler than a slide. The pendant stands on two feet like a tablet on its stand, and magnets hold its back.
+  // A frame, not a block: two open cheeks, a thin leaning panel with pointed windows, one flat base. Prints standing, without supports.
   material "PETG"
   color "#3b4045"
-  made by print(walls: 8, infill: 60%)
-  or made by weld as "Tôle soudée", material "1018 steel"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
 
   param angle = 20 deg in 15..30 deg "Inclinaison"
-  param h_pied = 26 mm in 24..50 mm "Hauteur sous le pendant"
-  param rebord = 6 mm in 5..7 mm "Hauteur du rebord avant"
-  param prof = 66.5 mm in 66..68 mm "Épaisseur du pendant"
+  param h_pied = 16 mm in 14..40 mm "Hauteur sous le pendant"
+  param rebord = 7 mm in 5..9 mm "Hauteur du rebord avant"
+  param prof = 69.5 mm in 69..71 mm "Épaisseur du pendant"
   param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
-  param d_fix = 3.4 mm in 3.2..6.6 mm "Trous de fixation"
+  param d_fix = 4.5 mm in 4.2..6.6 mm "Trous de fixation"
+  param joue = 10 mm in 8..16 mm "Épaisseur des joues"
 
   let s = sin(angle)
   let c = cos(angle)
-  let t_haut = 146 mm
-  let dos = 90 mm
+  let t_haut = 152 mm
   let ni = prof + 1.1 mm
-  let ne = ni + 6.4 mm
+  let ne = ni + 6 mm
   let zt = h_pied + t_haut * c
+  let xj = 84 mm
+  let dos = t_haut * s + 13 mm
+  let fond = 86 mm
 
-  // Side view of a cheek: base, back, leaning rest, foot with its front lip.
-  sketch joue_plan on yz(75 mm) {
-    p = polygon([[rebord * s - ne * c, 0], [dos, 0], [dos, zt], [t_haut * s, zt], [0.2 mm * c - 0.2 mm * s, h_pied - 0.2 mm * s - 0.2 mm * c], [-ni * c - 0.2 mm * s, h_pied + ni * s - 0.2 mm * c], [rebord * s - ni * c, h_pied + rebord * c + ni * s], [rebord * s - ne * c, h_pied + rebord * c + ne * s]])
+  // Side view of a cheek: base, sloping back, leaning rest, foot with its front lip. Every corner that carries is rounded.
+  sketch joue_plan on yz(xj - joue / 2) {
+    dehors = polygon([[rebord * s - ne * c, 0], [fond, 0], [fond, 6 mm], [dos, zt], [t_haut * s, zt], [0.2 mm * c - 0.2 mm * s, h_pied - 0.2 mm * s - 0.2 mm * c], [-ni * c - 0.2 mm * s, h_pied + ni * s - 0.2 mm * c], [rebord * s - ni * c, h_pied + rebord * c + ni * s], [rebord * s - ne * c, h_pied + rebord * c + ne * s]], corner: [2 mm, 2 mm, 4 mm, 5 mm, 1.5 mm, 2.2 mm, 1.5 mm, 1.5 mm, 2 mm])
+    jour = polygon([[26.5 mm, 17 mm], [70 mm, 17 mm], [58 mm, 112 mm], [56.5 mm, 112 mm]], corner: [7 mm, 9 mm, 0.6 mm, 0.6 mm])
+    plein = dehors - jour
   }
-  joue_d = extrude(joue_plan, 32 mm)
-  // why: solid cheeks. With an opening in them, a hard slap on the stop with the pendant docked broke them at the foot.
+  joue_d = extrude(joue_plan, joue)
   joue_g = mirror(joue_d, across: yz)
 
-  // Wide round relief in the inside corners, so that a slap doesn't start a crack there.
-  let gorge = [3 mm * s - 3 mm * c, h_pied + 3 mm * c + 3 mm * s]
-  sketch gorge_d_plan on yz(108 mm) { r = circle(d: 10 mm, center: gorge) }
-  gorge_d = cut(gorge_d_plan, depth: 34 mm)
-  sketch gorge_g_plan on yz(-74 mm) { r = circle(d: 10 mm, center: gorge) }
-  gorge_g = cut(gorge_g_plan, depth: 34 mm)
-
-  // Leaning panel between the cheeks: it carries the magnets.
-  sketch panneau_plan on yz(-80 mm) {
-    p = polygon([[-h_pied * s / c + 0.2 mm / c, 0], [-h_pied * s / c + 8.2 mm / c, 0], [t_haut * s + 8.2 mm * c, zt - 8.2 mm * s], [t_haut * s + 0.2 mm * c, zt - 0.2 mm * s]])
+  // Leaning panel between the cheeks. It carries the magnets, high up, where they have the most leverage.
+  let ep_dos = 6 mm
+  sketch panneau_plan on yz(-xj) {
+    p = polygon([[-h_pied * s / c + 0.2 mm / c, 0], [-h_pied * s / c + (ep_dos + 0.2 mm) / c, 0], [t_haut * s + (ep_dos + 0.2 mm) * c, zt - (ep_dos + 0.2 mm) * s], [t_haut * s + 0.2 mm * c, zt - 0.2 mm * s]], corner: [0.1 mm, 0.1 mm, 1.5 mm, 1.5 mm])
   }
-  panneau = extrude(panneau_plan, 160 mm)
+  panneau = extrude(panneau_plan, 2 * xj)
+  // Beam along the panel's back at the magnets' height, 45 degrees below.
+  sketch poutre_plan on yz(-xj) { p = polygon([[(t_haut - 1 mm) * s + 2 mm, zt - 4 mm], [t_haut * s + 13 mm, zt - 4 mm], [t_haut * s + 13 mm, zt - 9 mm], [(t_haut - 28 mm) * s + 2 mm, zt - 32 mm]], corner: [0.1 mm, 2 mm, 2 mm, 0.1 mm]) }
+  poutre = extrude(poutre_plan, 2 * xj)
 
-  // Ears for six M3 screws into a table, and four more into a wall. The holes can be opened up to M6.
-  sketch oreilles_plan on xy { o = rect(246 mm, 156 mm, center: [0, 12 mm], corner: 8 mm) - rect(160 mm, 180 mm, center: [0, 12 mm]) }
-  oreilles = extrude(oreilles_plan, 12 mm)
-  sketch dos_plan on xz(-dos) { o = rect(246 mm, 104 mm, center: [0, 52 mm], corner: [0.1 mm, 0.1 mm, 12 mm, 12 mm]) - rect(160 mm, 130 mm, center: [0, 52 mm]) }
-  oreilles_dos = extrude(dos_plan, 12 mm)
-  renfort = fillet(edges(oreilles.end, joue_d.end, concave) + edges(oreilles.end, joue_g.joue_d.end, concave), 6 mm)
-  vis_table = hole(oreilles.end, at: mirrored([[115.5 mm, -56 mm], [115.5 mm, 0], [115.5 mm, 56 mm]], across: y), d: d_fix, counterbore_d: 7 mm, counterbore_depth: 1 mm)
-  vis_mur = hole(oreilles_dos.end, at: mirrored([[115.5 mm, 28 mm], [115.5 mm, 92 mm]], across: y), d: d_fix, counterbore_d: 7 mm, counterbore_depth: 1 mm)
+  // Base in one frame, open in the middle, with ears outside the cheeks.
+  sketch base_plan on xy {
+    dehors = rect(2 * xj + 44 mm, fond - rebord * s + ne * c, center: [0, (fond + rebord * s - ne * c) / 2], corner: 12 mm)
+    vide = rect(2 * xj - 36 mm, 38 mm, center: [0, -32 mm], corner: 9 mm) + rect(2 * xj - 36 mm, 54 mm, center: [0, 43 mm], corner: 9 mm)
+    b = dehors - vide
+  }
+  base = extrude(base_plan, 6 mm)
+  bord_base = chamfer(edges(base.end, base.side(dehors.left) + base.side(dehors.right) + base.side(dehors.bottom) + base.side(dehors.top) + base.side(dehors.corner)), 1.5 mm)
 
-  // Eight magnets, high up, where they have the most leverage against a tug on the stop.
-  frame glace = place(origin: [0, 0.2 mm * c, h_pied - 0.2 mm * s], z: [0, -c, s], x: [1, 0, 0])
+  // Broad rounds where the cheeks meet the base.
+  conge_d = fillet(edges(base.end, joue_d.end + joue_d.start, concave), 4 mm)
+  conge_g = fillet(edges(base.end, joue_g.joue_d.end + joue_g.joue_d.start, concave), 4 mm)
+
+  // Pointed windows: their 45 degree tops print without supports.
+  sketch fenetres_plan on xz(-80 mm) { f = repeat(polygon([[-20 mm, 26 mm], [20 mm, 26 mm], [20 mm, 86 mm], [0, 106 mm], [-20 mm, 86 mm]], corner: [6 mm, 6 mm, 5 mm, 4 mm, 5 mm]), at: [[-50 mm, 0], [0, 0], [50 mm, 0]]) }
+  fenetres = cut(fenetres_plan)
+
+  vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 8 mm, counterbore_depth: 2 mm)
+
   aimants = hole(panneau.side(p.edge[3]), at: [[-49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [49.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [49.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [62.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [62.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.1 mm)
   frame f_aimants = axis(aimants, at: aimants.floor)
   frame rail = place(origin: [0, 0, h_pied], z: [0, s, c], x: [1, 0, 0])
-  frame print_bed = place(oreilles.start, at: [0, 0])
+  frame print_bed = place(base.start, at: [0, 0])
 }

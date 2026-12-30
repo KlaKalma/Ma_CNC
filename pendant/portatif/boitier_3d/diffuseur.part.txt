@@ -1,16 +1,24 @@
 partdown 3
 part "Diffuseur" {
-  // why: runs in under the knob's skirt, so chips have no straight way down to the motor.
+  // why: the LED ring is wider than the motor, so it hides under the face and this cone leads its light inwards, to a halo barely wider than the crown.
+  // z = 0 is the face. Prints on its two skirts, face up, without supports.
   material "PETG"
   color "#f3efe4"
-  made by print(walls: 3, infill: 100%)
+  made by print(walls: 3, infill: 100)
   or made by print(process: "SLA"), material "Résine translucide" (density: 1150 kg/m3)
-  sketch dessus_plan on xy(-2.5 mm) { a = circle(d: 63.6 mm) - circle(d: 40 mm) }
-  dessus = extrude(dessus_plan, 1.7 mm)
-  sketch jupe_plan on xy(-5.6 mm) { a = circle(d: 63.6 mm) - circle(d: 60.8 mm) }
-  jupe = extrude(jupe_plan, 3.4 mm)
-  sketch col_plan on xy(-5.6 mm) { a = (circle(d: 70 mm) & rect(67 mm, 80 mm)) - circle(d: 60.8 mm) }
-  collerette = extrude(col_plan, 1.5 mm)
+  use couronne = part("bouton_haptique.part")
+  param halo = 2.5 mm in 1.5..5 mm "Largeur du halo visible"
+  let rh = couronne.d / 2 + halo - 0.25 mm
+  let cone = min(3.45 mm, 32.6 mm - rh)
+  let ri = rh - 5.25 mm
+  sketch profil on xz { p = polygon([[ri, -0.5 mm], [rh, -0.5 mm], [rh + cone, -0.5 mm - cone], [rh + cone, -4.05 mm], [34.6 mm, -4.05 mm], [34.6 mm, -5.6 mm], [32.9 mm, -5.6 mm], [32.9 mm, -7.5 mm], [32.1 mm, -7.5 mm], [32.1 mm, -5.6 mm], [rh + cone - 0.4 mm, -5.6 mm], [rh - 0.7 mm, -2.1 mm], [ri + 2.9 mm, -2.1 mm], [ri + 1.3 mm, -3.7 mm], [ri + 1.3 mm, -7.5 mm], [ri, -7.5 mm]]) }
+  corps = revolve(profil, axis: y)
+  // Flat on both sides, where the push buttons and the shell's wall stand close.
+  sketch plats_plan on xy { p = rect(66.4 mm, 80 mm) }
+  plats = cut(plats_plan, outside: true)
+  // Clear of the face's three screw bosses.
+  sketch passage_plan on xy { b = repeat(circle(d: 10.4 mm), at: [[-25.5 mm, 28.5 mm], [25.5 mm, 28.5 mm], [0, -38 mm]]) }
+  passages = cut(passage_plan)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0, 0, -0.8 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -7.5 mm], z: [0, 0, -1])
 }

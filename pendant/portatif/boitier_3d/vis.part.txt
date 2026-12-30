@@ -1,13 +1,13 @@
 partdown 3
-part "Vis M3 à tête cylindrique" {
-  // why: the user only has M3 socket head screws, so every screw is one, but those of the motor.
+part "Vis à tête cylindrique" {
+  // why: M4 straight into the printed plastic, as the user asked. M3 only for the board, whose holes are 3.2 mm.
   material "A2 stainless" (density: 7900 kg/m3)
   color "#d2d5d8"
   bought
   designation "ISO 4762 M{d:mm} × {longueur:mm}"
-  param d = 3 mm in 2.5..4 mm "Filetage"
-  param longueur = 10 mm in 4..20 mm "Longueur"
-  sketch tete_plan on xy { t = circle(d: d * 1.833) }
+  param d = 4 mm in 3..4 mm "Filetage"
+  param longueur = 12 mm in 4..20 mm "Longueur"
+  sketch tete_plan on xy { t = circle(d: d * 1.5 + 1 mm) }
   tete = extrude(tete_plan, d)
   bord = chamfer(edges(tete.end, tete.sides), d * 0.1)
   empreinte_plan_h = hole(tete.end, at: [0, 0], d: d * 0.9, depth: d * 0.5)

@@ -1,59 +1,68 @@
 partdown 3
 part "Couvercle arrière" {
   // why: carries the circuit board, so the whole back opens with the electronics in view.
+  // A 3.2 mm skin on a grid of ribs, thick only where a screw, a magnet or the board needs it. Prints with its back on the bed, without supports.
   material "PETG"
   color "#dcdad3"
-  made by print(walls: 5, infill: 70%)
+  made by print(walls: 4, infill: 30)
   or made by mill, material "6061-T6"
 
-  param ep = 6.5 mm in 6..7 mm "Épaisseur"
+  param ep = 6.5 mm in 6..7 mm "Épaisseur au bord et aux nervures"
+  param peau = 3.2 mm in 2.4..4 mm "Épaisseur de la peau"
   param largeur = 246 mm in 246..250 mm "Largeur"
   param hauteur = 190 mm in 190..194 mm "Hauteur"
   param carte_x = 0 mm in -1..1 mm "Centre de la carte, X"
   param carte_y = 41.5 mm in 41..42 mm "Centre de la carte, Y"
   param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
-  param entretoise = 5 mm in 4..6 mm "Hauteur sous la carte"
+  param d_m3 = 2.6 mm in 2.4..2.8 mm "Avant-trou des vis M3 de la carte"
+  param entretoise = 3 mm in 3..5 mm "Hauteur sous la carte"
 
   let carte_pts = [[carte_x - 65 mm, carte_y - 40 mm], [carte_x + 65 mm, carte_y - 40 mm], [carte_x - 65 mm, carte_y + 40 mm], [carte_x + 65 mm, carte_y + 40 mm]]
 
-  // Plate, its inner face at z = -60.
-  sketch plan on xy(-60 mm) { contour = rect(largeur, hauteur, corner: 16 mm) }
+  // Plate, its inner face at z = -63.
+  sketch plan on xy(-63 mm) { contour = rect(largeur, hauteur, corner: 16 mm) }
   plaque = extrude(plan, ep, down: true)
   bord = fillet(edges(plaque.end, plaque.sides), 2.5 mm)
 
-  // Lip that centres the cover in the shell and keeps splashes out of the seam.
-  sketch levre_plan on xy(-60.5 mm) {
-    l = rect(239.4 mm, 183.4 mm, corner: 12.7 mm) - rect(235 mm, 179 mm, corner: 10.5 mm) - repeat(rect(18 mm, 18 mm), at: [[-112 mm, 84 mm], [112 mm, 84 mm], [-112 mm, -84 mm], [112 mm, -84 mm]]) - repeat(rect(20 mm, 10 mm), at: [[-114 mm, 28 mm], [114 mm, 28 mm]]) - repeat(rect(10 mm, 20 mm), at: [[-77 mm, 86 mm], [77 mm, 86 mm], [-52 mm, -86 mm], [52 mm, -86 mm]]) - rect(22 mm, 12 mm, center: [92 mm, 89 mm])
+  // Rounded cells between the ribs, with a round at the floor too.
+  sketch alveoles_plan on xy(-63 mm) {
+    champ = rect(largeur - 13 mm, hauteur - 13 mm, corner: 10 mm)
+    nervures = rect(2.6 mm, 200 mm, center: [-93 mm, 0]) + rect(2.6 mm, 200 mm, center: [-46.5 mm, 0]) + rect(2.6 mm, 200 mm, center: [-15.5 mm, 0]) + rect(2.6 mm, 200 mm, center: [15.5 mm, 0]) + rect(2.6 mm, 200 mm, center: [46.5 mm, 0]) + rect(2.6 mm, 200 mm, center: [93 mm, 0]) + rect(250 mm, 2.6 mm, center: [0, -45.3 mm]) + rect(250 mm, 2.6 mm, center: [0, -3.6 mm]) + rect(250 mm, 2.6 mm, center: [0, 60 mm])
+    appuis = rect(28.5 mm, 26.5 mm, center: [-115.75 mm, 86.75 mm]) + rect(15 mm, 20.3 mm, center: [-77 mm, 89.85 mm]) + rect(15 mm, 20.3 mm, center: [77 mm, 89.85 mm]) + rect(28.5 mm, 26.5 mm, center: [115.75 mm, 86.75 mm]) + rect(28.5 mm, 15 mm, center: [-115.75 mm, 28 mm]) + rect(28.5 mm, 15 mm, center: [115.75 mm, 28 mm]) + rect(28.5 mm, 26.5 mm, center: [-115.75 mm, -86.75 mm]) + rect(15 mm, 26.5 mm, center: [-53 mm, -86.75 mm]) + rect(15 mm, 26.5 mm, center: [53 mm, -86.75 mm]) + rect(28.5 mm, 26.5 mm, center: [115.75 mm, -86.75 mm]) + circle(d: 13 mm, center: [-65 mm, 1.5 mm]) + circle(d: 13 mm, center: [-65 mm, 81.5 mm]) + circle(d: 13 mm, center: [65 mm, 1.5 mm]) + circle(d: 13 mm, center: [65 mm, 81.5 mm]) + rect(24 mm, 24 mm, center: [-56 mm, 38 mm]) + rect(24 mm, 24 mm, center: [56 mm, 38 mm]) + rect(16 mm, 30 mm, center: [92 mm, 89 mm])
+    cellules = round(champ - nervures - appuis, 3 mm)
   }
-  levre = extrude(levre_plan, 3.5 mm)
+  alveoles = cut(alveoles_plan, depth: ep - peau)
+  conges = fillet(edges(alveoles.floor, alveoles.walls), 1.5 mm)
+  // Taller ribs behind the push buttons, where a push on the face reaches the back.
+  sketch hautes_plan on xy(-63.5 mm) { n = rect(212 mm, 2.6 mm, center: [0, -45.3 mm]) + rect(2.6 mm, 72 mm, center: [-93 mm, -44.5 mm]) + rect(2.6 mm, 72 mm, center: [-46.5 mm, -44.5 mm]) + rect(2.6 mm, 72 mm, center: [-15.5 mm, -44.5 mm]) + rect(2.6 mm, 72 mm, center: [15.5 mm, -44.5 mm]) + rect(2.6 mm, 72 mm, center: [46.5 mm, -44.5 mm]) + rect(2.6 mm, 72 mm, center: [93 mm, -44.5 mm]) }
+  nervures_hautes = extrude(hautes_plan, 5 mm)
+  adouci = chamfer(edges(nervures_hautes.end, nervures_hautes.sides), 0.6 mm)
 
-  // Low ribs behind the push buttons, where a push on the face reaches the back.
-  sketch nervures_plan on xy(-60.5 mm) {
-    n = rect(210 mm, 3 mm, center: [0, -8 mm]) + rect(210 mm, 3 mm, center: [0, -45 mm]) + rect(210 mm, 3 mm, center: [0, -73 mm]) + repeat(rect(3 mm, 66 mm), at: [[-90 mm, -40.5 mm], [-47 mm, -40.5 mm], [-15.5 mm, -40.5 mm], [15.5 mm, -40.5 mm], [47 mm, -40.5 mm], [90 mm, -40.5 mm]])
-  }
-  nervures = extrude(nervures_plan, 5.5 mm)
+  // Lip in short lengths that centres the cover in the shell and keeps splashes out of the seam.
+  sketch levre_plan on xy(-63.5 mm) { l = rect(13 mm, 2 mm, center: [-36.5 mm, -90.7 mm]) + rect(18 mm, 2 mm, center: [-13 mm, -90.7 mm]) + rect(18 mm, 2 mm, center: [13 mm, -90.7 mm]) + rect(13 mm, 2 mm, center: [36.5 mm, -90.7 mm]) + rect(15 mm, 2 mm, center: [-35.5 mm, 90.7 mm]) + rect(15 mm, 2 mm, center: [35.5 mm, 90.7 mm]) + rect(17 mm, 2 mm, center: [58.5 mm, 90.7 mm]) + rect(17 mm, 2 mm, center: [-58.5 mm, 90.7 mm]) + rect(2 mm, 88 mm, center: [-118.7 mm, -26 mm]) + rect(2 mm, 32 mm, center: [-118.7 mm, 54 mm]) + rect(2 mm, 88 mm, center: [118.7 mm, -26 mm]) + rect(2 mm, 32 mm, center: [118.7 mm, 54 mm]) + rect(35 mm, 2 mm, center: [-81.5 mm, -90.7 mm]) + rect(35 mm, 2 mm, center: [81.5 mm, -90.7 mm]) }
+  levre = extrude(levre_plan, 3.5 mm)
+  entree = chamfer(edges(levre.end, levre.sides), 0.6 mm)
 
   // why: the board is turned half a turn, so that its USB plug comes out under the flat handwheel and not under the tall I/O button.
-  // Four posts under the board, for M3 heat-set inserts.
-  sketch plots_plan on xy(-60.5 mm) { p = repeat(circle(d: 8 mm), at: carte_pts) }
-  plots = extrude(plots_plan, entretoise + 0.5 mm)
-  inserts_carte = hole(plots.end, at: carte_pts, d: 4 mm, depth: 7 mm)
+  // Four cone-shaped posts under the board. Its holes are for M3, so these four screws are M3.
+  sketch plots_plan on xy(-63.5 mm) { p = repeat(circle(d: 11.4 mm), at: carte_pts) }
+  plots = extrude(plots_plan, entretoise + 0.5 mm, draft: 15 deg)
+  trous_carte = hole(plots.end, at: carte_pts, d: d_m3, countersink_d: 3.4 mm, depth: 7.4 mm)
 
   // Tie bridge: a cable tie here takes a tug on the USB cable before the board does. The gland holds the other cable.
-  sketch ponts_plan on xy(-60.5 mm) { p = rect(9 mm, 9 mm, center: [92 mm, 80 mm]) }
+  sketch ponts_plan on xy(-63.5 mm) { p = rect(9 mm, 9 mm, center: [92 mm, 80 mm], corner: 1.5 mm) }
   ponts = extrude(ponts_plan, 6 mm)
-  sketch passage_plan on yz { t = rect(5 mm, 2.2 mm, center: [80 mm, -57.6 mm]) }
-  passages = cut(passage_plan)
+  sketch passage_plan on yz(100 mm) { t = rect(5 mm, 2.2 mm, center: [80 mm, -60.6 mm], corner: 0.6 mm) }
+  passages = cut(passage_plan, depth: 16 mm)
 
-  vis = hole(plaque.end, at: [[-109 mm, -81 mm], [-77 mm, -81 mm], [77 mm, -81 mm], [109 mm, -81 mm], [-109 mm, -28 mm], [109 mm, -28 mm], [-109 mm, 81 mm], [-52 mm, 81 mm], [52 mm, 81 mm], [109 mm, 81 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.2 mm)
+  vis = hole(plaque.end, at: [[-108 mm, -80 mm], [-77 mm, -87.2 mm], [77 mm, -87.2 mm], [108 mm, -80 mm], [-108 mm, -28 mm], [108 mm, -28 mm], [-108 mm, 80 mm], [-53 mm, 81 mm], [53 mm, 81 mm], [108 mm, 80 mm]], d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
   // why: magnets alone hold the back to the cradle, with no slide. The user asked for that. They have no plastic over them, since 5 × 3 mm magnets are weak through a wall.
   aimants = hole(plaque.end, at: [[-49.5 mm, -31.5 mm], [-49.5 mm, -44.5 mm], [-62.5 mm, -31.5 mm], [-62.5 mm, -44.5 mm], [49.5 mm, -31.5 mm], [49.5 mm, -44.5 mm], [62.5 mm, -31.5 mm], [62.5 mm, -44.5 mm]], d: d_aimant, depth: 3.1 mm)
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_carte = place(origin: [carte_x, carte_y, -60 mm + entretoise], z: [0, 0, 1], x: [-1, 0, 0])
-  frame f_vis_carte = axis(inserts_carte, at: plots.end)
+  frame f_carte = place(origin: [carte_x, carte_y, -63 mm + entretoise], z: [0, 0, 1], x: [-1, 0, 0])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
   frame f_aimants = axis(aimants, at: aimants.floor)
-  frame talon = place(origin: [0, -hauteur / 2, -60 mm - ep], z: [0, 1, 0], x: [1, 0, 0])
+  frame talon = place(origin: [0, -hauteur / 2, -63 mm - ep], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(plaque.end, at: [0, 0])
 }

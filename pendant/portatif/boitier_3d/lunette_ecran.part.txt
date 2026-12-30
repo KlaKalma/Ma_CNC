@@ -1,12 +1,27 @@
 partdown 3
-part "Jonc orange" {
-  // why: the one orange accent of the design. Glued into the crown, it also traps the glass, so the glass isn't held by glue alone.
+part "Lunette du verre" {
+  // why: it carries the watch glass and locks into the crown by a sixth of a turn, so the display can be reached again without breaking glue.
+  // z = 0 is where it rests on the crown's lugs. Prints with its front on the bed.
   material "PETG"
-  color "#f26a1b"
-  made by print(walls: 3, infill: 100%)
-  param d = 38.2 mm in 38..38.3 mm "Diamètre"
-  sketch profil on xz { p = polygon([[16.6 mm, 0], [d / 2, 0], [d / 2, 1.15 mm], [17.3 mm, 1.15 mm], [16.6 mm, 0.45 mm]]) }
+  color "#2b2f33"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Résine rigide" (density: 1180 kg/m3)
+  use ecran = part("ecran_rond.part")
+  // The display's cut edge, then 0.35 mm of air.
+  let r_int = ecran.coupe + 0.35 mm
+  param d_verre = 34.3 mm in 34..34.8 mm "Logement du verre de montre Ø34"
+  let r_col = r_int - 2 mm
+  // Ledge 0.9 mm thick under the glass. The display's front stays 0.5 mm below it.
+  sketch profil on xz { p = polygon([[16.4 mm, -2.1 mm], [r_col, -2.1 mm], [r_col, 0], [r_int - 0.2 mm, 0], [r_int - 0.2 mm, 1 mm], [d_verre / 2 + 0.4 mm, 1 mm], [d_verre / 2, 0.6 mm], [d_verre / 2, -1.2 mm], [16.4 mm, -1.2 mm]]) }
   corps = revolve(profil, axis: y)
+  // Three hooks that slide under the crown's lugs. Their slope pulls the bezel down and centres it.
+  sketch crochet_plan on xz { c = polygon([[r_col - 0.4 mm, -2.1 mm], [r_int - 0.85 mm, -2.1 mm], [r_int - 0.85 mm, -2.01 mm], [r_col - 0.4 mm, -0.46 mm]]) }
+  crochet_a = revolve(crochet_plan, axis: y, angle: 45 deg)
+  crochets = spin(crochet_a, count: 3, about: z)
+  // Two blind holes for a pair of tweezers, to turn it.
+  sketch prises_plan on xy(1 mm) { t = repeat(circle(d: 1.8 mm), at: [[(d_verre / 2 + r_int) / 2, 0], [-(d_verre / 2 + r_int) / 2, 0]]) }
+  prises = cut(prises_plan, depth: 1.6 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame f_verre = place(origin: [0, 0, -1.2 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 1 mm], z: [0, 0, 1])
 }

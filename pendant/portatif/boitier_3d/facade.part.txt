@@ -15,67 +15,77 @@ part "Façade" {
   param d12 = 12.2 mm in 12..12.6 mm "Perçage des touches Ø12"
   param volant_d = 43 mm in 42.8..44 mm "Découpe de la molette Ø60"
   param volant_pcd = 50.5 mm in 50..51 mm "Cercle des 3 goujons M3 de la molette"
+  param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
+  use couronne = part("bouton_haptique.part")
+  use diffuseur = part("diffuseur.part")
 
-  // Mirror layout: I/O and stop in the top corners, dial and handwheel at thumb height, the rest on the middle line.
+  // Mirror layout: I/O and stop in the top corners, axis selector and feed knob under them, dial and handwheel at thumb height, the rest on the middle line.
   // why: the user wants nothing tall between the hand and the handwheel, so the stop sits in the far corner, well above it.
-  let hap = [-80 mm, -45 mm]
-  let vol = [80 mm, -45 mm]
+  let hap = [-80 mm, -43 mm]
+  let vol = [80 mm, -43 mm]
   let lcd = [0, 52.2 mm]
-  let stop = [87.5 mm, 63 mm]
-  let io = [-87.5 mm, 61 mm]
+  let stop = [87 mm, 63 mm]
+  let io = [-87 mm, 61 mm]
+  let sel = [-87 mm, 13 mm]
+  let pot = [87 mm, 13 mm]
   let col = [-31 mm, 0, 31 mm]
   let ra = -24 mm
   let rb = -66.5 mm
-  let sel = [col[0], rb]
-  let pot = [col[2], rb]
+  let boutons = [[col[0], ra], [col[1], ra], [col[2], ra], [col[0], rb], [col[1], rb], [col[2], rb]]
   let touches = [[-31.2 mm, 10 mm], [-10.4 mm, 10 mm], [10.4 mm, 10 mm], [31.2 mm, 10 mm]]
-  let vis_pts = [[-109 mm, 81 mm], [-65 mm, 81 mm], [65 mm, 81 mm], [109 mm, 81 mm], [-109 mm, 28 mm], [109 mm, 28 mm], [-109 mm, -81 mm], [-52 mm, -81 mm], [52 mm, -81 mm], [109 mm, -81 mm]]
-  let hap_vis = [[hap[0] - 17.5 mm, hap[1] + 37.6 mm], [hap[0] + 17.5 mm, hap[1] + 37.6 mm], [hap[0] + 15 mm, hap[1] - 36.5 mm]]
-  let lcd_vis = [[-59.9 mm, 34.2 mm], [-59.9 mm, 70.2 mm], [59.9 mm, 34.2 mm], [59.9 mm, 70.2 mm]]
+  let vis_pts = [[-108 mm, 80 mm], [-65 mm, 81 mm], [65 mm, 81 mm], [108 mm, 80 mm], [-108 mm, 28 mm], [108 mm, 28 mm], [-108 mm, -80 mm], [-53 mm, -81 mm], [53 mm, -81 mm], [108 mm, -80 mm]]
+  let hap_vis = [[-105.5 mm, -14.5 mm], [-54.5 mm, -14.5 mm], [-80 mm, -81 mm]]
+  let lcd_vis = [[-60.6 mm, 34.2 mm], [-60.6 mm, 70.2 mm], [60.6 mm, 34.2 mm], [60.6 mm, 70.2 mm]]
 
   // The plate, its front face at z = 0.
   sketch plaque_plan on xy { contour = rect(largeur, hauteur, corner: 10 mm) }
   plaque = extrude(plaque_plan, ep, down: true)
   arete = chamfer(edges(plaque.start, plaque.sides), 0.6 mm)
 
-  // Bosses behind the plate take the inserts, so no screw shows in front.
-  sketch bossages_hap on xy(-ep) { b = repeat(circle(d: 8 mm), at: hap_vis) }
-  bossages_haptique = extrude(bossages_hap, 6 mm, down: true)
-  sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 8 mm), at: lcd_vis) }
-  bossages_ecrans = extrude(bossages_ecr, 4.2 mm, down: true)
-
-  // why: a slap on the stop bent a plain 4 mm plate far too much. So the plate is 7 mm thick wherever nothing sits behind it, with ribs in the lanes.
+  // why: 4 mm thick where a control clamps it, 7 mm everywhere else, with rounded pockets around the controls. It also gives the screws' heads something to sink into.
   sketch doublure_plan on xy(-ep) {
     p = rect(226 mm, 170 mm, corner: 6 mm)
-    unites = repeat(rect(31.6 mm, 42 mm), at: [[col[0], ra], [col[1], ra], [col[2], ra], sel, [col[1], rb], pot]) + repeat(rect(32.6 mm, 42.6 mm), at: [stop, io])
-    haptique = circle(d: 78.4 mm, center: hap)
-    ecran = rect(112.4 mm, 65.6 mm, center: lcd) + slot(from: lcd_vis[0], to: lcd_vis[2], width: 9.4 mm) + slot(from: lcd_vis[1], to: lcd_vis[3], width: 9.4 mm)
+    unites = repeat(rect(31.6 mm, 42 mm, corner: 3 mm), at: boutons) + rect(31.6 mm, 42 mm, center: sel, corner: 3 mm) + repeat(rect(32.6 mm, 42.6 mm, corner: 3 mm), at: [stop, io]) + rect(33 mm, 33 mm, center: pot, corner: 4 mm)
+    milieu = rect(93 mm, 84 mm, center: [0, (ra + rb) / 2], corner: 3 mm)
+    haptique = circle(d: 71 mm, center: hap)
+    ecran = rect(112.4 mm, 65.6 mm, center: lcd, corner: 3 mm) + slot(from: lcd_vis[0], to: lcd_vis[2], width: 10.4 mm) + slot(from: lcd_vis[1], to: lcd_vis[3], width: 10.4 mm)
     petites = repeat(circle(d: 18.4 mm), at: touches)
     ecrous = repeat(circle(d: 10 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg))
-    d = p - unites - haptique - ecran - petites - ecrous
+    d = p - unites - milieu - haptique - ecran - petites - ecrous
   }
-  // It also gives the screws' tall round heads something to sink into.
   doublure = extrude(doublure_plan, 3 mm, down: true)
-  chanfrein = chamfer(edges(doublure.end, doublure.sides), 2 mm)
-  // On both sides of the screen, under the keys, beside the two tall units and under the handwheel.
-  sketch nerv_b_plan on yz(66 mm) { p = polygon([[-1 mm, -ep], [10 mm, -ep - 11 mm], [64 mm, -ep - 11 mm], [75 mm, -ep]]) }
-  nerv_b = extrude(nerv_b_plan, 4.6 mm)
-  sketch nerv_c_plan on yz(-70.6 mm) { p = polygon([[-1 mm, -ep], [10 mm, -ep - 11 mm], [64 mm, -ep - 11 mm], [75 mm, -ep]]) }
-  nerv_c = extrude(nerv_c_plan, 4.6 mm)
-  sketch nerv_d_plan on xz(-0.6 mm) { p = polygon([[-104 mm, -ep], [-93 mm, -ep - 11 mm], [93 mm, -ep - 11 mm], [104 mm, -ep]]) }
-  nerv_d = extrude(nerv_d_plan, 3.2 mm)
-  // Wide, with a long run-out: it carries a slap on the stop to the right-hand edge.
-  sketch nerv_e_plan on xz(-42 mm) { p = polygon([[62 mm, -ep], [73 mm, -ep - 11 mm], [84 mm, -ep - 11 mm], [104 mm, -ep - 3 mm], [104 mm, -ep]]) }
-  nerv_e = extrude(nerv_e_plan, 7.4 mm)
-  sketch nerv_f_plan on xz(-38.6 mm) { p = polygon([[-104 mm, -ep], [-93 mm, -ep - 11 mm], [-73 mm, -ep - 11 mm], [-62 mm, -ep]]) }
-  nerv_f = extrude(nerv_f_plan, 3.8 mm)
-  sketch nerv_h_plan on xz(74.3 mm) { p = polygon([[57 mm, -ep], [68 mm, -ep - 11 mm], [92 mm, -ep - 11 mm], [103 mm, -ep]]) }
-  nerv_h = extrude(nerv_h_plan, 3.4 mm)
+  chanfrein = chamfer(edges(doublure.end, doublure.sides), 1 mm)
+
+  // Tapered ribs with sloping ends: on both sides of the screen, under the keys, under the two tall units and under the handwheel.
+  sketch nerv_b_bas on xy(-ep) { p = rect(5.4 mm, 76 mm, center: [68.3 mm, 37 mm], corner: 0.6 mm) }
+  sketch nerv_b_haut on xy(-ep - 11 mm) { p = rect(2.8 mm, 54 mm, center: [68.3 mm, 37 mm], corner: 0.6 mm) }
+  nerv_b = loft([nerv_b_bas, nerv_b_haut])
+  sketch nerv_c_bas on xy(-ep) { p = rect(5.4 mm, 76 mm, center: [-68.3 mm, 37 mm], corner: 0.6 mm) }
+  sketch nerv_c_haut on xy(-ep - 11 mm) { p = rect(2.8 mm, 54 mm, center: [-68.3 mm, 37 mm], corner: 0.6 mm) }
+  nerv_c = loft([nerv_c_bas, nerv_c_haut])
+  sketch nerv_d_bas on xy(-ep) { p = rect(141.6 mm, 4 mm, center: [0, -1 mm], corner: 0.6 mm) }
+  sketch nerv_d_haut on xy(-ep - 11 mm) { p = rect(119.6 mm, 1.4 mm, center: [0, -1 mm], corner: 0.6 mm) }
+  nerv_d = loft([nerv_d_bas, nerv_d_haut])
+  sketch nerv_e_bas on xy(-ep) { p = rect(42 mm, 6.4 mm, center: [83 mm, 38.3 mm], corner: 0.6 mm) }
+  sketch nerv_e_haut on xy(-ep - 11 mm) { p = rect(20 mm, 3.8 mm, center: [83 mm, 38.3 mm], corner: 0.6 mm) }
+  nerv_e = loft([nerv_e_bas, nerv_e_haut])
+  sketch nerv_f_bas on xy(-ep) { p = rect(42 mm, 4.6 mm, center: [-83 mm, 36.8 mm], corner: 0.6 mm) }
+  sketch nerv_f_haut on xy(-ep - 11 mm) { p = rect(20 mm, 2 mm, center: [-83 mm, 36.8 mm], corner: 0.6 mm) }
+  nerv_f = loft([nerv_f_bas, nerv_f_haut])
+  sketch nerv_h_bas on xy(-ep) { p = rect(45 mm, 4.6 mm, center: [80.5 mm, -76 mm], corner: 0.6 mm) }
+  sketch nerv_h_haut on xy(-ep - 11 mm) { p = rect(23 mm, 2 mm, center: [80.5 mm, -76 mm], corner: 0.6 mm) }
+  nerv_h = loft([nerv_h_bas, nerv_h_haut])
+
+  // Bosses for the M4 screws, with a wide round foot. No screw shows in front.
+  sketch bossages_hap on xy(-ep) { b = repeat(circle(d: 9.6 mm), at: hap_vis) }
+  bossages_haptique = extrude(bossages_hap, 6.5 mm, down: true)
+  sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 9.4 mm), at: lcd_vis) }
+  bossages_ecrans = extrude(bossages_ecr, 5.5 mm, down: true)
 
   // One 22 mm hole for each XB4-type unit, with the notch that stops it turning.
   sketch trous22 on xy {
     un = circle(d: d22) + rect(3.2 mm, 13 mm, center: [0, 6.4 mm])
-    tous = repeat(un, at: [[col[0], ra], [col[1], ra], [col[2], ra], sel, [col[1], rb], pot, stop, io])
+    tous = repeat(un, at: boutons + [sel, pot, stop, io])
   }
   percages22 = cut(trous22)
 
@@ -83,9 +93,11 @@ part "Façade" {
   sketch trous12 on xy { t = repeat(circle(d: d12), at: touches) }
   percages12 = cut(trous12)
 
-  // Opening for the light ring around the haptic knob.
-  sketch hap_plan on xy { trou = circle(d: 64 mm, center: hap) }
-  ouverture_haptique = cut(hap_plan)
+  // why: the opening widens behind the face, so the hidden LED ring lights the cone from the side and only a thin halo shows.
+  let rh = diffuseur.rh + 0.25 mm
+  let hx = hap[0]
+  sketch hap_plan on xz(-hap[1]) { p = polygon([[hx, 1 mm], [hx + rh, 1 mm], [hx + rh, -0.5 mm], [hx + rh + diffuseur.cone + 0.1 mm, -0.6 mm - diffuseur.cone], [hx + rh + diffuseur.cone + 0.1 mm, -ep - 1 mm], [hx, -ep - 1 mm]]) }
+  ouverture_haptique = cut(hap_plan, axis: y, at: hx)
 
   // Handwheel body and its three screws, put in from behind.
   sketch vol_plan on xy { trou = circle(d: volant_d, center: vol) + repeat(circle(d: 3.6 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) }
@@ -96,12 +108,12 @@ part "Façade" {
   fenetres = cut(fen_plan)
   biseaux = chamfer(edges(plaque.start, fenetres.walls), 2 mm)
 
-  // Ten M3 socket head screws into the shell, their heads flush. The user has no other kind.
-  vis = hole(plaque.start, at: vis_pts, d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.2 mm)
+  // Ten M4 socket head screws into the shell's plastic, their heads flush.
+  vis = hole(plaque.start, at: vis_pts, d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
 
-  // Blind holes for M3 heat-set inserts.
-  inserts_haptique = hole(bossages_haptique.end, at: [[hap_vis[0][0], -hap_vis[0][1]], [hap_vis[1][0], -hap_vis[1][1]], [hap_vis[2][0], -hap_vis[2][1]]], d: 4 mm, depth: 7 mm)
-  inserts_ecrans = hole(bossages_ecrans.end, at: [[lcd_vis[0][0], -lcd_vis[0][1]], [lcd_vis[1][0], -lcd_vis[1][1]], [lcd_vis[2][0], -lcd_vis[2][1]], [lcd_vis[3][0], -lcd_vis[3][1]]], d: 4 mm, depth: 5.6 mm)
+  // Blind holes for M4 screws that cut their own thread.
+  trous_haptique = hole(bossages_haptique.end, at: [[-105.5 mm, 14.5 mm], [-54.5 mm, 14.5 mm], [-80 mm, 81 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 9.2 mm)
+  trous_ecrans = hole(bossages_ecrans.end, at: [[lcd_vis[0][0], -lcd_vis[0][1]], [lcd_vis[1][0], -lcd_vis[1][1]], [lcd_vis[2][0], -lcd_vis[2][1]], [lcd_vis[3][0], -lcd_vis[3][1]]], d: d_m4, countersink_d: 4.6 mm, depth: 8.2 mm)
 
   // Engraved names. The functions are a proposal, so each is its own line.
   // Potentiometer scale: eleven marks over its 300 degrees.
@@ -109,15 +121,16 @@ part "Façade" {
     cycle = text("CYCLE", height: 3 mm, font: bold, at: [col[0], -6.8 mm], align: center)
     pause = text("PAUSE", height: 3 mm, font: bold, at: [col[1], -6.8 mm], align: center)
     origine = text("ORIGINE", height: 3 mm, font: bold, at: [col[2], -6.8 mm], align: center)
-    axe = text("AXE", height: 2.8 mm, font: bold, at: [sel[0], -44.8 mm], align: center)
+    arrosage = text("ARROSAGE", height: 2.8 mm, font: bold, at: [col[0], -44.8 mm], align: center)
     annuler = text("ANNULER", height: 2.8 mm, font: bold, at: [col[1], -44.8 mm], align: center)
-    avance = text("AVANCE %", height: 2.8 mm, font: bold, at: [pot[0], -44.8 mm], align: center)
+    palpeur = text("PALPEUR", height: 2.8 mm, font: bold, at: [col[2], -44.8 mm], align: center)
+    axe = text("AXE", height: 2.8 mm, font: bold, at: [sel[0], -9.4 mm], align: center)
+    avance = text("AVANCE %", height: 2.8 mm, font: bold, at: [pot[0], -9.4 mm], align: center)
     x = text("X", height: 2.8 mm, font: bold, at: [sel[0] - 12.6 mm, sel[1] + 11.4 mm], align: center)
     y = text("Y", height: 2.8 mm, font: bold, at: [sel[0], sel[1] + 15.4 mm], align: center)
     z = text("Z", height: 2.8 mm, font: bold, at: [sel[0] + 12.6 mm, sel[1] + 11.4 mm], align: center)
     zero = text("0", height: 2.4 mm, font: bold, at: [pot[0] - 10.6 mm, pot[1] - 17.4 mm], align: center)
     cent = text("100", height: 2.4 mm, font: bold, at: [pot[0] + 11.4 mm, pot[1] - 17.4 mm], align: center)
-    inter = text("INTER", height: 2.8 mm, font: bold, at: [io[0], 31.6 mm], align: center)
     arret = text("ARRÊT D'URGENCE", height: 2.8 mm, font: bold, at: [stop[0], 34 mm], align: center)
     n1 = text("F1", height: 2.4 mm, font: bold, at: [touches[0][0], 18.3 mm], align: center)
     n2 = text("F2", height: 2.4 mm, font: bold, at: [touches[1][0], 18.3 mm], align: center)
@@ -137,7 +150,9 @@ part "Façade" {
   frame f_b1 = place(origin: [col[0], ra, 0], z: [0, 0, 1])
   frame f_b2 = place(origin: [col[1], ra, 0], z: [0, 0, 1])
   frame f_b3 = place(origin: [col[2], ra, 0], z: [0, 0, 1])
-  frame f_b4 = place(origin: [col[1], rb, 0], z: [0, 0, 1])
+  frame f_b4 = place(origin: [col[0], rb, 0], z: [0, 0, 1])
+  frame f_b5 = place(origin: [col[1], rb, 0], z: [0, 0, 1])
+  frame f_b6 = place(origin: [col[2], rb, 0], z: [0, 0, 1])
   frame f_s1 = place(origin: [sel[0], sel[1], 0], z: [0, 0, 1])
   frame f_io = place(origin: [io[0], io[1], 0], z: [0, 0, 1])
   frame f_t1 = place(origin: [touches[0][0], touches[0][1], 0], z: [0, 0, 1])
@@ -145,7 +160,5 @@ part "Façade" {
   frame f_t3 = place(origin: [touches[2][0], touches[2][1], 0], z: [0, 0, 1])
   frame f_t4 = place(origin: [touches[3][0], touches[3][1], 0], z: [0, 0, 1])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
-  frame f_ins_hap = axis(inserts_haptique, at: bossages_haptique.end)
-  frame f_ins_ecr = axis(inserts_ecrans, at: bossages_ecrans.end)
   frame print_bed = place(plaque.start, at: [0, 0])
 }
