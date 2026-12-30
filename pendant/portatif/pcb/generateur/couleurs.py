@@ -66,7 +66,7 @@ for f in b.GetFootprints():
     bb=c.BBox(); x0,y0,x1,y1=[X(v) for v in(bb.GetLeft(),bb.GetTop(),bb.GetRight(),bb.GetBottom())]; d=C.get(r)
     if r[0]=="H": continue
     gs={grp(n) for n in (d["nets"].values() if d else [])}; fort=gs-{"gnd","v5","v33","v24"} or gs-{"gnd"} or gs
-    if r in("U1",): fort=set(G)-{"v24"}
+    if r=="U1": fort=gs-{"gnd"}
     if r in("J1",): fort|={"v24"}
     if r in("J15","J27"): fort|={"v24"}
     if r in("PS1","D3","JP1","U7"): fort=gs-{"gnd"}
