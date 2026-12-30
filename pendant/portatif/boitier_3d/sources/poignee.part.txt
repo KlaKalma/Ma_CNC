@@ -8,7 +8,7 @@ part "Poignée" {
 
   param saillie = 34 mm in 28..40 mm "Largeur de prise"
   param ep = 38 mm in 32..46 mm "Épaisseur de prise"
-  param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
+  param d_m4 = 3.95 mm in 3.5..4 mm "Trou des vis M4, qui taraudent le plastique"
   param x0 = 125 mm in 123..127 mm "Plan d'appui sur la coque"
 
   // Drawn 14 mm too deep, rounded all round, then cut flat where it meets the shell.

@@ -7,25 +7,32 @@ part "Cadre du pavé numérique" {
   made by print(walls: 3, infill: 40)
   param ep_module = 1.6 mm in 1.2..4 mm "Épaisseur de la bride du pavé (à mesurer)"
   let fond = -8.6 mm
-  let oreilles = [[-20 mm, 40.5 mm], [20 mm, 40.5 mm]]
+  let oreilles = [[-20 mm, 40.5 mm], [10 mm, 40.5 mm]]
   sketch plan on xy(fond) {
     cadre = rect(68.36 mm, 69.23 mm, center: [0, 0.715 mm])
     c = round(cadre + slot(from: [oreilles[0][0], 0], to: oreilles[0], width: 9.6 mm) + slot(from: [oreilles[1][0], 0], to: oreilles[1], width: 9.6 mm), 2 mm)
   }
   corps = extrude(plan, -fond - 0.2 mm)
+  pied = chamfer(edges(corps.start, corps.sides), 0.5 mm)
   sketch log_plan on xy(-0.2 mm) { c = rect(65.66 mm, 71.33 mm, center: [0, -1.335 mm]) }
   logement = cut(log_plan, depth: ep_module - 0.1 mm)
   // Tabs, thinner than their slots, with a lead-in.
-  sketch pattes_plan on xy(fond) { t = repeat(rect(10 mm, 10 mm, center: [0, -33 mm]), at: [[-24 mm, 0], [24 mm, 0]]) }
+  sketch pattes_plan on xy(fond) { t = repeat(rect(10 mm, 10 mm, center: [0, -33 mm]), at: [[-20 mm, 0], [18 mm, 0]]) }
   pattes = extrude(pattes_plan, 2.4 mm)
   entree = chamfer(edges(pattes.start + pattes.end, pattes.side(t.bottom)), 0.6 mm)
-  sketch jour_plan on xy { c = rect(55 mm, 54 mm, center: [0, 3 mm], corner: 5 mm) + rect(26 mm, 20 mm, center: [0, -29 mm], corner: 1 mm) }
+  sketch jour_plan on xy { c = rect(55 mm, 54 mm, center: [0, 3 mm], corner: 5 mm) }
   jour = cut(jour_plan)
   biais = chamfer(edges(corps.start, jour.walls), 0.8 mm)
+  // Room for the keypad's connector tail, above a bridge that keeps the lower edge in one piece.
+  sketch queue_plan on xy { c = rect(26 mm, 20 mm, center: [0, -29 mm], corner: 1 mm) }
+  queue = cut(queue_plan, depth: -fond - 2.4 mm)
   // The ears sit on the face's bosses.
   sketch pas_plan on xy(-0.2 mm) { c = rect(65 mm, 14.4 mm, center: [0, 42.8 mm]) }
   pas = cut(pas_plan, depth: 5.3 mm)
-  vis = hole(corps.start, at: [[-20 mm, -40.5 mm], [20 mm, -40.5 mm]], d: 4.5 mm)
+  vis = hole(corps.start, at: [[-20 mm, -40.5 mm], [10 mm, -40.5 mm]], d: 4.5 mm)
+  // why: the screen's own board passes under the keypad's left edge, so this side stays open.
+  sketch degage_plan on xy { d = rect(20 mm, 100 mm, center: [-35.5 mm, 0]) }
+  degagement = cut(degage_plan)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_vis = axis(vis, at: corps.start)
   frame print_bed = place(corps.start, at: [0, 0])

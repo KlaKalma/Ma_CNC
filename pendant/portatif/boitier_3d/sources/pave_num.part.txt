@@ -30,9 +30,9 @@ part "Pavé numérique 4×4" {
     k9 = text("8", height: 5 mm, font: bold, at: [-7 mm, -6.5 mm], align: center)
     k10 = text("9", height: 5 mm, font: bold, at: [7 mm, -6.5 mm], align: center)
     k11 = text("C", height: 5 mm, font: bold, at: [21 mm, -6.5 mm], align: center)
-    k12 = text("*", height: 5 mm, font: bold, at: [-21 mm, -22 mm], align: center)
+    k12 = text(".", height: 7 mm, font: bold, at: [-21 mm, -20.5 mm], align: center)
     k13 = text("0", height: 5 mm, font: bold, at: [-7 mm, -20.5 mm], align: center)
-    k14 = text("#", height: 5 mm, font: bold, at: [7 mm, -20.5 mm], align: center)
+    k14 = text("–", height: 5 mm, font: bold, at: [7 mm, -20.5 mm], align: center)
     k15 = text("D", height: 5 mm, font: bold, at: [21 mm, -20.5 mm], align: center)
   }
   legende = extrude(noms, 0.05 mm)

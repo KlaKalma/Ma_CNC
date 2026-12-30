@@ -11,10 +11,10 @@ part "Couvercle arrière" {
   param peau = 3.2 mm in 2.4..4 mm "Épaisseur de la peau"
   param largeur = 250 mm in 250..254 mm "Largeur"
   param hauteur = 244 mm in 244..248 mm "Hauteur"
-  param carte_x = -20 mm in -21..-19 mm "Centre de la carte, X"
+  param carte_x = 13 mm in 12.5..13.5 mm "Centre de la carte, X"
   param carte_y = 64.5 mm in 64..65 mm "Centre de la carte, Y"
-  param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
-  param d_m3 = 2.6 mm in 2.4..2.8 mm "Avant-trou des vis M3 de la carte"
+  param d_aimant = 4.95 mm in 4.9..5.2 mm "Logement serré des aimants Ø5 × 3"
+  param d_m3 = 2.95 mm in 2.5..3 mm "Trou des vis M3 de la carte, qui taraudent le plastique"
   param entretoise = 3 mm in 3..5 mm "Hauteur sous la carte"
 
   let dx = 79 mm
@@ -24,13 +24,13 @@ part "Couvercle arrière" {
   // Plate, its inner face at z = -63.
   sketch plan on xy(-63 mm) { contour = rect(largeur, hauteur, corner: 16 mm) }
   plaque = extrude(plan, ep, down: true)
-  bord = fillet(edges(plaque.end, plaque.sides), 2.5 mm)
+  bord = chamfer(edges(plaque.end, plaque.sides), 2.5 mm)
 
   // Rounded cells between the ribs, with a round at the floor too.
   sketch alveoles_plan on xy(-63 mm) {
     champ = rect(largeur - 13 mm, hauteur - 13 mm, corner: 10 mm)
     nervures = rect(2.6 mm, 250 mm, center: [-92 mm, 0]) + rect(2.6 mm, 250 mm, center: [-62 mm, 0]) + rect(2.6 mm, 250 mm, center: [-31 mm, 0]) + rect(2.6 mm, 250 mm, center: [0, 0]) + rect(2.6 mm, 250 mm, center: [31 mm, 0]) + rect(2.6 mm, 250 mm, center: [62 mm, 0]) + rect(2.6 mm, 250 mm, center: [92 mm, 0]) + rect(260 mm, 2.6 mm, center: [0, -47.5 mm]) + rect(260 mm, 2.6 mm, center: [0, 22 mm]) + rect(260 mm, 2.6 mm, center: [0, 62.5 mm])
-    appuis = rect(28.5 mm, 24.3 mm, center: [-117.75 mm, 113.85 mm]) + rect(15 mm, 19.3 mm, center: [-60 mm, 116.35 mm]) + rect(15 mm, 19.3 mm, center: [12 mm, 116.35 mm]) + rect(27.5 mm, 24.3 mm, center: [118.25 mm, 113.85 mm]) + rect(25.5 mm, 15 mm, center: [-119.25 mm, 28.5 mm]) + rect(26 mm, 15 mm, center: [119 mm, 41 mm]) + rect(28.5 mm, 25.5 mm, center: [-117.75 mm, -113.25 mm]) + rect(15 mm, 26 mm, center: [-54 mm, -113 mm]) + rect(15 mm, 26 mm, center: [60 mm, -113 mm]) + rect(28.5 mm, 25.5 mm, center: [117.75 mm, -113.25 mm]) + circle(d: 13 mm, center: [-99 mm, 24.5 mm]) + circle(d: 13 mm, center: [-99 mm, 104.5 mm]) + circle(d: 13 mm, center: [59 mm, 24.5 mm]) + circle(d: 13 mm, center: [59 mm, 104.5 mm]) + rect(24 mm, 24 mm, center: [-44 mm, 11 mm]) + rect(24 mm, 24 mm, center: [44 mm, 11 mm]) + rect(16 mm, 36 mm, center: [92 mm, 110 mm])
+    appuis = rect(28.5 mm, 24.3 mm, center: [-117.75 mm, 113.85 mm]) + rect(15 mm, 19.3 mm, center: [-60 mm, 116.35 mm]) + rect(15 mm, 19.3 mm, center: [12 mm, 116.35 mm]) + rect(27.5 mm, 24.3 mm, center: [118.25 mm, 113.85 mm]) + rect(26 mm, 15 mm, center: [-119 mm, 41 mm]) + rect(25.5 mm, 15 mm, center: [119.25 mm, 24 mm]) + rect(28.5 mm, 25.5 mm, center: [-117.75 mm, -113.25 mm]) + rect(15 mm, 26 mm, center: [-54 mm, -113 mm]) + rect(15 mm, 26 mm, center: [60 mm, -113 mm]) + rect(28.5 mm, 25.5 mm, center: [117.75 mm, -113.25 mm]) + circle(d: 13 mm, center: [-66 mm, 24.5 mm]) + circle(d: 13 mm, center: [-66 mm, 104.5 mm]) + circle(d: 13 mm, center: [92 mm, 24.5 mm]) + circle(d: 13 mm, center: [92 mm, 104.5 mm]) + rect(24 mm, 24 mm, center: [-44 mm, 11 mm]) + rect(24 mm, 24 mm, center: [44 mm, 11 mm]) + rect(16 mm, 16 mm, center: [108 mm, 80 mm])
     cellules = round(champ - nervures - appuis, 3 mm)
   }
   alveoles = cut(alveoles_plan, depth: ep - peau)
@@ -41,25 +41,25 @@ part "Couvercle arrière" {
   adouci = chamfer(edges(nervures_hautes.end, nervures_hautes.sides), 0.6 mm)
 
   // Lip in short lengths that centres the cover in the shell and keeps splashes out of the seam.
-  sketch levre_plan on xy(-63.5 mm) { l = rect(31 mm, 2 mm, center: [-81.5 mm, -117.7 mm]) + rect(18 mm, 2 mm, center: [-33 mm, -117.7 mm]) + rect(30 mm, 2 mm, center: [-1 mm, -117.7 mm]) + rect(26 mm, 2 mm, center: [35 mm, -117.7 mm]) + rect(25 mm, 2 mm, center: [84.5 mm, -117.7 mm]) + rect(25 mm, 2 mm, center: [-84.5 mm, 117.7 mm]) + rect(6 mm, 2 mm, center: [-45 mm, 117.7 mm]) + rect(36 mm, 2 mm, center: [-16 mm, 117.7 mm]) + rect(54 mm, 2 mm, center: [49 mm, 117.7 mm]) + rect(2 mm, 108 mm, center: [-120.7 mm, -38 mm]) + rect(2 mm, 51 mm, center: [-120.7 mm, 66.5 mm]) + rect(2 mm, 120 mm, center: [120.7 mm, -32 mm]) + rect(2 mm, 38 mm, center: [120.7 mm, 73 mm]) }
+  sketch levre_plan on xy(-63.5 mm) { l = rect(31 mm, 2 mm, center: [-81.5 mm, -117.7 mm]) + rect(18 mm, 2 mm, center: [-33 mm, -117.7 mm]) + rect(30 mm, 2 mm, center: [-1 mm, -117.7 mm]) + rect(26 mm, 2 mm, center: [35 mm, -117.7 mm]) + rect(25 mm, 2 mm, center: [84.5 mm, -117.7 mm]) + rect(25 mm, 2 mm, center: [-84.5 mm, 117.7 mm]) + rect(6 mm, 2 mm, center: [-45 mm, 117.7 mm]) + rect(36 mm, 2 mm, center: [-16 mm, 117.7 mm]) + rect(54 mm, 2 mm, center: [49 mm, 117.7 mm]) + rect(2 mm, 120 mm, center: [-120.7 mm, -32 mm]) + rect(2 mm, 38 mm, center: [-120.7 mm, 73 mm]) + rect(2 mm, 106 mm, center: [120.7 mm, -41 mm]) + rect(2 mm, 57 mm, center: [120.7 mm, 64 mm]) }
   levre = extrude(levre_plan, 3.5 mm)
   entree = chamfer(edges(levre.end, levre.sides), 0.6 mm)
 
-  // why: the board is turned half a turn, so that its USB plug comes out in the free lane between the stop and the I/O button.
+  // why: the board is turned half a turn, so that its USB plug comes out toward the free lane on the right.
   // Four cone-shaped posts under the board. Its holes are for M3, so these four screws are M3.
   sketch plots_plan on xy(-63.5 mm) { p = repeat(circle(d: 11.4 mm), at: carte_pts) }
   plots = extrude(plots_plan, entretoise + 0.5 mm, draft: 15 deg)
   trous_carte = hole(plots.end, at: carte_pts, d: d_m3, countersink_d: 3.4 mm, depth: 7.4 mm)
 
   // Tie bridge: a cable tie here takes a tug on the USB cable before the board does. The gland holds the other cable.
-  sketch ponts_plan on xy(-63.5 mm) { p = rect(9 mm, 9 mm, center: [92 mm, 106 mm], corner: 1.5 mm) }
+  sketch ponts_plan on xy(-63.5 mm) { p = rect(9 mm, 9 mm, center: [108 mm, 80 mm], corner: 1.5 mm) }
   ponts = extrude(ponts_plan, 6 mm)
-  sketch passage_plan on yz(100 mm) { t = rect(5 mm, 2.2 mm, center: [106 mm, -60.6 mm], corner: 0.6 mm) }
+  sketch passage_plan on yz(116 mm) { t = rect(5 mm, 2.2 mm, center: [80 mm, -60.6 mm], corner: 0.6 mm) }
   passages = cut(passage_plan, depth: 16 mm)
 
-  vis = hole(plaque.end, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-113 mm, -28.5 mm], [112.5 mm, -41 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
+  vis = hole(plaque.end, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-112.5 mm, -41 mm], [113 mm, -24 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: 4.5 mm, counterbore_d: 7.6 mm, counterbore_depth: 4.2 mm)
   // why: magnets alone hold the back to the cradle, with no slide. The user asked for that. They have no plastic over them, since 5 × 3 mm magnets are weak through a wall.
-  aimants = hole(plaque.end, at: [[-37.5 mm, -4.5 mm], [-37.5 mm, -17.5 mm], [-50.5 mm, -4.5 mm], [-50.5 mm, -17.5 mm], [37.5 mm, -4.5 mm], [37.5 mm, -17.5 mm], [50.5 mm, -4.5 mm], [50.5 mm, -17.5 mm]], d: d_aimant, depth: 3.1 mm)
+  aimants = hole(plaque.end, at: [[-37.5 mm, -4.5 mm], [-37.5 mm, -17.5 mm], [-50.5 mm, -4.5 mm], [-50.5 mm, -17.5 mm], [37.5 mm, -4.5 mm], [37.5 mm, -17.5 mm], [50.5 mm, -4.5 mm], [50.5 mm, -17.5 mm]], d: d_aimant, depth: 3.4 mm)
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_carte = place(origin: [carte_x, carte_y, -63 mm + entretoise], z: [0, 0, 1], x: [-1, 0, 0])

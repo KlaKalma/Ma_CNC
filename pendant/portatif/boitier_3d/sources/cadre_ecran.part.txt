@@ -13,6 +13,7 @@ part "Cadre de l'écran 4 pouces" {
     c = round(cadre + slot(from: [oreilles[0][0], 0], to: oreilles[0], width: 9.6 mm) + slot(from: [oreilles[1][0], 0], to: oreilles[1], width: 9.6 mm), 2 mm)
   }
   corps = extrude(plan, -fond - 0.2 mm)
+  pied = chamfer(edges(corps.start, corps.sides), 0.5 mm)
   sketch log_plan on xy(-0.2 mm) { c = rect(108.7 mm, 65.07 mm, center: [0, -1.335 mm]) }
   logement = cut(log_plan, depth: ep_module - 0.1 mm)
   // Tabs, thinner than their slots, with a lead-in.
@@ -26,6 +27,9 @@ part "Cadre de l'écran 4 pouces" {
   sketch pas_plan on xy(-0.2 mm) { c = rect(108.04 mm, 14.4 mm, center: [0, 39.67 mm]) }
   pas = cut(pas_plan, depth: 5.3 mm)
   vis = hole(corps.start, at: [[-32 mm, -37.4 mm], [32 mm, -37.4 mm]], d: 4.5 mm)
+  // why: the keypad's flange passes over this end.
+  sketch degage_plan on xy { d = rect(12 mm, 80 mm, center: [54.4 mm, 0]) }
+  degagement = cut(degage_plan, depth: 2.6 mm)
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame f_vis = axis(vis, at: corps.start)
   frame print_bed = place(corps.start, at: [0, 0])

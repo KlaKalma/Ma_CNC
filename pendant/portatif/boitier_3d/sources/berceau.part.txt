@@ -11,7 +11,7 @@ part "Berceau" {
   param h_pied = 16 mm in 14..40 mm "Hauteur sous le pendant"
   param rebord = 7 mm in 5..9 mm "Hauteur du rebord avant"
   param prof = 69.5 mm in 69..71 mm "Épaisseur du pendant"
-  param d_aimant = 5.1 mm in 5..5.4 mm "Logement des aimants Ø5"
+  param d_aimant = 4.95 mm in 4.9..5.2 mm "Logement serré des aimants Ø5 × 3"
   param d_fix = 4.5 mm in 4.2..6.6 mm "Trous de fixation"
   param joue = 10 mm in 8..16 mm "Épaisseur des joues"
 
@@ -53,6 +53,8 @@ part "Berceau" {
   base = extrude(base_plan, 6 mm)
   bord_base = chamfer(edges(base.end, base.side(dehors.left) + base.side(dehors.right) + base.side(dehors.bottom) + base.side(dehors.top) + base.side(dehors.corner)), 1.5 mm)
 
+  pied_base = chamfer(edges(base.start, base.side(dehors.left) + base.side(dehors.right) + base.side(dehors.bottom) + base.side(dehors.top) + base.side(dehors.corner)), 0.5 mm)
+
   // Broad rounds where the cheeks meet the base.
   conge_d = fillet(edges(base.end, joue_d.end + joue_d.start, concave), 4 mm)
   conge_g = fillet(edges(base.end, joue_g.joue_d.end + joue_g.joue_d.start, concave), 4 mm)
@@ -63,7 +65,11 @@ part "Berceau" {
 
   vis_table = hole(base.end, at: mirrored([[xj + 14 mm, -52 mm], [xj + 14 mm, 10 mm], [xj + 14 mm, 72 mm]], across: y), d: d_fix, counterbore_d: 8 mm, counterbore_depth: 2 mm)
 
-  aimants = hole(panneau.side(p.edge[3]), at: [[-50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.1 mm)
+  aimants = hole(panneau.side(p.edge[3]), at: [[-50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [-37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [-37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [50.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [50.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s], [37.5 mm, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], [37.5 mm, 139.5 mm * s + 0.2 mm * c, h_pied + 139.5 mm * c - 0.2 mm * s]], d: d_aimant, depth: 3.4 mm)
+  // Teardrop tops: these holes lie almost flat while printing.
+  frame f_gouttes = place(origin: [0, 126.5 mm * s + 0.2 mm * c, h_pied + 126.5 mm * c - 0.2 mm * s], z: [0, -c, s], x: [1, 0, 0])
+  sketch gouttes_plan on f_gouttes { g = repeat(polygon([[-1.75 mm, 1.75 mm], [0, 3.5 mm], [1.75 mm, 1.75 mm]]), at: [[-50.5 mm, 0], [-50.5 mm, 13 mm], [-37.5 mm, 0], [-37.5 mm, 13 mm], [37.5 mm, 0], [37.5 mm, 13 mm], [50.5 mm, 0], [50.5 mm, 13 mm]]) }
+  gouttes = cut(gouttes_plan, depth: 3.4 mm)
   frame f_aimants = axis(aimants, at: aimants.floor)
   frame rail = place(origin: [0, 0, h_pied], z: [0, s, c], x: [1, 0, 0])
   frame print_bed = place(base.start, at: [0, 0])

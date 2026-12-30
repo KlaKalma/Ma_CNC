@@ -51,10 +51,10 @@ part "Écran 4 pouces" {
   color menus "#24506e"
   sketch mots on menus.end {
     m0 = text("PAS", height: 2.1 mm, font: bold, at: [-34.8 mm, -24.05 mm], align: center)
-    m1 = text("X = 0", height: 2.1 mm, font: bold, at: [-20.88 mm, -24.05 mm], align: center)
+    m1 = text("ZÉRO", height: 2.1 mm, font: bold, at: [-20.88 mm, -24.05 mm], align: center)
     m2 = text("BROCHE", height: 2.1 mm, font: bold, at: [-6.96 mm, -24.05 mm], align: center)
-    m3 = text("OUTIL", height: 2.1 mm, font: bold, at: [6.96 mm, -24.05 mm], align: center)
-    m4 = text("VUE", height: 2.1 mm, font: bold, at: [20.88 mm, -24.05 mm], align: center)
+    m3 = text("PALPER", height: 2.1 mm, font: bold, at: [6.96 mm, -24.05 mm], align: center)
+    m4 = text("OUTIL", height: 2.1 mm, font: bold, at: [20.88 mm, -24.05 mm], align: center)
     m5 = text("MENU", height: 2.1 mm, font: bold, at: [34.8 mm, -24.05 mm], align: center)
   }
   libelles = extrude(mots, 0.05 mm)

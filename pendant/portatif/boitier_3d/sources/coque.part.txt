@@ -14,10 +14,10 @@ part "Coque" {
   param paroi = 3 mm in 2.4..5 mm "Épaisseur des parois"
   param jeu = 0.3 mm in 0.1..0.6 mm "Jeu autour de la façade"
   param ep_facade = 4 mm in 3..6 mm "Épaisseur de la façade"
-  param d_m4 = 3.5 mm in 3.2..3.9 mm "Avant-trou des vis M4 dans le plastique"
-  param cable_usb_x = 92 mm in 91..93 mm "Position du câble USB"
+  param d_m4 = 3.95 mm in 3.5..4 mm "Trou des vis M4, qui taraudent le plastique"
+  param cable_usb_x = 95 mm in 94..96 mm "Position du câble USB"
 
-  let vis_pts = [[-110 mm, 108.2 mm], [-60 mm, 108.5 mm], [31.2 mm, 108.5 mm], [111 mm, 108.2 mm], [-113 mm, 28.5 mm], [112.5 mm, 41 mm], [-110 mm, -107 mm], [-54 mm, -107.5 mm], [60 mm, -107.5 mm], [110 mm, -107 mm]]
+  let vis_pts = [[-110 mm, 108.2 mm], [-60 mm, 108.5 mm], [47 mm, 108.5 mm], [111 mm, 108.2 mm], [-112.5 mm, 41 mm], [113 mm, 24 mm], [-110 mm, -107 mm], [-54 mm, -107.5 mm], [60 mm, -107.5 mm], [110 mm, -107 mm]]
   let ix = largeur / 2 - paroi
   let iy = hauteur / 2 - paroi
   let z_poteau = -ep_facade - 3.1 mm
@@ -25,7 +25,8 @@ part "Coque" {
   // Outer block, front rim at z = 0.
   sketch dehors on xy(-prof) { contour = rect(largeur, hauteur, corner: 16 mm) }
   bloc = extrude(dehors, prof)
-  arrondi_avant = fillet(edges(bloc.end, bloc.sides), 3.5 mm)
+  biseau_avant = chamfer(edges(bloc.end, bloc.sides), 3 mm)
+  pied = chamfer(edges(bloc.start, bloc.sides), 0.5 mm)
 
   // Recess that takes the face plate flush.
   sketch feuillure_plan on xy { contour = rect(238 mm + 2 * jeu, 232 mm + 2 * jeu, corner: 10 mm + jeu) }
@@ -46,7 +47,7 @@ part "Coque" {
   sketch colonnes_plan on xy(-prof) {
     bord = rect(largeur - 2 mm, hauteur - 2 mm, corner: 15 mm)
     murs = rect(1.6 mm, 241.2 mm, center: [-122.8 mm, 0]) + rect(1.6 mm, 241.2 mm, center: [122.8 mm, 0]) + rect(247.2 mm, 1.6 mm, center: [0, -119.8 mm]) + rect(247.2 mm, 1.6 mm, center: [0, 119.8 mm])
-    poteaux = rect(18.5 mm, 17.6 mm, center: [-114.35 mm, 111.8 mm]) + rect(17.5 mm, 17.6 mm, center: [114.85 mm, 111.8 mm]) + rect(15.5 mm, 10.8 mm, center: [-115.85 mm, 28.5 mm]) + rect(16 mm, 10.8 mm, center: [115.6 mm, 41 mm]) + rect(18.5 mm, 18.8 mm, center: [-114.35 mm, -111.2 mm]) + rect(10.8 mm, 18.6 mm, center: [-54 mm, -111.3 mm]) + rect(10.8 mm, 18.6 mm, center: [60 mm, -111.3 mm]) + rect(18.5 mm, 18.8 mm, center: [114.35 mm, -111.2 mm])
+    poteaux = rect(18.5 mm, 17.6 mm, center: [-114.35 mm, 111.8 mm]) + rect(17.5 mm, 17.6 mm, center: [114.85 mm, 111.8 mm]) + rect(16 mm, 10.8 mm, center: [-115.6 mm, 41 mm]) + rect(15.5 mm, 10.8 mm, center: [115.85 mm, 24 mm]) + rect(18.5 mm, 18.8 mm, center: [-114.35 mm, -111.2 mm]) + rect(10.8 mm, 18.6 mm, center: [-54 mm, -111.3 mm]) + rect(10.8 mm, 18.6 mm, center: [60 mm, -111.3 mm]) + rect(18.5 mm, 18.8 mm, center: [114.35 mm, -111.2 mm])
     tout = round(murs + poteaux, 3 mm) & bord
   }
   colonnes = extrude(colonnes_plan, prof + z_poteau)
@@ -62,22 +63,22 @@ part "Coque" {
   // Two gussets on the top wall for the face, 45 degrees below.
   sketch gousset_g_plan on yz(-65 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
   gousset_g = extrude(gousset_g_plan, 10 mm)
-  sketch gousset_d_plan on yz(26.2 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
+  sketch gousset_d_plan on yz(42 mm) { p = polygon([[iy + 1 mm, z_poteau], [103.3 mm, z_poteau], [103.3 mm, z_poteau - 11 mm], [iy + 1 mm, z_poteau - 27.7 mm]], corner: [0.1 mm, 0.1 mm, 3 mm, 0.1 mm]) }
   gousset_d = extrude(gousset_d_plan, 10 mm)
-  // Shelf under the face, beside the stop: a push there goes straight into the wall.
-  sketch tablette_d_plan on xz(-100 mm) { p = polygon([[ix + 1 mm, z_poteau], [108.4 mm, z_poteau], [108.4 mm, z_poteau - 2.5 mm], [ix + 1 mm, z_poteau - 17.1 mm]]) }
-  tablette_droite = extrude(tablette_d_plan, 50 mm)
+  // Shelf under the face, beside the stop on the left: a push there goes straight into the wall.
+  sketch tablette_plan on xz(-100 mm) { p = polygon([[-ix - 1 mm, z_poteau], [-108.4 mm, z_poteau], [-108.4 mm, z_poteau - 2.5 mm], [-ix - 1 mm, z_poteau - 17.1 mm]]) }
+  tablette_gauche = extrude(tablette_plan, 50 mm)
 
   // Holes for M4 screws that cut their own thread, with a lead-in.
   trous_avant = hole(colonnes.end + gousset_g.top + gousset_d.top, at: vis_pts, d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
-  trous_arriere = hole(colonnes.start + basses.start, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-113 mm, -28.5 mm], [112.5 mm, -41 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
+  trous_arriere = hole(colonnes.start + basses.start, at: [[-110 mm, -108.2 mm], [-60 mm, -114.2 mm], [12 mm, -114.2 mm], [111 mm, -108.2 mm], [-112.5 mm, -41 mm], [113 mm, -24 mm], [-110 mm, 107 mm], [-54 mm, 107.5 mm], [60 mm, 107.5 mm], [110 mm, 107 mm]], d: d_m4, countersink_d: 4.6 mm, depth: 11 mm)
 
   // Thicker wall where the grips bolt on, bevelled all round so that it prints without supports.
-  sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(92 mm, 36 mm, center: [-27 mm, -32 mm], corner: 5 mm) }
+  sketch renfort_g_plan on yz(-ix - 0.5 mm) { p = rect(87 mm, 36 mm, center: [-29.5 mm, -32 mm], corner: 5 mm) }
   renfort_gauche = extrude(renfort_g_plan, 3 mm)
   biais_gauche = chamfer(edges(renfort_gauche.end, renfort_gauche.sides), 2.45 mm)
   renfort_droit = mirror(renfort_gauche + biais_gauche, across: yz)
-  sketch vis_plan on yz(-117 mm) { v = repeat(circle(d: 4.5 mm), at: [[-62 mm, -22 mm], [8 mm, -22 mm], [-62 mm, -42 mm], [8 mm, -42 mm]]) }
+  sketch vis_plan on yz(-117 mm) { v = repeat(circle(d: 4.5 mm) + polygon([[-1.59 mm, 1.59 mm], [0, 3.18 mm], [1.59 mm, 1.59 mm]]), at: [[-62 mm, -22 mm], [8 mm, -22 mm], [-62 mm, -42 mm], [8 mm, -42 mm]]) }
   trous_poignee_g = cut(vis_plan, depth: 10 mm)
   trous_poignee_d = mirror(trous_poignee_g, across: yz)
 
@@ -86,10 +87,10 @@ part "Coque" {
   encoche_usb = cut(encoche_plan, depth: 10 mm)
 
   // Cable gland: the wall is 4.5 mm thick there, enough for its nut, with its usual 10 mm of thread.
-  sketch rond_pe_plan on xz(-iy - 0.5 mm) { r = circle(d: 34 mm, center: [-8 mm, -26 mm]) }
+  sketch rond_pe_plan on xz(-iy - 0.5 mm) { r = circle(d: 34 mm, center: [72 mm, -26 mm]) }
   rond_pe = extrude(rond_pe_plan, 2 mm)
   biais_pe = chamfer(edges(rond_pe.end, rond_pe.sides), 1.45 mm)
-  sketch pe_plan on xz(-113 mm) { t = circle(d: 16.4 mm, center: [-8 mm, -26 mm]) }
+  sketch pe_plan on xz(-113 mm) { t = circle(d: 16.4 mm, center: [72 mm, -26 mm]) + polygon([[66.2 mm, -20.2 mm], [70.3 mm, -16.1 mm], [73.7 mm, -16.1 mm], [77.8 mm, -20.2 mm]]) }
   trou_presse_etoupe = cut(pe_plan, depth: 12 mm)
 
   frame avant = place(origin: [0, 0, 0], z: [0, 0, 1])
@@ -104,5 +105,5 @@ part "Coque" {
   frame vg3 = place(origin: [-119.5 mm, 8 mm, -42 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame vd3 = place(origin: [119.5 mm, 8 mm, -42 mm], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(origin: [0, 0, -prof], z: [0, 0, -1])
-  frame f_presse_etoupe = place(origin: [-8 mm, hauteur / 2, -26 mm], z: [0, 1, 0])
+  frame f_presse_etoupe = place(origin: [72 mm, hauteur / 2, -26 mm], z: [0, 1, 0])
 }

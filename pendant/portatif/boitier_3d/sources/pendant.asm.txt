@@ -178,26 +178,6 @@ assembly "Pendant" {
   joint arret = prismatic(corps_arret.tete, tete_arret.pose, limit: -4..0 mm, same_way: true)
 
   // Wires, as rigid shapes: each terminal's way out, then a bundle to its connector on the board. They prove the room.
-  use cable_armoire = part("cable_armoire.part")
-  joint j_cable_armoire = fixed(facade.avant, cable_armoire.pose, same_way: true)
-  use cable_usb = part("cable_usb.part")
-  joint j_cable_usb = fixed(facade.avant, cable_usb.pose, same_way: true)
-  use fils_arret = part("fils_arret.part")
-  joint j_fils_arret = fixed(facade.avant, fils_arret.pose, same_way: true)
-  use fils_commandes = part("fils_commandes.part")
-  joint j_fils_commandes = fixed(facade.avant, fils_commandes.pose, same_way: true)
-  use fils_ecrans = part("fils_ecrans.part")
-  joint j_fils_ecrans = fixed(facade.avant, fils_ecrans.pose, same_way: true)
-  use fils_haptique = part("fils_haptique.part")
-  joint j_fils_haptique = fixed(facade.avant, fils_haptique.pose, same_way: true)
-  use fils_molette_pot = part("fils_molette_pot.part")
-  joint j_fils_molette_pot = fixed(facade.avant, fils_molette_pot.pose, same_way: true)
-  use fils_pave = part("fils_pave.part")
-  joint j_fils_pave = fixed(facade.avant, fils_pave.pose, same_way: true)
-  use fils_poussoirs = part("fils_poussoirs.part")
-  joint j_fils_poussoirs = fixed(facade.avant, fils_poussoirs.pose, same_way: true)
-  use fils_voyants = part("fils_voyants.part")
-  joint j_fils_voyants = fixed(facade.avant, fils_voyants.pose, same_way: true)
 
   // Screws. M4 cut their own thread in the plastic. M3 only for the board, M2.5 only for the motor.
   use vis_facade = part("vis.part", longueur: 12 mm, copies: 10)
