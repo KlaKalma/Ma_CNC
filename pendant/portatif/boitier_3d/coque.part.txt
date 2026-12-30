@@ -52,12 +52,21 @@ part "Coque" {
   }
   colonnes = extrude(colonnes_plan, prof - ep_facade)
 
+  // why: two shelves under the face plate, close to the stop, so a slap on it goes straight into the shell. 45 degrees below, to print without supports.
+  sketch tablette_h_plan on yz(62 mm) { p = polygon([[iy + 0.5 mm, -ep_facade], [92 mm, -ep_facade], [92 mm, -ep_facade - 2.5 mm], [iy + 0.5 mm, -ep_facade - 14 mm]]) }
+  tablette_haut = extrude(tablette_h_plan, 48 mm)
+  sketch tablette_d_plan on xz(-90 mm) { p = polygon([[ix + 0.5 mm, -ep_facade], [110 mm, -ep_facade], [110 mm, -ep_facade - 2.5 mm], [ix + 0.5 mm, -ep_facade - 16 mm]]) }
+  tablette_droite = extrude(tablette_d_plan, 69 mm)
+
   // why: short posts that stop under the contact blocks. They hold the cover where the cradle's shoe pulls on it.
   sketch courts_plan on xy(-prof) { p = repeat(rect(10 mm, iy + 1 mm - 89 mm, center: [0, -(iy + 1 mm + 89 mm) / 2]), at: [[-38 mm, 0], [38 mm, 0]]) }
   poteaux_courts = extrude(courts_plan, 9 mm)
   // Thicker top wall between the posts, where the cable can be tugged.
   sketch renfort_haut_plan on xz(-iy - 0.5 mm) { p = rect(84 mm, 42 mm, center: [0, -35 mm]) - circle(d: 27 mm, center: [22 mm, -30 mm]) }
   renfort_haut = extrude(renfort_haut_plan, 3 mm)
+  // 4.5 mm where the gland clamps: enough for its nut, with its usual 10 mm of thread.
+  sketch rond_pe_plan on xz(-iy - 0.5 mm) { r = circle(d: 28 mm, center: [22 mm, -30 mm]) }
+  rond_pe = extrude(rond_pe_plan, 2 mm)
 
   // Holes for M3 heat-set inserts, front for the face, back for the cover.
   inserts_avant = hole(colonnes.end, at: vis_pts, d: 4 mm, depth: 8 mm)

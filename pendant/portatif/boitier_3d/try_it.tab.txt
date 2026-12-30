@@ -565,11 +565,11 @@
    ]
   },
   "lettre": {
-   "on": "pendant.ecran_rond",
+   "on": "pendant.verre",
    "at": [
     0,
     "-1 mm",
-    "0.4 mm"
+    "2.2 mm"
    ],
    "shapes": [
     {
@@ -745,7 +745,7 @@
    "at": [
     0,
     0,
-    "15 mm"
+    "5 mm"
    ],
    "from": [
     0,

@@ -7,15 +7,18 @@ part "Bague haptique" {
   or made by turn then drill, material "6061-T6"
   param d = 48.5 mm in 47..56 mm "Diamètre"
   param haut = 9.4 mm in 8.6..9.6 mm "Hauteur au-dessus de la façade"
-  sketch profil on xz { p = polygon([[5.2 mm, 0], [d / 2, 0], [d / 2, haut], [21.4 mm, haut], [21.4 mm, 3.8 mm], [11.5 mm, 3.8 mm], [11.5 mm, 2.6 mm], [5.2 mm, 2.6 mm]]) }
+  // why: the bearing takes a push on the display into the motor, not into the thin stem.
+  param d_roul = 27.05 mm in 26.95..27.2 mm "Logement du roulement 6704"
+  sketch profil on xz { p = polygon([[5.2 mm, 0], [d / 2, 0], [d / 2, haut], [21.4 mm, haut], [21.4 mm, 3.8 mm], [16.2 mm, 3.8 mm], [16.2 mm, 7.6 mm], [d_roul / 2, 7.6 mm], [d_roul / 2, 3.8 mm], [11.5 mm, 3.8 mm], [11.5 mm, 2.2 mm], [5.2 mm, 2.2 mm]]) }
   corps = revolve(profil, axis: y)
   sketch stries_plan on xy(haut) { s = spin(circle(d: 3.4 mm, center: [d / 2 + 0.9 mm, 0]), count: 36) }
   stries = cut(stries_plan)
-  // Four M2.5 screws into the rotor, 2.4 mm of thread.
-  sketch vis_plan on xy(2.6 mm) { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
+  // Four M2.5 screws into the rotor, 2.8 mm of thread, 3 at most.
+  sketch vis_plan on xy(2.2 mm) { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
   vis = cut(vis_plan)
   frame siege = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_roul = place(origin: [0, 0, 3.8 mm], z: [0, 0, 1])
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame f_vis = spin(place(origin: [8 mm, 0, 2.6 mm], z: [0, 0, 1]), count: 4, about: z)
+  frame f_vis = spin(place(origin: [8 mm, 0, 2.2 mm], z: [0, 0, 1]), count: 4, about: z)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
 }

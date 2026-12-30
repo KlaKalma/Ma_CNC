@@ -1,0 +1,13 @@
+partdown 3
+part "Roulement 6704" {
+  material "52100 steel" (density: 7800 kg/m3)
+  color "#b8bdc2"
+  bought
+  designation "Roulement mince 6704-ZZ, 20 × 27 × 4 mm"
+  sketch plan on xy { r = (circle(d: 27 mm) - circle(d: 24.9 mm)) + (circle(d: 22.1 mm) - circle(d: 20 mm)) }
+  bagues = extrude(plan, 4 mm)
+  sketch flasque_plan on xy(0.3 mm) { f = circle(d: 25 mm) - circle(d: 22 mm) }
+  flasque = extrude(flasque_plan, 3.4 mm)
+  color flasque "#8b9196"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -6,13 +6,17 @@ part "Porte-écran fixe" {
   color "#2b2f33"
   made by print(walls: 4, infill: 100%)
   param d = 48.4 mm in 48..54 mm "Diamètre"
+  param d_moyeu = 19.95 mm in 19.8..20 mm "Moyeu du roulement"
   param languette = 20 mm in 17..21 mm "Largeur de la languette"
   sketch bossage_plan on xy { b = circle(d: 9.2 mm) }
   bossage = extrude(bossage_plan, 1.6 mm)
-  sketch moyeu_plan on xy(1.3 mm) { m = circle(d: 20 mm) }
-  moyeu = extrude(moyeu_plan, 5.5 mm)
-  sketch disque_plan on xy(4 mm) { c = circle(d: 41.6 mm) }
-  disque = extrude(disque_plan, 2.8 mm)
+  // This hub turns in nothing: the ring's bearing turns around it, up to the small shoulder.
+  sketch moyeu_plan on xy(0.9 mm) { m = circle(d: d_moyeu) }
+  moyeu = extrude(moyeu_plan, 5.9 mm)
+  sketch epaule_plan on xy(4.4 mm) { m = circle(d: 21.8 mm) }
+  epaule = extrude(epaule_plan, 1 mm)
+  sketch disque_plan on xy(4.8 mm) { c = circle(d: 41.6 mm) }
+  disque = extrude(disque_plan, 2 mm)
   sketch corps_plan on xy(6.6 mm) { c = circle(d: d) }
   corps = extrude(corps_plan, 4 mm)
   // The board and its tongue drop in flush. Below them, a hollow where the thin wires loop.

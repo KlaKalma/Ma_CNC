@@ -3,10 +3,10 @@ part "Couvercle arrière" {
   // why: carries the circuit board, so the whole back opens with the electronics in view.
   material "PETG"
   color "#dcdad3"
-  made by print(walls: 4, infill: 30%)
+  made by print(walls: 5, infill: 70%)
   or made by mill, material "6061-T6"
 
-  param ep = 5 mm in 5..6 mm "Épaisseur"
+  param ep = 6.5 mm in 6..7 mm "Épaisseur"
   param largeur = 252 mm in 252..256 mm "Largeur"
   param hauteur = 212 mm in 212..216 mm "Hauteur"
   param carte_x = -5 mm in -8..0 mm "Centre de la carte, X"
