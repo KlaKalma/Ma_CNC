@@ -36,10 +36,12 @@ Exception : `mat_creux`, buse de 0,2 et couches de 0,1 mm, debout. Sa paroi de 0
 | `cadre_40`, `cadre_pave` | cadres de l'écran et du pavé |
 | `support`, `bouton`, `lunette`, `porte_ecran`, `diffuseur` | bouton haptique : support moteur, moyeu, couronne, porte-écran, halo |
 | `bride` | passage du câble USB |
-| `etiquette_1` à `etiquette_7`, `etiquette_0_vierge` | noms des six boutons et du bouton I/O, clipsés par l'avant |
+| `etiquette_1` à `etiquette_7`, `etiquette_0_vierge` | noms des six boutons et du bouton I/O, tenus par aimants, à poser par l'avant |
 | `mat_creux` | tube qui tient l'écran rond et laisse passer ses fils |
 
-Pour changer un nom : modifier le mot dans `boitier_3d/sources/noms.part.txt`, puis réimprimer seulement cette étiquette. Pour la retirer, un petit tournevis plat dans sa fente. Essayer le clip sur une étiquette avant de toutes les imprimer.
+Pour changer un nom : modifier le mot dans `boitier_3d/sources/noms.part.txt`, puis réimprimer seulement cette étiquette. Pour la retirer, appuyer sur son bout droit : elle bascule et son bout gauche sort.
+
+Aimants des étiquettes : Ø5 × 3 mm, un par place dans la façade (enfoncé par l'arrière) et un par étiquette (enfoncé par l'arrière, avec une goutte de colle). Tous les aimants dans le même sens, sinon l'étiquette est repoussée. Essayer avec une étiquette avant de toutes les imprimer.
 
 À mesurer sur les vraies pièces avant d'imprimer : découpe du pavé, épaisseur de l'écran 4 pouces, profondeur des boutons.
 

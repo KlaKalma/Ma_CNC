@@ -1,34 +1,36 @@
 partdown 3
 part "Étiquette de bouton" {
-  // why: the user wants the button names to be changeable. One shape for every place, so any label fits any button.
+  // why: the user wants to change the button names over time, and asked for a magnet instead of a clip. One shape for every place, so any label fits any button.
   material "PETG"
   color "#4b5157"
   made by print(walls: 3, infill: 100)
   param l = 29.4 mm in 27..29.4 mm "Largeur"
-  param h = 10.4 mm in 10.2..10.5 mm "Hauteur"
-  param e = 1.8 mm in 1.6..1.8 mm "Épaisseur"
-  param accroche = 0.5 mm in 0.3..0.6 mm "Saillie des deux crans"
+  param h = 10.2 mm in 10..10.2 mm "Hauteur"
   param numero: count = 1 in 0..7 "Nom gravé (1 à 6 : boutons, 7 : I/O, 0 : vierge)"
   // why: letters stay 5 mm high for the printer, so a long name is narrowed instead.
   param largeur: ratio = 1 in 0.5..1 "Largeur des lettres"
-  let bas = -h / 2
+  let e = 2.2 mm
+  let dos = 5 mm
 
   sketch plan on xy { c = rect(l, h, corner: 1 mm) }
   plaque = extrude(plan, e, down: true)
   pied = chamfer(edges(plaque.start, plaque.sides), 0.3 mm)
-  // Fixed catch along the upper edge, which goes in first.
-  sketch cran_haut_plan on yz(-5 mm) { t = polygon([[-bas - 0.3 mm, -e / 2 + 0.3 mm + accroche], [-bas, -e / 2 + accroche], [-bas + accroche, -e / 2], [-bas, -e / 2 - accroche], [-bas - 0.3 mm, -e / 2 - accroche]]) }
-  cran_haut = extrude(cran_haut_plan, 10 mm)
-  // why: this slot leaves a thin bar along the lower edge, which bends and lets the lower catch in and out. A small flat screwdriver in it frees the label.
-  sketch fente_plan on xy { f = slot(from: [-11.5 mm, bas + 1.6 mm], to: [11.5 mm, bas + 1.6 mm], width: 0.8 mm) }
-  fente = cut(fente_plan)
-  sketch cran_bas_plan on yz(-2.5 mm) { t = polygon([[bas + 0.3 mm, -e / 2 + 0.3 mm + accroche], [bas, -e / 2 + accroche], [bas - accroche, -e / 2], [bas, -e / 2 - accroche], [bas + 0.3 mm, -e / 2 - accroche]]) }
-  cran_bas = extrude(cran_bas_plan, 5 mm)
+  // why: the back slopes away at the right end. Press there with a finger and the label rocks, so its left end comes out of the face.
+  sketch bascule_plan on xz { t = polygon([[4.6 mm, -e], [l / 2 + 1 mm, -e + 1.1 mm], [l / 2 + 1 mm, -e - 1 mm], [4.6 mm, -e - 1 mm]]) }
+  bascule = cut(bascule_plan, depth: 20 mm, both: true)
+  // Round foot that holds the magnet and centres the label.
+  sketch plot_plan on xy(-1 mm) { c = circle(d: 7.4 mm, center: [0, 1.2 mm]) }
+  plot_aimant = extrude(plot_plan, dos - 1 mm, down: true)
+  bord_plot = chamfer(edges(plot_aimant.end, plot_aimant.sides), 0.4 mm)
+  // why: 5 x 3 magnet, pressed in from behind, sunk 0.4 mm.
+  sketch logement_plan on plot_aimant.end { c = circle(d: 4.95 mm, center: [0, -1.2 mm]) }
+  logement = cut(logement_plan, depth: 3.4 mm)
 
   // The name comes from the list in noms.part, engraved 0.6 mm deep.
-  gravure = cut(import: "noms.part", origin: [0, -20 mm * numero + 2.4 mm, 0.6 mm], scale: [largeur, 1, 1])
+  gravure = cut(import: "noms.part", origin: [0, -20 mm * numero + 2.6 mm, 0.6 mm], scale: [largeur, 1, 1])
   color gravure "#eceae2"
 
   frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_aimant = place(origin: [0, 1.2 mm, -dos + 3.4 mm], z: [0, 0, 1])
   frame print_bed = place(plaque.start, at: [0, 0])
 }

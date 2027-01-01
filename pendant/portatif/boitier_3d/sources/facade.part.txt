@@ -147,19 +147,20 @@ part "Façade" {
   trous_haptique = hole(bossages_haptique.end, at: [[-107 mm, 41 mm], [-56 mm, 41 mm], [-81.5 mm, 107.5 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 9.2 mm)
   trous_ecrans = hole(bossages_ecrans.end, at: [[-32 mm, -107.8 mm], [32 mm, -107.8 mm], [61.5 mm, -107.8 mm], [91.5 mm, -107.8 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 8.2 mm)
 
-  // why: the user wants the button names to be changeable, so each name is a small label that clips into this recess. All seven recesses are alike.
+  // why: the user wants to change the button names over time, and asked for magnets. Each name is a small label that drops into a recess. All seven recesses are alike.
   let etiq = [[-33 mm, 5.8 mm], [0, 5.8 mm], [33 mm, 5.8 mm], [-33 mm, -56.1 mm], [0, -56.1 mm], [33 mm, -56.1 mm], [-92 mm, -23.3 mm]]
+  let aim = [[-33 mm, 7.0 mm], [0 mm, 7.0 mm], [33 mm, 7.0 mm], [-33 mm, -54.9 mm], [0 mm, -54.9 mm], [33 mm, -54.9 mm], [-92 mm, -22.1 mm]]
+  // Bosses behind the face, each joined to the rib beside it.
+  sketch bossages_aimants_plan on xy(-ep + 1 mm) { b = repeat(circle(d: 8.8 mm) + rect(8.8 mm, 5.5 mm, center: [0, 2.75 mm]), at: aim) }
+  bossages_aimants = extrude(bossages_aimants_plan, 6.1 mm, down: true)
   sketch logements_plan on plaque.start { l = repeat(rect(29.8 mm, 10.6 mm, corner: 1.2 mm), at: etiq) }
-  logements = cut(logements_plan, depth: 1.9 mm)
+  logements = cut(logements_plan, depth: 2.3 mm)
   pied_logements = chamfer(edges(plaque.start, logements.walls), 0.3 mm)
-  // Two small grooves in each, for the label's catches, with 45 degree sides so that they print without support.
-  sketch rainures_plan_h on yz(-33 mm) { t = polygon([[5.8 mm + 5 mm, -0.15 mm], [5.8 mm + 5.3 mm, -0.3 mm], [5.8 mm + 5.75 mm, -0.75 mm], [5.8 mm + 5.75 mm, -1.15 mm], [5.8 mm + 5.3 mm, -1.6 mm], [5.8 mm + 5 mm, -1.6 mm]]) }
-  rainure_haut = cut(rainures_plan_h, depth: 11 mm, both: true)
-  sketch rainures_plan_b on yz(-33 mm) { t = polygon([[5.8 mm - 5 mm, -0.15 mm], [5.8 mm - 5.3 mm, -0.3 mm], [5.8 mm - 5.75 mm, -0.75 mm], [5.8 mm - 5.75 mm, -1.15 mm], [5.8 mm - 5.3 mm, -1.6 mm], [5.8 mm - 5 mm, -1.6 mm]]) }
-  rainure_bas = cut(rainures_plan_b, depth: 6 mm, both: true)
-  let places = [[-33 mm, 5.8 mm, 0], [0 mm, 5.8 mm, 0], [33 mm, 5.8 mm, 0], [-33 mm, -56.1 mm, 0], [0 mm, -56.1 mm, 0], [33 mm, -56.1 mm, 0], [-92 mm, -23.3 mm, 0]]
-  rainures_haut = repeat(rainure_haut, at: places)
-  rainures_bas = repeat(rainure_bas, at: places)
+  sketch puits_plan on plaque.start { p = repeat(circle(d: 8 mm), at: aim) }
+  puits_etiquettes = cut(puits_plan, depth: 5.1 mm)
+  // why: 5 x 3 magnets, pressed in from behind. The 0.6 mm skin in front stops them, so the pull can't draw them out.
+  sketch aimants_plan on xy(-ep - 1.7 mm) { a = repeat(circle(d: 4.95 mm), at: aim) }
+  logements_aimants = cut(aimants_plan, depth: 20 mm)
 
   // Engraved names. Those of the six buttons and of the I/O button are on separate labels. Each thin guide points at the centre of its key, so it meets the round key square, and leads to its label on the screen.
   // Potentiometer scale: eleven marks over its 300 degrees.
@@ -211,6 +212,13 @@ part "Façade" {
   frame f_e5 = place(origin: [0 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
   frame f_e6 = place(origin: [33 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
   frame f_e7 = place(origin: [-92 mm, -23.3 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_ae1 = place(origin: [-33 mm, 7.0 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae2 = place(origin: [0 mm, 7.0 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae3 = place(origin: [33 mm, 7.0 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae4 = place(origin: [-33 mm, -54.9 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae5 = place(origin: [0 mm, -54.9 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae6 = place(origin: [33 mm, -54.9 mm, -ep - 1.7 mm], z: [0, 0, 1])
+  frame f_ae7 = place(origin: [-92 mm, -22.1 mm, -ep - 1.7 mm], z: [0, 0, 1])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
   frame print_bed = place(plaque.start, at: [0, 0])
 }

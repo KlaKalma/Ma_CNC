@@ -7,7 +7,7 @@ part "Noms des boutons" {
     bouton_1 = text("CYCLE", height: 5 mm, font: bold, at: [0, -20 mm], align: center)
     bouton_2 = text("PAUSE", height: 5 mm, font: bold, at: [0, -40 mm], align: center)
     bouton_3 = text("ORIGINE", height: 5 mm, font: bold, at: [0, -60 mm], align: center)
-    bouton_4 = text("PAS À PAS", height: 5 mm, font: bold, at: [0, -80 mm], align: center)
+    bouton_4 = text("1 LIGNE", height: 5 mm, font: bold, at: [0, -80 mm], align: center)
     bouton_5 = text("ANNULER", height: 5 mm, font: bold, at: [0, -100 mm], align: center)
     bouton_6 = text("STOP BROCHE", height: 5 mm, font: bold, at: [0, -120 mm], align: center)
     bouton_io = text("MACHINE", height: 5 mm, font: bold, at: [0, -140 mm], align: center)
