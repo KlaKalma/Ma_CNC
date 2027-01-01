@@ -102,6 +102,7 @@ vérifier lequel des deux est le plus récent.
 | `PROCEDURES/` | Fiches : reset codeur absolu, variateur bloqué en PREOP |
 | `scripts/maj_auto.sh` | Le Pi récupère `main` tout seul, LinuxCNC fermé (`PROCEDURES/mise-a-jour-auto.md`) |
 | `scripts/ethercat_op.py` | Lancé par LC10E.hal : épingle EtherCAT-OP, surveille le passage en OP |
+| `site/` | État de la CN pour le site, **lecture seule** : `lecteur.py` (lancé par `site.hal`), service `cnc-etat`. Voir `site/README.md` |
 
 ## Git : push direct sur `main`, pas de pull request
 

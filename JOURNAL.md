@@ -25,6 +25,17 @@ lancement de LinuxCNC**. Dans l'ordre :
 6. Mode ronds du pendant : test réel à faire, d'abord avec un petit rayon.
 7. Si tout est bon, commiter (messages proposés en bas de chaque entrée).
 
+### Page `/cnc/` du site (ajoutée le 2027-01-01, jamais lancée sur la machine)
+
+1. `halcmd show thread` **avant** l'ajout : noter le tmax du servo (~116 µs).
+2. `sudo SITE="adresses du Pi du site" bash site/installer.sh` : doit finir par `active` et un JSON `"etat": "ferme"`, avec
+   14 modules et X, Y, Z `"en_ligne": true`.
+3. Lancer LinuxCNC : Axis démarre comme avant, `halcmd show comp lecteur-site` le trouve.
+4. Comparer la page et Axis : positions, programme, codes actifs, broche à l'arrêt.
+5. Débrancher l'USB du pendant : la page passe à « Débranché », puis revient.
+6. Refaire l'étape 1 après une heure : le tmax ne doit pas avoir augmenté.
+7. Fermer LinuxCNC : la page doit dire « LinuxCNC est fermé » en moins de 10 s.
+
 ### Mise à jour automatique (ajoutée le 2027-01-01, jamais lancée sur la machine)
 
 Suivre `PROCEDURES/mise-a-jour-auto.md`, puis : LinuxCNC ouvert,
@@ -38,6 +49,35 @@ Suivre `PROCEDURES/mise-a-jour-auto.md`, puis : LinuxCNC ouvert,
 | Q-002 | `axes_absents.py` simule tout axe en 0x7305, y compris en Er.733, quand le moteur est branché mais a perdu son multi-tours. Faut-il distinguer les deux avec l'alarme `0x200B:35` ? | lire 0x200B:35 au démarrage, simuler seulement si ce n'est pas 0x6733 |
 | Q-003 | Le LC10E garde-t-il son mapping PDO après une coupure de courant (il n'a pas d'objet 0x1010) ? | sans importance depuis ADR-001, car le maître réécrit à chaque lancement |
 | Q-004 | Le premier test du correctif sur Y n'est pas valable (LinuxCNC fermé pendant le test) | il sera couvert par l'étape 2 ci-dessus |
+
+---
+
+## 2027-01-01 — État de la CN sur le site, en lecture seule
+
+Couche       : IHM / INI
+Motivation   : voir à distance, comme pour l'imprimante 3D, ce qui est allumé, les drives, le
+               pendant, le programme en cours et les G-codes. Ne rien pouvoir lancer.
+Modification : - `site/` (nouveau) : `lecteur.py`, `serveur.py` (service `cnc-etat`, port 8791),
+                 `site.hal`, `installer.sh`, essais sans machine.
+               - `LC10E.ini`, `LC10E-calib.ini` : `POSTGUI_HALFILE = site/site.hal` en dernier.
+Décision     : - deux programmes, et non un seul : le lecteur vit et meurt avec LinuxCNC (un
+                 programme resté attaché à HAL gênerait le lancement suivant), le serveur
+                 répond aussi LinuxCNC fermé.
+               - lecture par `hal.get_value`, sans `net` ni pin : rien ne change dans HAL, et un
+                 `loadusr` sans `-W` ne peut pas bloquer le démarrage.
+               - serveur sur la CN interrogé par le site, et non l'inverse : le pare-feu du Pi du
+                 site reste fermé.
+Sécurité     : aucune sortie, aucun signal, aucune pin. 🔶 L'effet sur la latence du servo n'est
+               pas mesuré (le lecteur tourne en priorité 19, hors des cœurs 2 et 3).
+               ⚠️ La page ne remplace aucun arrêt et ne sait pas lire l'arrêt d'urgence.
+Tests        : palier (a) : `site/essais/test_site.py` (9 essais, fausse CN), et un vrai LinuxCNC
+               2.9.4 compilé en simulation avec Axis, sans EtherCAT (pins lcec, cia402 et
+               pendant imitées) : arrêt, marche, jog, usinage, pause, reprise, abandon, MDI et
+               fermeture bien rendus ; Axis démarre et s'arrête normalement.
+               **Jamais lancé sur la machine.**
+Reste à faire: bloc « À VALIDER » en haut du journal.
+Procédure    : `site/README.md`
+Commit       : `Site : etat de la CN en lecture seule (lecteur, serveur, installation)`
 
 ---
 
