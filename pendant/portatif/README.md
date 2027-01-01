@@ -18,7 +18,7 @@ Boîtier de commande tenu en main, posé sur un berceau aimanté : arrêt, écra
 | `pcb/carte_couleurs.html` | La carte en couleurs, une par fonction, couche par couche (télécharger puis double-clic) |
 | `pcb/LISEZMOI.md` | Connecteurs, brochage STM32, première mise sous tension, limites |
 | `pcb/generateur/` | Scripts Python qui ont produit la carte et le schéma, gardés comme trace (chemins à adapter) |
-| `boitier_3d/stl/` | Les 15 pièces à imprimer, déjà tournées dans le sens d'impression |
+| `boitier_3d/stl/` | Les 15 pièces à imprimer et les 8 étiquettes, déjà tournées dans le sens d'impression |
 | `boitier_3d/pendant_complet.step` | Assemblage complet pour Fusion ou un autre logiciel de CAO |
 | `boitier_3d/sources/` | Sources du modèle 3D (texte) |
 | `ecrans/` | Ce que montrent les deux écrans, page par page |
@@ -36,7 +36,10 @@ Exception : `mat_creux`, buse de 0,2 et couches de 0,1 mm, debout. Sa paroi de 0
 | `cadre_40`, `cadre_pave` | cadres de l'écran et du pavé |
 | `support`, `bouton`, `lunette`, `porte_ecran`, `diffuseur` | bouton haptique : support moteur, moyeu, couronne, porte-écran, halo |
 | `bride` | passage du câble USB |
+| `etiquette_1` à `etiquette_7`, `etiquette_0_vierge` | noms des six boutons et du bouton I/O, clipsés par l'avant |
 | `mat_creux` | tube qui tient l'écran rond et laisse passer ses fils |
+
+Pour changer un nom : modifier le mot dans `boitier_3d/sources/noms.part.txt`, puis réimprimer seulement cette étiquette. Pour la retirer, un petit tournevis plat dans sa fente. Essayer le clip sur une étiquette avant de toutes les imprimer.
 
 À mesurer sur les vraies pièces avant d'imprimer : découpe du pavé, épaisseur de l'écran 4 pouces, profondeur des boutons.
 

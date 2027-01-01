@@ -147,24 +147,30 @@ part "Façade" {
   trous_haptique = hole(bossages_haptique.end, at: [[-107 mm, 41 mm], [-56 mm, 41 mm], [-81.5 mm, 107.5 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 9.2 mm)
   trous_ecrans = hole(bossages_ecrans.end, at: [[-32 mm, -107.8 mm], [32 mm, -107.8 mm], [61.5 mm, -107.8 mm], [91.5 mm, -107.8 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 8.2 mm)
 
-  // Engraved names. The functions are a proposal, so each is its own line. Each thin guide points at the centre of its key, so it meets the round key square, and leads to its label on the screen.
+  // why: the user wants the button names to be changeable, so each name is a small label that clips into this recess. All seven recesses are alike.
+  let etiq = [[-33 mm, 5.8 mm], [0, 5.8 mm], [33 mm, 5.8 mm], [-33 mm, -56.1 mm], [0, -56.1 mm], [33 mm, -56.1 mm], [-92 mm, -23.3 mm]]
+  sketch logements_plan on plaque.start { l = repeat(rect(29.8 mm, 10.6 mm, corner: 1.2 mm), at: etiq) }
+  logements = cut(logements_plan, depth: 1.9 mm)
+  pied_logements = chamfer(edges(plaque.start, logements.walls), 0.3 mm)
+  // Two small grooves in each, for the label's catches, with 45 degree sides so that they print without support.
+  sketch rainures_plan_h on yz(-33 mm) { t = polygon([[5.8 mm + 5 mm, -0.15 mm], [5.8 mm + 5.3 mm, -0.3 mm], [5.8 mm + 5.75 mm, -0.75 mm], [5.8 mm + 5.75 mm, -1.15 mm], [5.8 mm + 5.3 mm, -1.6 mm], [5.8 mm + 5 mm, -1.6 mm]]) }
+  rainure_haut = cut(rainures_plan_h, depth: 11 mm, both: true)
+  sketch rainures_plan_b on yz(-33 mm) { t = polygon([[5.8 mm - 5 mm, -0.15 mm], [5.8 mm - 5.3 mm, -0.3 mm], [5.8 mm - 5.75 mm, -0.75 mm], [5.8 mm - 5.75 mm, -1.15 mm], [5.8 mm - 5.3 mm, -1.6 mm], [5.8 mm - 5 mm, -1.6 mm]]) }
+  rainure_bas = cut(rainures_plan_b, depth: 6 mm, both: true)
+  let places = [[-33 mm, 5.8 mm, 0], [0 mm, 5.8 mm, 0], [33 mm, 5.8 mm, 0], [-33 mm, -56.1 mm, 0], [0 mm, -56.1 mm, 0], [33 mm, -56.1 mm, 0], [-92 mm, -23.3 mm, 0]]
+  rainures_haut = repeat(rainure_haut, at: places)
+  rainures_bas = repeat(rainure_bas, at: places)
+
+  // Engraved names. Those of the six buttons and of the I/O button are on separate labels. Each thin guide points at the centre of its key, so it meets the round key square, and leads to its label on the screen.
   // Potentiometer scale: eleven marks over its 300 degrees.
   sketch noms on plaque.start {
-    cycle = text("CYCLE", height: 5 mm, font: bold, at: [-33 mm, 2.4 mm], align: center)
-    pause = text("PAUSE", height: 5 mm, font: bold, at: [0 mm, 2.4 mm], align: center)
-    origine = text("ORIGINE", height: 5 mm, font: bold, at: [33 mm, 2.4 mm], align: center)
-    pas_haut = text("PAS À", height: 5 mm, font: bold, at: [-33 mm, -55.8 mm], align: center)
-    pas_bas = text("PAS", height: 5 mm, font: bold, at: [-33 mm, -62.6 mm], align: center)
-    annuler = text("ANNULER", height: 5 mm, font: bold, at: [0 mm, -62.6 mm], align: center)
-    stop_broche = text("BROCHE", height: 5 mm, font: bold, at: [33 mm, -62.6 mm], align: center)
-    stop_mot = text("STOP", height: 5 mm, font: bold, at: [33 mm, -55.8 mm], align: center)
     axe = text("AXE", height: 5 mm, font: bold, at: [100 mm, -36.2 mm], align: center)
     avance = text("AVANCE", height: 5 mm, font: bold, at: [68 mm, -36.2 mm], align: center)
     x = text("X", height: 5 mm, font: bold, at: [86.2 mm, -3.4 mm], align: center)
     y = text("Y", height: 5 mm, font: bold, at: [100 mm, 1.2 mm], align: center)
     z = text("Z", height: 5 mm, font: bold, at: [113.8 mm, -3.4 mm], align: center)
-    arret = text("ARRÊT", height: 5 mm, font: bold, at: [-89 mm, 47.2 mm], align: center)
-    urgence = text("D'URGENCE", height: 5 mm, font: bold, at: [-87 mm, 40 mm], align: center)
+    arret = text("ARRÊT", height: 5 mm, font: bold, at: [-89 mm, 52.4 mm], align: center)
+    urgence = text("D'URGENCE", height: 5 mm, font: bold, at: [-89 mm, 45.6 mm], align: center)
     n1 = text("F1", height: 5 mm, font: bold, at: [-42.5 mm, 12.6 mm], align: center)
     n2 = text("F2", height: 5 mm, font: bold, at: [-25.5 mm, 12.6 mm], align: center)
     n3 = text("F3", height: 5 mm, font: bold, at: [-8.5 mm, 12.6 mm], align: center)
@@ -198,6 +204,13 @@ part "Façade" {
   frame f_t4 = place(origin: [8.5 mm, 26.5 mm, 0], z: [0, 0, 1])
   frame f_t5 = place(origin: [25.5 mm, 26.5 mm, 0], z: [0, 0, 1])
   frame f_t6 = place(origin: [42.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_e1 = place(origin: [-33 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e2 = place(origin: [0 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e3 = place(origin: [33 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e4 = place(origin: [-33 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e5 = place(origin: [0 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e6 = place(origin: [33 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e7 = place(origin: [-92 mm, -23.3 mm, -0.05 mm], z: [0, 0, 1])
   frame f_vis = axis(vis, at: vis.counterbore_floor)
   frame print_bed = place(plaque.start, at: [0, 0])
 }

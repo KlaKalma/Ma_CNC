@@ -128,6 +128,22 @@ assembly "Pendant" {
   use arret_io = part("touche_o.part")
   joint io_arret = prismatic(corps_io.tete_o, arret_io.pose, limit: -3..0 mm, same_way: true)
 
+  // Name labels: 1 to 6 for the lit buttons, 7 for the I/O button. They clip in from the front.
+  use nom_b1 = part("etiquette.part", numero: 1, largeur: 1)
+  joint j_nom_b1 = fixed(facade.f_e1, nom_b1.pose, same_way: true)
+  use nom_b2 = part("etiquette.part", numero: 2, largeur: 1)
+  joint j_nom_b2 = fixed(facade.f_e2, nom_b2.pose, same_way: true)
+  use nom_b3 = part("etiquette.part", numero: 3, largeur: 0.94)
+  joint j_nom_b3 = fixed(facade.f_e3, nom_b3.pose, same_way: true)
+  use nom_b4 = part("etiquette.part", numero: 4, largeur: 0.75)
+  joint j_nom_b4 = fixed(facade.f_e4, nom_b4.pose, same_way: true)
+  use nom_b5 = part("etiquette.part", numero: 5, largeur: 0.83)
+  joint j_nom_b5 = fixed(facade.f_e5, nom_b5.pose, same_way: true)
+  use nom_b6 = part("etiquette.part", numero: 6, largeur: 0.55)
+  joint j_nom_b6 = fixed(facade.f_e6, nom_b6.pose, same_way: true)
+  use nom_io = part("etiquette.part", numero: 7, largeur: 0.81)
+  joint j_nom_io = fixed(facade.f_e7, nom_io.pose, same_way: true)
+
   // Six keys whose job is written on the screen just above them.
   use ecrous_f = part("ecrou_12.part", copies: 6)
   use corps_f1 = part("touche_f_corps.part")
