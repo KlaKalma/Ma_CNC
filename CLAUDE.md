@@ -100,8 +100,15 @@ vérifier lequel des deux est le plus récent.
 | `JOURNAL.md` | **Journal des modifications**, bloc « À VALIDER » en tête |
 | `ADR/` | Décisions argumentées (ADR-001 : EtherCAT-OP sur le cœur servo) |
 | `PROCEDURES/` | Fiches : reset codeur absolu, variateur bloqué en PREOP |
+| `scripts/maj_auto.sh` | Le Pi récupère `main` tout seul, LinuxCNC fermé (`PROCEDURES/mise-a-jour-auto.md`) |
 | `scripts/ethercat_op.py` | Lancé par LC10E.hal : épingle EtherCAT-OP, surveille le passage en OP |
 | `site/` | État de la CN pour le site, **lecture seule** : `lecteur.py` (lancé par `site.hal`), service `cnc-etat`. Voir `site/README.md` |
+
+## Git : push direct sur `main`, pas de pull request
+
+Demandé par Clarence le 2027-01-01. Une fois la mise à jour automatique installée, `main`
+est ce que la machine utilise à son prochain lancement : n'y pousser que du code complet, et
+dire ce qui n'a pas été essayé. Le dépôt est public : ni clé, ni adresse.
 
 ## Période EtherCAT / servo : 1 ms (NE PAS repasser à 500 µs)
 

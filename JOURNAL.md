@@ -36,6 +36,11 @@ lancement de LinuxCNC**. Dans l'ordre :
 6. Refaire l'étape 1 après une heure : le tmax ne doit pas avoir augmenté.
 7. Fermer LinuxCNC : la page doit dire « LinuxCNC est fermé » en moins de 10 s.
 
+### Mise à jour automatique (ajoutée le 2027-01-01, jamais lancée sur la machine)
+
+Suivre `PROCEDURES/mise-a-jour-auto.md`, puis : LinuxCNC ouvert,
+`bash scripts/maj_auto.sh --etat` doit dire « LinuxCNC tourne » au bout de 5 min.
+
 ### Points ouverts (non tranchés, ne bloquent rien aujourd'hui)
 
 | ID | Question | Comment y répondre |
@@ -73,6 +78,28 @@ Tests        : palier (a) : `site/essais/test_site.py` (9 essais, fausse CN), et
 Reste à faire: bloc « À VALIDER » en haut du journal.
 Procédure    : `site/README.md`
 Commit       : `Site : etat de la CN en lecture seule (lecteur, serveur, installation)`
+
+---
+
+## 2027-01-01 — Mise à jour automatique depuis GitHub
+
+Couche       : outillage (aucun fichier de la machine modifié)
+Motivation   : Clarence veut que le Pi récupère le dépôt tout seul.
+Modification : - `scripts/maj_auto.sh` (nouveau) : minuteur `cnc-maj`, toutes les 5 min.
+               - `scripts/essai_maj_auto.sh` : essais sur de faux dépôts.
+               - `PROCEDURES/mise-a-jour-auto.md`.
+Choix        : - jamais pendant que LinuxCNC tourne : il relit des fichiers en marche
+                 (scripts, panneau), et le réseau ne doit pas gêner le servo ;
+               - avance rapide seulement, car le Pi modifie lui-même des fichiers suivis
+                 (`linuxcnc.var`, `pid_tuning.hal`) ;
+               - tourne sous le compte du dépôt, sans root : `cia402.comp` est signalé, pas
+                 recompilé.
+Sécurité     : ⚠️ un push sur `main` arrive sur la machine sans relecture sur place, et sert
+               au lancement suivant. Regarder `--etat` avant de lancer après un push.
+Tests        : palier (a), `scripts/essai_maj_auto.sh` : 13 sur 13. 🔶 Installation et
+               minuteur jamais lancés sur le Pi.
+
+---
 
 ## 2026-12-21 — Variateur LC10E bloqué en PREOP au démarrage : vraie cause et correctif
 
