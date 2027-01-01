@@ -1,0 +1,7 @@
+# site.hal -- etat de la CN pour la page /cnc/ du site (lecture seule)
+#
+# Charge en dernier POSTGUI_HALFILE. Sans -W, volontairement : si le lecteur
+# plante ou manque, LinuxCNC demarre et tourne quand meme. Aucun net, aucun setp :
+# ce fichier ne change rien au comportement de la machine. Voir site/README.md.
+
+loadusr ./site/lecteur.py

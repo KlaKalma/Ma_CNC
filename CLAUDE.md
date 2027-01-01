@@ -101,6 +101,7 @@ vérifier lequel des deux est le plus récent.
 | `ADR/` | Décisions argumentées (ADR-001 : EtherCAT-OP sur le cœur servo) |
 | `PROCEDURES/` | Fiches : reset codeur absolu, variateur bloqué en PREOP |
 | `scripts/ethercat_op.py` | Lancé par LC10E.hal : épingle EtherCAT-OP, surveille le passage en OP |
+| `site/` | État de la CN pour le site, **lecture seule** : `lecteur.py` (lancé par `site.hal`), service `cnc-etat`. Voir `site/README.md` |
 
 ## Période EtherCAT / servo : 1 ms (NE PAS repasser à 500 µs)
 
