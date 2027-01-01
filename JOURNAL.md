@@ -25,6 +25,11 @@ lancement de LinuxCNC**. Dans l'ordre :
 6. Mode ronds du pendant : test réel à faire, d'abord avec un petit rayon.
 7. Si tout est bon, commiter (messages proposés en bas de chaque entrée).
 
+### Mise à jour automatique (ajoutée le 2027-01-01, jamais lancée sur la machine)
+
+Suivre `PROCEDURES/mise-a-jour-auto.md`, puis : LinuxCNC ouvert,
+`bash scripts/maj_auto.sh --etat` doit dire « LinuxCNC tourne » au bout de 5 min.
+
 ### Points ouverts (non tranchés, ne bloquent rien aujourd'hui)
 
 | ID | Question | Comment y répondre |
@@ -33,6 +38,26 @@ lancement de LinuxCNC**. Dans l'ordre :
 | Q-002 | `axes_absents.py` simule tout axe en 0x7305, y compris en Er.733, quand le moteur est branché mais a perdu son multi-tours. Faut-il distinguer les deux avec l'alarme `0x200B:35` ? | lire 0x200B:35 au démarrage, simuler seulement si ce n'est pas 0x6733 |
 | Q-003 | Le LC10E garde-t-il son mapping PDO après une coupure de courant (il n'a pas d'objet 0x1010) ? | sans importance depuis ADR-001, car le maître réécrit à chaque lancement |
 | Q-004 | Le premier test du correctif sur Y n'est pas valable (LinuxCNC fermé pendant le test) | il sera couvert par l'étape 2 ci-dessus |
+
+---
+
+## 2027-01-01 — Mise à jour automatique depuis GitHub
+
+Couche       : outillage (aucun fichier de la machine modifié)
+Motivation   : Clarence veut que le Pi récupère le dépôt tout seul.
+Modification : - `scripts/maj_auto.sh` (nouveau) : minuteur `cnc-maj`, toutes les 5 min.
+               - `scripts/essai_maj_auto.sh` : essais sur de faux dépôts.
+               - `PROCEDURES/mise-a-jour-auto.md`.
+Choix        : - jamais pendant que LinuxCNC tourne : il relit des fichiers en marche
+                 (scripts, panneau), et le réseau ne doit pas gêner le servo ;
+               - avance rapide seulement, car le Pi modifie lui-même des fichiers suivis
+                 (`linuxcnc.var`, `pid_tuning.hal`) ;
+               - tourne sous le compte du dépôt, sans root : `cia402.comp` est signalé, pas
+                 recompilé.
+Sécurité     : ⚠️ un push sur `main` arrive sur la machine sans relecture sur place, et sert
+               au lancement suivant. Regarder `--etat` avant de lancer après un push.
+Tests        : palier (a), `scripts/essai_maj_auto.sh` : 13 sur 13. 🔶 Installation et
+               minuteur jamais lancés sur le Pi.
 
 ---
 
