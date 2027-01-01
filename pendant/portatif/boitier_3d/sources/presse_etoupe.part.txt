@@ -1,0 +1,18 @@
+partdown 3
+part "Presse-étoupe M16" {
+  // rough: usual nylon M16 gland, cable 4 to 8 mm.
+  material "PA66" (density: 1140 kg/m3)
+  color "#24272a"
+  bought
+  designation "Presse-étoupe nylon M16×1,5, câble 4 à 8 mm, avec contre-écrou"
+  param paroi = 3 mm in 2..5 mm "Paroi traversée"
+  sketch hex_plan on xy { h = ngon(6, across: 21 mm) }
+  hexagone = extrude(hex_plan, 5 mm)
+  sketch chapeau_plan on xz { p = polygon([[0, 5 mm], [10 mm, 5 mm], [10 mm, 13 mm], [7.6 mm, 18 mm], [0, 18 mm]]) }
+  chapeau = revolve(chapeau_plan, axis: y)
+  sketch filet_plan on xy { f = circle(d: 16 mm) }
+  filet = extrude(filet_plan, 10 mm, down: true)
+  passage = hole(chapeau.top, at: [0, 0], d: 7 mm)
+  frame dedans = place(origin: [0, 0, -paroi], z: [0, 0, 1])
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

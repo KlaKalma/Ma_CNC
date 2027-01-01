@@ -1,0 +1,17 @@
+partdown 3
+part "Rotor du moteur 2804" {
+  // Sizes from the maker's drawing: shaft bore 6.5, ring magnet 10 × 5.5 × 2.5 at the end that faces the angle chip.
+  material "6061-T6"
+  color "#4a4e53"
+  mass 16 g
+  bought
+  designation ""
+  sketch profil on xz { p = polygon([[5 mm, -4.5 mm], [6 mm, -4.5 mm], [6 mm, -1.8 mm], [4 mm, -0.4 mm], [4 mm, 13 mm], [15.4 mm, 13 mm], [15.4 mm, 4.4 mm], [17.25 mm, 4.4 mm], [17.25 mm, 15 mm], [3.25 mm, 15 mm], [3.25 mm, -2 mm], [5 mm, -2 mm]]) }
+  cloche = revolve(profil, axis: y)
+  vis = hole(cloche.top, at: ring(center: [0, 0], d: 16 mm, count: 4), thread: "M2.5")
+  sketch aimant_plan on xy(-4.5 mm) { a = circle(d: 10 mm) - circle(d: 5.5 mm) }
+  aimant = extrude(aimant_plan, 2.5 mm)
+  color aimant "#c9ccd0"
+  frame tete = place(origin: [0, 0, 15 mm], z: [0, 0, 1])
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

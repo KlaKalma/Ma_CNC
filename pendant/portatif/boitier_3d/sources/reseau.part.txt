@@ -1,0 +1,13 @@
+partdown 3
+part "Réseau 8 × 10 kΩ" {
+  material "Epoxy" (density: 1900 kg/m3)
+  color "#c8a02f"
+  bought
+  designation "Réseau SIP-9, 8 × 10 kΩ, commun, Bourns 4609X-101-103LF"
+  sketch plan on xy { c = rect(22.6 mm, 2.3 mm) }
+  corps = extrude(plan, 5.6 mm)
+  sketch pt_plan on corps.front { p = circle(d: 1.2 mm, center: [-10 mm, 3.8 mm]) }
+  point = extrude(pt_plan, 0.04 mm)
+  color point "#1b1d1f"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

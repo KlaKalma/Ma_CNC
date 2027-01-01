@@ -1,0 +1,20 @@
+partdown 3
+part "Bouton du potentiomètre" {
+  material "ABS"
+  color "#24272a"
+  bought
+  designation ""
+  sketch jupe_plan on xy(5 mm) { d = circle(d: 23 mm) }
+  jupe = extrude(jupe_plan, 4 mm)
+  sketch corps_plan on xy(9 mm) { d = circle(d: 19 mm) - spin(circle(d: 3 mm, center: [10.4 mm, 0]), count: 12) }
+  corps = extrude(corps_plan, 11 mm)
+  dessus = chamfer(edges(corps.end, corps.sides), 0.8 mm)
+  sketch index_plan on xy(20 mm) { i = rect(1.4 mm, 8 mm, center: [0, 5 mm]) }
+  index = extrude(index_plan, 0.15 mm)
+  sketch index2_plan on xy(9 mm) { i = rect(1.4 mm, 2 mm, center: [0, 10.4 mm]) }
+  index2 = extrude(index2_plan, 0.15 mm)
+  color index "#f4f3ee"
+  color index2 "#f4f3ee"
+  alesage = hole(jupe.start, at: [0, 0], d: 6.2 mm, depth: 9 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

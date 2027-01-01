@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Qui fait quoi sur le pendant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1f5c8f}a:hover{color:#16191d}
+</style>
+</helmet>
+<div style="position: relative; width: 1680px; height: 1020px; background: #e9ecef; color: #16191d; font-family: 'B612', sans-serif">
+<h1 style="position: absolute; left: 64px; top: 52px; width: 1552px; margin: 0; font-size: 40px; line-height: 48px">La touche choisit quoi, le bouton haptique choisit combien</h1>
+<div style="position: absolute; left: 64px; top: 112px; width: 1552px; font-size: 18px; line-height: 26px">Exemple : changer le pas du volant. Orange = ce que règle le bouton haptique. Bleu = ce que font les touches F.</div>
+
+<svg role="img" aria-label="Du grand écran vers le bouton haptique : la page ouverte dit quoi régler" width="275" height="8" viewBox="0 0 275 8" preserveAspectRatio="none" style="position: absolute; left: 345px; top: 326px; width: 275px; height: 8px; overflow: visible; fill: none; stroke: #1f5c8f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1f5c8f" stroke="none" style="stroke: none; fill: #1f5c8f; fill: context-stroke"/></marker></defs><path d="M 275 4 L 6 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="Du bouton haptique vers le grand écran : tourner déplace la ligne orange" width="275" height="8" viewBox="0 0 275 8" preserveAspectRatio="none" style="position: absolute; left: 344px; top: 426px; width: 275px; height: 8px; overflow: visible; fill: none; stroke: #c2500a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#c2500a" stroke="none" style="stroke: none; fill: #c2500a; fill: context-stroke"/></marker></defs><path d="M 0 4 L 269 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="Du pavé numérique vers le grand écran : taper une valeur exacte" width="179" height="8" viewBox="0 0 179 8" preserveAspectRatio="none" style="position: absolute; left: 1221px; top: 376px; width: 179px; height: 8px; overflow: visible; fill: none; stroke: #4b535c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4b535c" stroke="none" style="stroke: none; fill: #4b535c; fill: context-stroke"/></marker></defs><path d="M 179 4 L 6 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 240px; width: 280px; height: 280px; box-sizing: border-box; border-radius: 50%; border: 34px solid #cfd3d6; background: #101317; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center"><span style="font-size: 15px; line-height: 22px; color: #c9d0d7"><b style="font-size: 46px; line-height: 54px; color: #ff9a4d; font-family: 'B612 Mono', monospace">0,01</b><br>mm par cran<br>pas du volant</span></div>
+<div style="position: absolute; left: 64px; top: 536px; width: 280px; text-align: center; font-size: 17px; line-height: 24px"><b>Bouton haptique</b><br>4 crans fermes, une butée à chaque bout</div>
+
+<div style="position: absolute; left: 372px; top: 266px; width: 220px; text-align: center; font-size: 16px; line-height: 22px; color: #1f5c8f"><b>1.</b> F1 ouvre la page : le petit écran dit ce qu'il règle</div>
+<div style="position: absolute; left: 372px; top: 446px; width: 220px; text-align: center; font-size: 16px; line-height: 22px; color: #a34208"><b>2.</b> Tourner déplace la ligne orange, cran par cran</div>
+
+<div style="position: absolute; left: 620px; top: 200px; width: 600px; height: 400px; box-sizing: border-box; border-radius: 8px; background: #101317; border: 6px solid #2b3036; color: #ffffff; padding: 18px 0 0 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; padding: 0 22px; font-size: 18px; color: #c9d0d7"><span>PAS DU VOLANT</span><span>axe X</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 22px; font-family: 'B612 Mono', monospace; font-size: 28px; line-height: 50px">
+<div style="padding: 0 16px">1 mm</div>
+<div style="padding: 0 16px">0,1 mm</div>
+<div style="padding: 0 16px; background: #ff9a4d; color: #16191d; border-radius: 4px; font-weight: 700">0,01 mm</div>
+<div style="padding: 0 16px">0,001 mm</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; font-size: 15px; line-height: 38px; text-align: center; font-weight: 700">
+<div style="background: #1f5c8f">VALIDER</div><div style="background: #1f5c8f">1</div><div style="background: #1f5c8f">0,1</div><div style="background: #1f5c8f">0,01</div><div style="background: #1f5c8f">0,001</div><div style="background: #1f5c8f">RETOUR</div>
+</div>
+</div>
+
+<div style="position: absolute; left: 626px; top: 604px; width: 588px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; justify-items: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F1</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F2</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F3</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F4</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F5</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 18px; font-weight: 700"><span style="width: 3px; height: 26px; background: #1f5c8f"></span><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 8px solid #2b3036; background: #f5f4ef"></span><span style="line-height: 32px">F6</span></div>
+</div>
+<div style="position: absolute; left: 620px; top: 724px; width: 600px; text-align: center; font-size: 17px; line-height: 24px; color: #1f5c8f"><b>3.</b> F1 valide, F6 revient. Toujours aux mêmes places, dans chaque page ouverte. F2 à F5 : accès direct, sans tourner.</div>
+
+<div style="position: absolute; left: 1240px; top: 316px; width: 144px; text-align: center; font-size: 16px; line-height: 22px">Taper donne la valeur exacte</div>
+<div style="position: absolute; left: 1400px; top: 272px; width: 216px; height: 216px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: #2b3036; color: #ffffff; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 20px; line-height: 42px; text-align: center; font-weight: 700">
+<div style="background: #101317">1</div><div style="background: #101317">2</div><div style="background: #101317">3</div><div style="background: #1f5c8f">A</div>
+<div style="background: #101317">4</div><div style="background: #101317">5</div><div style="background: #101317">6</div><div style="background: #1f5c8f">B</div>
+<div style="background: #101317">7</div><div style="background: #101317">8</div><div style="background: #101317">9</div><div style="background: #1f5c8f">C</div>
+<div style="background: #101317">.</div><div style="background: #101317">0</div><div style="background: #101317">−</div><div style="background: #1f5c8f">D</div>
+</div>
+<div style="position: absolute; left: 1400px; top: 504px; width: 216px; font-size: 16px; line-height: 24px"><b>A</b> valide<br><b>B</b> efface un chiffre<br><b>C</b> efface tout<br><b>D</b> annule</div>
+
+<div style="position: absolute; left: 64px; top: 836px; width: 1552px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 17px; line-height: 25px">
+<div style="border-top: 4px solid #1f5c8f; padding-top: 14px"><b style="font-size: 20px; line-height: 30px">Touches F : quoi</b><br>Elles ouvrent une page ou choisissent une ligne. Le nom est écrit juste au-dessus, sur l'écran.</div>
+<div style="border-top: 4px solid #c2500a; padding-top: 14px"><b style="font-size: 20px; line-height: 30px">Bouton haptique : combien</b><br>Il change une valeur ou une ligne. Il ne déplace jamais un axe.</div>
+<div style="border-top: 4px solid #16191d; padding-top: 14px"><b style="font-size: 20px; line-height: 30px">Volant : mouvement</b><br>Il déplace l'axe choisi par le sélecteur X, Y, Z, avec le pas affiché.</div>
+<div style="border-top: 4px solid #4b535c; padding-top: 14px"><b style="font-size: 20px; line-height: 30px">Gros boutons : action</b><br>CYCLE, PAUSE, ORIGINE, PAS À PAS, ANNULER et STOP BROCHE marchent sur toutes les pages.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":1020}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

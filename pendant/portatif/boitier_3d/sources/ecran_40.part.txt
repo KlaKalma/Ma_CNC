@@ -1,0 +1,63 @@
+partdown 3
+part "Écran 4 pouces" {
+  // Board 108.04 × 61.74, picture 83.52 × 55.68, from the maker's page. Thicknesses, picture centring and header place are estimated.
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d3f8f"
+  mass 62 g
+  bought
+  designation "Écran SPI 4,0 pouces ST7796S 480×320, sans tactile (type MSP4020)"
+  sketch carte_plan on xy(-4 mm) { c = rect(108.04 mm, 61.74 mm, corner: 2 mm) }
+  carte = extrude(carte_plan, 1.6 mm, down: true)
+  sketch verre_plan on xy(-4 mm) { v = rect(94.6 mm, 60.4 mm, corner: 1 mm) }
+  verre = extrude(verre_plan, 4 mm)
+  color verre "#0b0d10"
+  sketch image_plan on verre.end { i = rect(83.52 mm, 55.68 mm) }
+  image = extrude(image_plan, 0.04 mm)
+  color image "#0f1a26"
+  sketch con_plan on xy(-5.6 mm) { c = rect(2.5 mm, 35.6 mm, center: [50.6 mm, 0]) }
+  connecteur = extrude(con_plan, 2.5 mm, down: true)
+  color connecteur "#232629"
+  sketch broches_plan on xy(-8.1 mm) { p = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [50.6 mm, -16.5 mm], to: [50.6 mm, 16.5 mm], count: 14)) }
+  broches = extrude(broches_plan, 6 mm, down: true)
+  color broches "#d9b65a"
+  sketch puces on xy(-5.6 mm) { a = rect(6 mm, 6 mm, center: [-4 mm, 8 mm]) + rect(3 mm, 3 mm, center: [10 mm, -8 mm]) + rect(26 mm, 24 mm, center: [-34 mm, 6 mm]) }
+  composants = extrude(puces, 1.9 mm, down: true)
+  color composants "#9aa0a5"
+  // Sample picture: position of the three axes, feed and spindle, then the six keys' jobs of the moment.
+  sketch axes on image.end {
+    x = text("X", height: 7.6 mm, font: bold, at: [-39 mm, 17.6 mm])
+    y = text("Y", height: 7.6 mm, font: bold, at: [-39 mm, 6.6 mm])
+    z = text("Z", height: 7.6 mm, font: bold, at: [-39 mm, -4.4 mm])
+  }
+  lettres = extrude(axes, 0.05 mm)
+  color lettres "#ff8a3c"
+  sketch cotes on image.end {
+    x = text("+125.400", height: 7.6 mm, font: mono, at: [39 mm, 17.6 mm], align: right)
+    y = text("-038.250", height: 7.6 mm, font: mono, at: [39 mm, 6.6 mm], align: right)
+    z = text("+012.005", height: 7.6 mm, font: mono, at: [39 mm, -4.4 mm], align: right)
+  }
+  chiffres = extrude(cotes, 0.05 mm)
+  color chiffres "#f4f6f8"
+  sketch bas on image.end {
+    trait = rect(78 mm, 0.4 mm, center: [0, -8 mm])
+    f = text("F 1200", height: 3.4 mm, font: bold, at: [-39 mm, -14 mm])
+    g = text("G54  T3", height: 3.4 mm, font: sans, at: [0, -14 mm], align: center)
+    s = text("S 12000", height: 3.4 mm, font: bold, at: [39 mm, -14 mm], align: right)
+  }
+  etat = extrude(bas, 0.05 mm)
+  color etat "#8fb4c9"
+  sketch cases on image.end { c = repeat(rect(13 mm, 6.2 mm, corner: 1 mm), at: [[-34.8 mm, -23 mm], [-20.88 mm, -23 mm], [-6.96 mm, -23 mm], [6.96 mm, -23 mm], [20.88 mm, -23 mm], [34.8 mm, -23 mm]]) }
+  menus = extrude(cases, 0.05 mm)
+  color menus "#24506e"
+  sketch mots on menus.end {
+    m0 = text("PAS", height: 2.1 mm, font: bold, at: [-34.8 mm, -24.05 mm], align: center)
+    m1 = text("ZÉRO", height: 2.1 mm, font: bold, at: [-20.88 mm, -24.05 mm], align: center)
+    m2 = text("BROCHE", height: 2.1 mm, font: bold, at: [-6.96 mm, -24.05 mm], align: center)
+    m3 = text("PALPER", height: 2.1 mm, font: bold, at: [6.96 mm, -24.05 mm], align: center)
+    m4 = text("OUTIL", height: 2.1 mm, font: bold, at: [20.88 mm, -24.05 mm], align: center)
+    m5 = text("MENU", height: 2.1 mm, font: bold, at: [34.8 mm, -24.05 mm], align: center)
+  }
+  libelles = extrude(mots, 0.05 mm)
+  color libelles "#f4f6f8"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

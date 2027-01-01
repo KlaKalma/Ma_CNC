@@ -1,0 +1,23 @@
+partdown 3
+part "Diffuseur" {
+  // why: the crown is now as wide as the LED ring, so the light goes straight up through this plain translucent ring, just outside the crown.
+  // z = 0 is the face. Prints with its front on the bed, without supports.
+  material "PETG"
+  color "#f3efe4"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLA"), material "Résine translucide" (density: 1150 kg/m3)
+  use couronne = part("bouton_haptique.part")
+  param halo = 2.65 mm in 2..4 mm "Largeur du halo visible"
+  let rh = couronne.d / 2 + halo - 0.25 mm
+  let cone = max(0.3 mm, 33.3 mm - rh)
+  sketch profil on xz { p = polygon([[26.9 mm, -0.5 mm], [rh, -0.5 mm], [rh + cone, -0.5 mm - cone], [rh + cone, -2.75 mm], [34.6 mm, -4.05 mm], [34.6 mm, -5.6 mm], [32.9 mm, -5.6 mm], [32.9 mm, -7.5 mm], [31.9 mm, -7.5 mm], [31.9 mm, -3.6 mm], [31 mm, -2.5 mm], [24.9 mm, -2.5 mm]], corner: [0.3 mm, 0, 0, 0, 0, 0, 0, 0, 0, 0.5 mm, 0.5 mm, 0.3 mm]) }
+  corps = revolve(profil, axis: y)
+  // Flat on both sides, where the push buttons and the shell's wall stand close.
+  sketch plats_plan on xy { p = rect(66.4 mm, 80 mm) }
+  plats = cut(plats_plan, outside: true)
+  // Clear of the face's three screw bosses.
+  sketch passage_plan on xy { b = repeat(circle(d: 10.4 mm), at: [[-25.5 mm, 28.5 mm], [25.5 mm, 28.5 mm], [0, -38 mm]]) }
+  passages = cut(passage_plan)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -0.5 mm], z: [0, 0, 1])
+}

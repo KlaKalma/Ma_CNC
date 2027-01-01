@@ -1,0 +1,45 @@
+partdown 3
+part "Pavé numérique 4×4" {
+  // Outside 65 × 68 × 10 mm from the seller's page. rough: the split between the flange behind the face and the block that comes through is estimated. To be measured.
+  // z = 0 is where the flange rests, on the back of the face.
+  material "ABS"
+  color "#1b1d20"
+  mass 23 g
+  bought
+  designation "Pavé matriciel 4×4, 16 touches plastique, 68 × 65 × 10 mm (Purecrea Keypad 4x4 Matrix)"
+  param bride = 1.6 mm in 1.2..4 mm "Épaisseur de la bride"
+  sketch bride_plan on xy { b = rect(65 mm, 68 mm, corner: 1.5 mm) }
+  bride_arriere = extrude(bride_plan, bride, down: true)
+  sketch bloc_plan on xy { b = rect(60 mm, 57 mm, center: [0, 3 mm], corner: 1 mm) }
+  bloc = extrude(bloc_plan, 5 mm)
+  bord = chamfer(edges(bloc.end, bloc.sides), 0.5 mm)
+  sketch touches_plan on xy(5 mm) { t = repeat(rect(11.4 mm, 11 mm, corner: 1.2 mm), at: [[-21 mm, 24 mm], [-7 mm, 24 mm], [7 mm, 24 mm], [21 mm, 24 mm], [-21 mm, 10 mm], [-7 mm, 10 mm], [7 mm, 10 mm], [21 mm, 10 mm], [-21 mm, -4 mm], [-7 mm, -4 mm], [7 mm, -4 mm], [21 mm, -4 mm], [-21 mm, -18 mm], [-7 mm, -18 mm], [7 mm, -18 mm], [21 mm, -18 mm]]) }
+  touches = extrude(touches_plan, 3.4 mm)
+  bord_touches = chamfer(edges(touches.end, touches.sides), 0.6 mm)
+  color touches "#33373c"
+  sketch noms on xy(8.4 mm) {
+    k0 = text("1", height: 5 mm, font: bold, at: [-21 mm, 21.5 mm], align: center)
+    k1 = text("2", height: 5 mm, font: bold, at: [-7 mm, 21.5 mm], align: center)
+    k2 = text("3", height: 5 mm, font: bold, at: [7 mm, 21.5 mm], align: center)
+    k3 = text("A", height: 5 mm, font: bold, at: [21 mm, 21.5 mm], align: center)
+    k4 = text("4", height: 5 mm, font: bold, at: [-21 mm, 7.5 mm], align: center)
+    k5 = text("5", height: 5 mm, font: bold, at: [-7 mm, 7.5 mm], align: center)
+    k6 = text("6", height: 5 mm, font: bold, at: [7 mm, 7.5 mm], align: center)
+    k7 = text("B", height: 5 mm, font: bold, at: [21 mm, 7.5 mm], align: center)
+    k8 = text("7", height: 5 mm, font: bold, at: [-21 mm, -6.5 mm], align: center)
+    k9 = text("8", height: 5 mm, font: bold, at: [-7 mm, -6.5 mm], align: center)
+    k10 = text("9", height: 5 mm, font: bold, at: [7 mm, -6.5 mm], align: center)
+    k11 = text("C", height: 5 mm, font: bold, at: [21 mm, -6.5 mm], align: center)
+    k12 = text(".", height: 7 mm, font: bold, at: [-21 mm, -20.5 mm], align: center)
+    k13 = text("0", height: 5 mm, font: bold, at: [-7 mm, -20.5 mm], align: center)
+    k14 = text("–", height: 5 mm, font: bold, at: [7 mm, -20.5 mm], align: center)
+    k15 = text("D", height: 5 mm, font: bold, at: [21 mm, -20.5 mm], align: center)
+  }
+  legende = extrude(noms, 0.05 mm)
+  color legende "#f4f2ec"
+  // Eight solder pads along the lower edge, seen from behind: four rows, then four columns.
+  sketch pastilles_plan on xy(-bride) { p = repeat(rect(1.6 mm, 3 mm), at: row(from: [-8.89 mm, -30.5 mm], to: [8.89 mm, -30.5 mm], count: 8)) }
+  pastilles = extrude(pastilles_plan, 0.05 mm, down: true)
+  color pastilles "#d9b65a"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

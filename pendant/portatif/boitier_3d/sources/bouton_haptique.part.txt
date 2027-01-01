@@ -1,0 +1,40 @@
+partdown 3
+part "Moyeu du bouton" {
+  // why: the display's tongue turns nowhere, but the crown passes around it, so the dial is wide at that level only. This hub starts as narrow as the motor and opens like a flower right under the tongue.
+  // z = 0 is the top of the rotor. It prints on its foot, without supports. Its outside opens at 45 degrees.
+  material "PETG"
+  color "#dcdad3"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by turn then mill, material "6061-T6"
+  param paroi = 1.45 mm in 1.3..2 mm "Paroi au niveau de la languette"
+  use ecran = part("ecran_rond.part")
+  // The display's cut edge, then 0.35 mm of air.
+  let r_int = ecran.coupe + 0.35 mm
+  let d = 2 * (r_int + paroi)
+  // Shelf that carries the crown, and the rim that goes inside it.
+  let z_ep = 6.5 mm
+  let r_bord = r_int - 0.15 mm
+  let r_ri = r_bord - 0.9 mm
+  // why: 45 degrees outside, and three walls' worth of plastic behind it.
+  let r_pied = d / 2 - z_ep + 0.3 mm
+  let z_ri = r_ri - r_pied + 2.1 mm
+  let r_fond = r_pied + 0.9 mm
+  sketch profil on xz { p = polygon([[5.5 mm, 0], [r_pied, 0], [d / 2, z_ep - 0.3 mm], [d / 2, z_ep], [r_bord, z_ep], [r_bord, 8.1 mm], [r_ri, 8.1 mm], [r_ri, z_ri], [r_fond, 3 mm], [5.2 mm, 3 mm], [5.2 mm, 0.3 mm]], corner: [0, 0, 0, 0, 0, 0, 0.2 mm, 1 mm, 2 mm, 0.4 mm, 0]) }
+  corps = revolve(profil, axis: y)
+  // why: three short beads click into the crown's groove. Three short ones, because the thin crown then only has to flex, not stretch.
+  sketch cran_plan on xz { e = polygon([[r_bord - 0.3 mm, 6.7 mm], [r_bord + 0.4 mm, 7.2 mm], [r_bord + 0.4 mm, 7.4 mm], [r_bord - 0.3 mm, 7.95 mm]]) }
+  cran = revolve(cran_plan, axis: y, angle: 24 deg)
+  crans = spin(cran, count: 3, about: z)
+  // Three notches: the crown's keys turn the hub through them.
+  sketch encoches_plan on xy(8.1 mm) { n = spin(rect(3.3 mm, 3 mm, center: [0, 27.4 mm]), count: 3) }
+  encoches = cut(encoches_plan, depth: 1.6 mm)
+  // Four M2.5 screws into the rotor's own threads, their heads level with the floor.
+  sketch vis_plan on xy { v = spin(circle(d: 2.8 mm, center: [8 mm, 0]), count: 4) }
+  vis = cut(vis_plan)
+  sketch tetes_plan on xy(3 mm) { v = spin(circle(d: 5.2 mm, center: [8 mm, 0]), count: 4) }
+  tetes = cut(tetes_plan, depth: 1.4 mm)
+  frame siege = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_lunette = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_vis = spin(place(origin: [8 mm, 0, 1.6 mm], z: [0, 0, 1]), count: 4, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

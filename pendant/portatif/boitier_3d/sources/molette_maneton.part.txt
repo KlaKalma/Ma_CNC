@@ -1,0 +1,12 @@
+partdown 3
+part "Maneton de la molette" {
+  material "ABS"
+  color "#1f2224"
+  bought
+  designation ""
+  sketch profil on xz { p = polygon([[0, 0], [4.4 mm, 0], [5 mm, 13.5 mm], [0, 13.5 mm]]) }
+  maneton = revolve(profil, axis: y)
+  adouci = fillet(edges(maneton.top, maneton.sides), 0.8 mm)
+  vis = hole(maneton.top, at: [0, 0], d: 5.4 mm, depth: 1.6 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

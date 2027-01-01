@@ -1,0 +1,10 @@
+partdown 3
+part "Écrou bas M5" {
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#d2d5d8"
+  bought
+  designation "ISO 4035 M5, inox A2"
+  sketch plan on xy { e = ngon(6, across: 8 mm) - circle(d: 5.1 mm) }
+  ecrou = extrude(plan, 2.7 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

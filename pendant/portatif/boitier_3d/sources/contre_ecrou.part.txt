@@ -1,0 +1,10 @@
+partdown 3
+part "Contre-écrou M16" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#24272a"
+  bought
+  designation ""
+  sketch plan on xy { h = ngon(6, across: 21 mm) - circle(d: 16.05 mm) }
+  ecrou = extrude(plan, 5 mm, down: true)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

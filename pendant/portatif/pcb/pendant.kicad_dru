@@ -1,0 +1,20 @@
+(version 1)
+# Regles propres au pendant. Les limites generales viennent de JLCPCB, 4 couches, avec une marge.
+(rule "Arret d'urgence loin du 24 V"
+  (constraint clearance (min 1.5mm))
+  (condition "A.NetClass == 'Arret' && (B.NetName == '+24V' || B.NetName == '/Alimentation et arret/+24V_IN' || B.NetName == '/Alimentation et arret/+24V_F')"))
+(rule "Moteur loin du codeur et de l'analogique"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetClass == 'Moteur' && (B.NetClass == 'Codeurs' || B.NetClass == 'Analogique') && B.NetName != '*/SENSE'"))
+(rule "Boucle d'arret : AU A loin de AU B"
+  (constraint clearance (min 1.5mm))
+  (condition "A.NetName == '/Alimentation et arret/AU_A' && B.NetName == '/Alimentation et arret/AU_B'"))
+(rule "Boucle d'arret : piste large"
+  (constraint track_width (min 1.0mm))
+  (condition "A.NetClass == 'Arret'"))
+(rule "Anneau de cuivre"
+  (constraint annular_width (min 0.15mm)))
+(rule "Trou a trou"
+  (constraint hole_to_hole (min 0.4mm)))
+(rule "Cuivre au bord"
+  (constraint edge_clearance (min 0.4mm)))

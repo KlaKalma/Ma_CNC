@@ -1,0 +1,216 @@
+partdown 3
+part "Façade" {
+  // why: every control bolts to this one flat plate, so the wiring is done on the bench before it drops into the shell.
+  material "PETG"
+  color "#3b4045"
+  made by print(walls: 5, infill: 40)
+  or made by mill then engrave then coat, material "6061-T6"
+
+  param ep = 4 mm in 3..6 mm "Épaisseur de la façade"
+  param largeur = 238 mm in 234..238 mm "Largeur"
+  param hauteur = 232 mm in 228..232 mm "Hauteur"
+  param d22 = 22.5 mm in 22.2..23 mm "Perçage des organes Ø22"
+  param d12 = 12.2 mm in 12..12.6 mm "Perçage des touches Ø12"
+  // why: the seller gives the keypad's outside only, 65 × 68 × 10. Measure its front block, then set these three before printing.
+  param pave_l = 60.6 mm in 50..62 mm "Découpe du pavé, largeur (à mesurer)"
+  param pave_h = 57.6 mm in 50..65 mm "Découpe du pavé, hauteur (à mesurer)"
+  param pave_dy = 3 mm in -5..5 mm "Découpe du pavé, décalage vers le haut (à mesurer)"
+  // why: cut-out 43, holes 3.6 on a 50.5 circle, all from the maker's drawing that the user sent.
+  param volant_d = 43.2 mm in 42.8..44 mm "Découpe de la molette Ø60"
+  param volant_pcd = 50.5 mm in 50..51 mm "Cercle des 3 goujons M3 de la molette"
+  param d_m3 = 2.95 mm in 2.5..3 mm "Trou des vis M3, qui taraudent le plastique"
+  use couronne = part("bouton_haptique.part")
+  use diffuseur = part("diffuseur.part")
+
+  // Stop top left, screen in the middle with its six keys centred under it, keypad on the right. I/O above the dial, axis selector and feed knob above the handwheel, six buttons on the middle line.
+  // why: the wires leave the contact blocks by their two ends, parallel to the face. Each end that carries a wire has 14 mm free, and two rows that face each other have 23 mm.
+  let hap = [-81.5 mm, -69.5 mm]
+  let vol = [86 mm, -69.5 mm]
+  let lcd = [0 mm, 70.4 mm]
+  let pave = [81.5 mm, 67.3 mm]
+  let stop = [-89 mm, 84 mm]
+  let io = [-92 mm, 9 mm]
+  let sel = [100 mm, -15 mm]
+  let pot = [68 mm, -15 mm]
+  let boutons = [[-33 mm, -15 mm], [0 mm, -15 mm], [33 mm, -15 mm], [-33 mm, -80 mm], [0 mm, -80 mm], [33 mm, -80 mm]]
+  let touches = [[-42.5 mm, 26.5 mm], [-25.5 mm, 26.5 mm], [-8.5 mm, 26.5 mm], [8.5 mm, 26.5 mm], [25.5 mm, 26.5 mm], [42.5 mm, 26.5 mm]]
+  let vis_pts = [[-110 mm, 108.2 mm], [-60 mm, 108.5 mm], [47 mm, 108.5 mm], [111 mm, 108.2 mm], [-112.5 mm, 41 mm], [113 mm, 24 mm], [-110 mm, -107 mm], [-54 mm, -107.5 mm], [60 mm, -107.5 mm], [110 mm, -107 mm]]
+  let hap_vis = [[-107 mm, -41 mm], [-56 mm, -41 mm], [-81.5 mm, -107.5 mm]]
+  let ecr_vis = [[-32 mm, 107.8 mm], [32 mm, 107.8 mm], [61.5 mm, 107.8 mm], [91.5 mm, 107.8 mm]]
+
+  // The plate, its front face at z = 0.
+  sketch plaque_plan on xy { contour = rect(largeur, hauteur, corner: 10 mm) }
+  plaque = extrude(plaque_plan, ep, down: true)
+  arete = chamfer(edges(plaque.start, plaque.sides), 0.6 mm)
+
+  // why: 4 mm thick where a control clamps it, 7 mm everywhere else, with rounded pockets around the controls. It also gives the screws' heads something to sink into.
+  sketch doublure_plan on xy(-ep) {
+    p = rect(largeur - 8 mm, hauteur - 8 mm, corner: 6 mm)
+    unites = repeat(rect(31.6 mm, 42.4 mm, corner: 3 mm), at: boutons + [sel]) + repeat(rect(32.6 mm, 42.6 mm, corner: 3 mm), at: [stop, io]) + rect(33 mm, 33 mm, center: pot, corner: 4 mm)
+    rangs = rect(100 mm, 38 mm, center: [0, -15 mm], corner: 3 mm) + rect(100 mm, 38 mm, center: [0, -80 mm], corner: 3 mm) + rect(50 mm, 33 mm, center: [84 mm, -15 mm], corner: 3 mm)
+    haptique = circle(d: 71 mm, center: hap) + rect(16 mm, 36 mm, center: [-112 mm, -69.5 mm])
+    ecran = rect(114.05 mm, 65.2 mm, center: [-0.625 mm, 71.7 mm]) + slot(from: [-32 mm, 70.4 mm], to: [-32 mm, 107.8 mm], width: 10.4 mm) + slot(from: [32 mm, 70.4 mm], to: [32 mm, 107.8 mm], width: 10.4 mm)
+    clavier = rect(69.4 mm, 70.5 mm, center: [81.5 mm, 68.15 mm]) + slot(from: [61.5 mm, 67.3 mm], to: [61.5 mm, 107.8 mm], width: 10.4 mm) + slot(from: [91.5 mm, 67.3 mm], to: [91.5 mm, 107.8 mm], width: 10.4 mm)
+    petites = repeat(circle(d: 18 mm), at: touches) + rect(85 mm, 14 mm, center: [0, 26.5 mm])
+    ecrous = repeat(circle(d: 10 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) + rect(12 mm, 10 mm, center: [113.87 mm, -82.12 mm]) + rect(4 mm, 4.5 mm, center: [-115.6 mm, 41 mm])
+    d = p - round(unites + rangs, 2 mm) - haptique - ecran - clavier - petites - ecrous
+  }
+  doublure = extrude(doublure_plan, 3 mm, down: true)
+  chanfrein = chamfer(edges(doublure.end, doublure.sides), 1 mm)
+
+  // Tapered ribs with sloping ends, in the lanes that the wires leave free.
+  sketch nerv_b_bas on xy(-ep) { p = rect(4.6 mm, 50 mm, center: [-64.5 mm, 78 mm], corner: 0.6 mm) }
+  sketch nerv_b_haut on xy(-ep - 11 mm) { p = rect(2 mm, 28 mm, center: [-64.5 mm, 78 mm], corner: 0.6 mm) }
+  nerv_b = loft([nerv_b_bas, nerv_b_haut])
+  sketch nerv_d_bas on xy(-ep) { p = rect(168 mm, 4.6 mm, center: [21 mm, 11.4 mm], corner: 0.6 mm) }
+  sketch nerv_d_haut on xy(-ep - 11 mm) { p = rect(146 mm, 2 mm, center: [21 mm, 11.4 mm], corner: 0.6 mm) }
+  nerv_d = loft([nerv_d_bas, nerv_d_haut])
+  sketch nerv_e_bas on xy(-ep) { p = rect(30 mm, 5 mm, center: [-90 mm, 48.5 mm], corner: 0.6 mm) }
+  sketch nerv_e_haut on xy(-ep - 11 mm) { p = rect(8 mm, 2.4 mm, center: [-90 mm, 48.5 mm], corner: 0.6 mm) }
+  nerv_e = loft([nerv_e_bas, nerv_e_haut])
+  sketch nerv_f_bas on xy(-ep) { p = rect(91 mm, 5 mm, center: [0, -47.5 mm], corner: 0.6 mm) }
+  sketch nerv_f_haut on xy(-ep - 11 mm) { p = rect(69 mm, 2.4 mm, center: [0, -47.5 mm], corner: 0.6 mm) }
+  nerv_f = loft([nerv_f_bas, nerv_f_haut])
+  sketch nerv_g_bas on xy(-ep) { p = rect(48 mm, 5 mm, center: [-91 mm, -25 mm], corner: 0.6 mm) }
+  sketch nerv_g_haut on xy(-ep - 11 mm) { p = rect(26 mm, 2.4 mm, center: [-91 mm, -25 mm], corner: 0.6 mm) }
+  nerv_g = loft([nerv_g_bas, nerv_g_haut])
+  sketch nerv_h_bas on xy(-ep) { p = rect(40 mm, 4.6 mm, center: [86 mm, -105 mm], corner: 0.6 mm) }
+  sketch nerv_h_haut on xy(-ep - 11 mm) { p = rect(18 mm, 2 mm, center: [86 mm, -105 mm], corner: 0.6 mm) }
+  nerv_h = loft([nerv_h_bas, nerv_h_haut])
+
+  // why: the lower edge of each clamp frame slides under one of these two ribs, so two screws hold what four held before.
+  sketch appuis_plan on xy(-ep) { p = rect(100 mm, 3.2 mm, center: [-4.5 mm, 37.5 mm]) + rect(60 mm, 3.2 mm, center: [84.5 mm, 31.3 mm]) }
+  appuis = extrude(appuis_plan, 13 mm, down: true)
+  chanfrein_appuis = chamfer(edges(appuis.end, appuis.sides), 0.8 mm)
+  // Gussets behind the two tall ribs, in front of the frames' tabs and between the keys.
+  sketch gousset_e_plan on yz(-1.5 mm) { p = polygon([[36.5 mm, -ep], [32 mm, -ep], [36.5 mm, -ep - 10 mm]]) }
+  gousset_e = extrude(gousset_e_plan, 3 mm)
+  goussets_e = repeat(gousset_e, at: [[-17 mm, 0, 0], [17 mm, 0, 0], [-51 mm, 0, 0]])
+  sketch gousset_p_plan on yz(79 mm) { p = polygon([[30.3 mm, -ep], [24 mm, -ep], [30.3 mm, -ep - 10 mm]]) }
+  gousset_p = extrude(gousset_p_plan, 3 mm)
+  goussets_p = repeat(gousset_p, at: [[-9 mm, 0, 0], [9 mm, 0, 0]])
+  sketch glissieres_e_plan on xz(-34.9 mm) { f = rect(11 mm, 3.2 mm, center: [-32 mm, -ep - 7.2 mm], corner: 0.4 mm) + rect(11 mm, 3.2 mm, center: [32 mm, -ep - 7.2 mm], corner: 0.4 mm) }
+  glissieres_ecran = cut(glissieres_e_plan, depth: 6 mm)
+  sketch glissieres_p_plan on xz(-28.7 mm) { f = rect(11 mm, 3.2 mm, center: [61.5 mm, -ep - 7.2 mm], corner: 0.4 mm) + rect(11 mm, 3.2 mm, center: [99.5 mm, -ep - 7.2 mm], corner: 0.4 mm) }
+  glissieres_pave = cut(glissieres_p_plan, depth: 6 mm)
+
+  // why: the diffuser's collar sits in this 45 degree seat, so that it prints without a flat overhang. The bosses below fill it again where they stand.
+  sketch evasement_plan on xz(-hap[1]) { p = polygon([[hap[0], -ep + 1.4 mm], [hap[0] + 33.4 mm, -ep + 1.4 mm], [hap[0] + 34.8 mm, -ep], [hap[0] + 34.8 mm, -ep - 1 mm], [hap[0], -ep - 1 mm]]) }
+  evasement = cut(evasement_plan, axis: y, at: hap[0])
+
+  // Bosses for the M3 screws, with a wide round foot. No screw shows in front.
+  sketch bossages_hap on xy(-ep + 1.4 mm) { b = repeat(circle(d: 9.6 mm), at: hap_vis) }
+  bossages_haptique = extrude(bossages_hap, 7.9 mm, down: true)
+  sketch bossages_ecr on xy(-ep) { b = repeat(circle(d: 9.4 mm), at: ecr_vis) }
+  bossages_ecrans = extrude(bossages_ecr, 5.5 mm, down: true)
+
+  // One 22 mm hole for each XB4-type unit, with the notch that stops it turning.
+  sketch trous22 on xy {
+    un = circle(d: d22) + rect(3.2 mm, 13 mm, center: [0, 6.4 mm])
+    tous = repeat(un, at: boutons + [sel, pot, stop, io])
+  }
+  percages22 = cut(trous22)
+
+  // Six 12 mm holes for the keys whose job is shown on the screen above them.
+  sketch trous12 on xy { t = repeat(circle(d: d12), at: touches) }
+  percages12 = cut(trous12)
+
+  // why: the opening widens behind the face, so the hidden LED ring lights the cone from the side and only a thin halo shows.
+  let rh = diffuseur.rh + 0.25 mm
+  let hx = hap[0]
+  sketch hap_plan on xz(-hap[1]) { p = polygon([[hx, 1 mm], [hx + rh, 1 mm], [hx + rh, -0.5 mm], [hx + rh + diffuseur.cone + 0.1 mm, -0.6 mm - diffuseur.cone], [hx + rh + diffuseur.cone + 0.1 mm, -ep - 1 mm], [hx, -ep - 1 mm]]) }
+  ouverture_haptique = cut(hap_plan, axis: y, at: hx)
+
+  // The openings' edges on the bed side, so that a squashed first layer doesn't tighten them.
+  pied_22 = chamfer(edges(plaque.start, percages22.walls), 0.5 mm)
+  pied_12 = chamfer(edges(plaque.start, percages12.walls), 0.5 mm)
+
+  // Handwheel body and its three screws, put in from behind.
+  sketch vol_plan on xy { trou = circle(d: volant_d, center: vol) + repeat(circle(d: 3.6 mm), at: ring(center: vol, d: volant_pcd, count: 3, start: 90 deg)) }
+  ouverture_molette = cut(vol_plan)
+
+  pied_molette = chamfer(edges(plaque.start, ouverture_molette.walls), 0.5 mm)
+
+  // Window of the wide display, bevelled so that the edge doesn't hide the picture. The round one sits in the dial.
+  sketch fen_plan on xy { rect1 = rect(85 mm, 57.2 mm, center: lcd, corner: 1.5 mm) }
+  fenetres = cut(fen_plan)
+  biseaux = chamfer(edges(plaque.start, fenetres.walls), 2 mm)
+  // Keypad: its front block comes through, its flange stays behind.
+  sketch pave_plan on xy { r = rect(pave_l, pave_h, center: [pave[0], pave[1] + pave_dy], corner: 1 mm) }
+  ouverture_pave = cut(pave_plan)
+  bord_pave = chamfer(edges(plaque.start, ouverture_pave.walls), 0.8 mm)
+
+  // Ten M3 socket head screws into the shell's plastic, their heads flush.
+  vis = hole(plaque.start, at: vis_pts, d: 3.6 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.4 mm)
+
+  // Blind holes for M3 screws that cut their own thread.
+  trous_haptique = hole(bossages_haptique.end, at: [[-107 mm, 41 mm], [-56 mm, 41 mm], [-81.5 mm, 107.5 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 9.2 mm)
+  trous_ecrans = hole(bossages_ecrans.end, at: [[-32 mm, -107.8 mm], [32 mm, -107.8 mm], [61.5 mm, -107.8 mm], [91.5 mm, -107.8 mm]], d: d_m3, countersink_d: 3.6 mm, depth: 8.2 mm)
+
+  // why: the user wants the button names to be changeable, so each name is a small label that clips into this recess. All seven recesses are alike.
+  let etiq = [[-33 mm, 5.8 mm], [0, 5.8 mm], [33 mm, 5.8 mm], [-33 mm, -56.1 mm], [0, -56.1 mm], [33 mm, -56.1 mm], [-92 mm, -23.3 mm]]
+  sketch logements_plan on plaque.start { l = repeat(rect(29.8 mm, 10.6 mm, corner: 1.2 mm), at: etiq) }
+  logements = cut(logements_plan, depth: 1.9 mm)
+  pied_logements = chamfer(edges(plaque.start, logements.walls), 0.3 mm)
+  // Two small grooves in each, for the label's catches, with 45 degree sides so that they print without support.
+  sketch rainures_plan_h on yz(-33 mm) { t = polygon([[5.8 mm + 5 mm, -0.15 mm], [5.8 mm + 5.3 mm, -0.3 mm], [5.8 mm + 5.75 mm, -0.75 mm], [5.8 mm + 5.75 mm, -1.15 mm], [5.8 mm + 5.3 mm, -1.6 mm], [5.8 mm + 5 mm, -1.6 mm]]) }
+  rainure_haut = cut(rainures_plan_h, depth: 11 mm, both: true)
+  sketch rainures_plan_b on yz(-33 mm) { t = polygon([[5.8 mm - 5 mm, -0.15 mm], [5.8 mm - 5.3 mm, -0.3 mm], [5.8 mm - 5.75 mm, -0.75 mm], [5.8 mm - 5.75 mm, -1.15 mm], [5.8 mm - 5.3 mm, -1.6 mm], [5.8 mm - 5 mm, -1.6 mm]]) }
+  rainure_bas = cut(rainures_plan_b, depth: 6 mm, both: true)
+  let places = [[-33 mm, 5.8 mm, 0], [0 mm, 5.8 mm, 0], [33 mm, 5.8 mm, 0], [-33 mm, -56.1 mm, 0], [0 mm, -56.1 mm, 0], [33 mm, -56.1 mm, 0], [-92 mm, -23.3 mm, 0]]
+  rainures_haut = repeat(rainure_haut, at: places)
+  rainures_bas = repeat(rainure_bas, at: places)
+
+  // Engraved names. Those of the six buttons and of the I/O button are on separate labels. Each thin guide points at the centre of its key, so it meets the round key square, and leads to its label on the screen.
+  // Potentiometer scale: eleven marks over its 300 degrees.
+  sketch noms on plaque.start {
+    axe = text("AXE", height: 5 mm, font: bold, at: [100 mm, -36.2 mm], align: center)
+    avance = text("AVANCE", height: 5 mm, font: bold, at: [68 mm, -36.2 mm], align: center)
+    x = text("X", height: 5 mm, font: bold, at: [86.2 mm, -3.4 mm], align: center)
+    y = text("Y", height: 5 mm, font: bold, at: [100 mm, 1.2 mm], align: center)
+    z = text("Z", height: 5 mm, font: bold, at: [113.8 mm, -3.4 mm], align: center)
+    arret = text("ARRÊT", height: 5 mm, font: bold, at: [-89 mm, 52.4 mm], align: center)
+    urgence = text("D'URGENCE", height: 5 mm, font: bold, at: [-89 mm, 45.6 mm], align: center)
+    n1 = text("F1", height: 5 mm, font: bold, at: [-42.5 mm, 12.6 mm], align: center)
+    n2 = text("F2", height: 5 mm, font: bold, at: [-25.5 mm, 12.6 mm], align: center)
+    n3 = text("F3", height: 5 mm, font: bold, at: [-8.5 mm, 12.6 mm], align: center)
+    n4 = text("F4", height: 5 mm, font: bold, at: [8.5 mm, 12.6 mm], align: center)
+    n5 = text("F5", height: 5 mm, font: bold, at: [25.5 mm, 12.6 mm], align: center)
+    n6 = text("F6", height: 5 mm, font: bold, at: [42.5 mm, 12.6 mm], align: center)
+    guides = stroke([-38.9 mm, 33.65 mm], line([-36.06 mm, 39.3 mm]), width: 0.6 mm) + stroke([-23.19 mm, 34.16 mm], line([-21.63 mm, 39.3 mm]), width: 0.6 mm) + stroke([-7.7 mm, 34.46 mm], line([-7.21 mm, 39.3 mm]), width: 0.6 mm) + stroke([7.7 mm, 34.46 mm], line([7.21 mm, 39.3 mm]), width: 0.6 mm) + stroke([23.19 mm, 34.16 mm], line([21.63 mm, 39.3 mm]), width: 0.6 mm) + stroke([38.9 mm, 33.65 mm], line([36.06 mm, 39.3 mm]), width: 0.6 mm)
+    reperes = move(spin(rect(0.6 mm, 1.4 mm, center: [0, 15.7 mm]), count: 6, step: 30 deg) + mirror(spin(rect(0.6 mm, 1.4 mm, center: [0, 15.7 mm]), count: 6, step: 30 deg), across: y), by: pot)
+  }
+  gravure = cut(noms, depth: 0.6 mm)
+  color gravure.floor "#eceae2"
+
+  frame avant = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame f_haptique = place(origin: [hap[0], hap[1], 0], z: [0, 0, 1])
+  frame f_lcd = place(origin: [lcd[0], lcd[1], -ep], z: [0, 0, 1])
+  frame f_pave = place(origin: [pave[0], pave[1], -ep], z: [0, 0, 1])
+  frame f_stop = place(origin: [stop[0], stop[1], 0], z: [0, 0, 1])
+  frame f_molette = place(origin: [vol[0], vol[1], 0], z: [0, 0, 1])
+  frame f_pot = place(origin: [pot[0], pot[1], 0], z: [0, 0, 1])
+  frame f_s1 = place(origin: [sel[0], sel[1], 0], z: [0, 0, 1])
+  frame f_io = place(origin: [io[0], io[1], 0], z: [0, 0, 1])
+  frame f_b1 = place(origin: [-33 mm, -15 mm, 0], z: [0, 0, 1])
+  frame f_b2 = place(origin: [0 mm, -15 mm, 0], z: [0, 0, 1])
+  frame f_b3 = place(origin: [33 mm, -15 mm, 0], z: [0, 0, 1])
+  frame f_b4 = place(origin: [-33 mm, -80 mm, 0], z: [0, 0, 1])
+  frame f_b5 = place(origin: [0 mm, -80 mm, 0], z: [0, 0, 1])
+  frame f_b6 = place(origin: [33 mm, -80 mm, 0], z: [0, 0, 1])
+  frame f_t1 = place(origin: [-42.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_t2 = place(origin: [-25.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_t3 = place(origin: [-8.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_t4 = place(origin: [8.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_t5 = place(origin: [25.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_t6 = place(origin: [42.5 mm, 26.5 mm, 0], z: [0, 0, 1])
+  frame f_e1 = place(origin: [-33 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e2 = place(origin: [0 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e3 = place(origin: [33 mm, 5.8 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e4 = place(origin: [-33 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e5 = place(origin: [0 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e6 = place(origin: [33 mm, -56.1 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_e7 = place(origin: [-92 mm, -23.3 mm, -0.05 mm], z: [0, 0, 1])
+  frame f_vis = axis(vis, at: vis.counterbore_floor)
+  frame print_bed = place(plaque.start, at: [0, 0])
+}

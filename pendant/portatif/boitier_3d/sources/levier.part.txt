@@ -1,0 +1,17 @@
+partdown 3
+part "Levier de sélecteur" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#24272a"
+  bought
+  designation ""
+  sketch disque_plan on xy { c = circle(d: 20.4 mm) }
+  disque = extrude(disque_plan, 4 mm)
+  // The raised bar points at the engraved position.
+  sketch barre_plan on xy(4 mm) { b = slot(from: [0, -6.5 mm], to: [0, 6.5 mm], width: 6.6 mm) }
+  barre = extrude(barre_plan, 11 mm, draft: 4 deg)
+  adouci = fillet(edges(barre.end, barre.sides), 1.2 mm)
+  sketch index_plan on xy(15 mm) { i = rect(1.6 mm, 5 mm, center: [0, 5 mm]) }
+  index = extrude(index_plan, 0.15 mm)
+  color index "#f4f3ee"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

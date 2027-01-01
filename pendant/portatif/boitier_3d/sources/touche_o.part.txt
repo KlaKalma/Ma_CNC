@@ -1,0 +1,14 @@
+partdown 3
+part "Touche rouge O" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#d8352c"
+  bought
+  designation ""
+  sketch plan on xy(6.8 mm) { c = rect(24.4 mm, 20.4 mm, corner: 1.2 mm) }
+  corps = extrude(plan, 9.4 mm)
+  bord = fillet(edges(corps.end, corps.sides), 0.6 mm)
+  sketch signe on corps.end { o = circle(d: 10.4 mm) - circle(d: 7 mm) }
+  marque = extrude(signe, 0.05 mm)
+  color marque "#ffffff"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

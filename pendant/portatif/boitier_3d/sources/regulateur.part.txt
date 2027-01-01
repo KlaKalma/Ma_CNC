@@ -1,0 +1,15 @@
+partdown 3
+part "Convertisseur 24 V → 5 V" {
+  // rough: outline from the footprint, height 17.5 from memory of the maker's sheet.
+  material "Epoxy" (density: 1900 kg/m3)
+  color "#26292c"
+  bought
+  designation "RECOM R-78B5.0-2.0"
+  sketch plan on xy { c = rect(11.5 mm, 8.5 mm, corner: 0.5 mm) }
+  corps = extrude(plan, 17.5 mm)
+  sketch label on corps.front { t = text("R-78B5.0", height: 1.7 mm, font: bold, at: [0, 11 mm], align: center)
+    u = text("2A", height: 2 mm, font: bold, at: [0, 7 mm], align: center) }
+  marque = extrude(label, 0.05 mm)
+  color marque "#e8e6df"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Bornier à vis" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#2f8f4e"
+  bought
+  designation "Bornier à vis 5,08 mm, {poles} pôles"
+  param poles: count = 2 in 2..4 "Pôles"
+  let lg = poles * 5.08 mm + 0.4 mm
+  sketch profil on yz(-lg / 2) { p = polygon([[-5 mm, 0], [5 mm, 0], [5 mm, 5 mm], [3 mm, 10 mm], [-3 mm, 10 mm], [-5 mm, 8 mm]]) }
+  corps = extrude(profil, lg)
+  vis = hole(corps.top, at: row(from: [-(poles - 1) * 2.54 mm, 0], to: [(poles - 1) * 2.54 mm, 0], count: poles), d: 3.8 mm, depth: 2 mm)
+  sketch entrees_plan on corps.front { e = repeat(rect(3.6 mm, 4 mm, center: [0, 3 mm]), at: row(from: [-(poles - 1) * 2.54 mm, 0], to: [(poles - 1) * 2.54 mm, 0], count: poles)) }
+  entrees = cut(entrees_plan, depth: 5 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

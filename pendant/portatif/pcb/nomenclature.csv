@@ -1,0 +1,42 @@
+﻿Repere;Qte;Valeur;Reference;Role;Dans le kit 1500 pcs
+C1, C3;2;100uF 50V;100 uF 50 V radial, diam. 8, pas 3,5;;oui (2 sur 10)
+C2;1;470uF 50V;470 uF 50 V radial, diam. 10, pas 5;Reservoir 5 V du moteur;oui (1 sur 10)
+C4, C51, C52;3;10uF 50V;10 uF 50 V radial, diam. 5, pas 2;;oui (3 sur 10)
+C5, C6, C7, C8, C9, C10, C11, C12, C14, C17, C19;11;100nF;100nF 50 V ceramique, pas 2,54 mm;;en partie (10 sur 11)
+C13, C16, C18, C20, C21, C22, C23, C24, C25, C26;10;47nF;47nF 50 V ceramique, pas 2,54 mm;;oui (10 sur 10)
+C15;1;1nF;1nF 50 V ceramique, pas 2,54 mm;Filtre courant moteur;oui (1 sur 10)
+C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C48, C49, C50;24;22nF;22nF 50 V ceramique, pas 2,54 mm;;en partie (10 sur 24)
+C53;1;22uF 50V;22 uF 50 V ceramique radial, pas 5,08 mm (Murata RDEC71H226MWK1H03B);Entree PS1, contre la broche 1;non
+C54;1;22uF 25V;22 uF 25 V ou 50 V ceramique radial, pas 5,08 mm (meme reference que C53);Sortie PS1, contre la broche 3;non
+D1, D3;2;1N5819;1N5819;;oui (2 sur 10)
+D2;1;P6KE30A;P6KE30A;Ecretage des surtensions du 24 V;non
+FU1;1;PTC 0,75 A 60 V;RXEF075 ou MF-R075;Fusible rearmable;non
+J1;1;Bornier 4 x 5,08 mm;Bornier 4 x 5,08 mm;Cable vers l'armoire : 24 V et boucle d'arret d'urgence;non
+J2;1;Bornier 3 x 5,08 mm;Bornier 3 x 5,08 mm;Phases du moteur 2804;non
+J3, J5, J17, J18, J19;5;XH 2,54 mm, 5 broches;XH 2,54 mm, 5 broches;;non
+J4, J6, J16, J24, J28, J29;6;XH 2,54 mm, 4 broches;XH 2,54 mm, 4 broches;;non
+J7, J8, J9, J10, J11, J25, J26;7;XH 2,54 mm, 3 broches;XH 2,54 mm, 3 broches;;non
+J12, J13, J14, J21, J22, J23;6;XH 2,54 mm, 2 broches;XH 2,54 mm, 2 broches;;non
+J15, J27;2;XH 2,54 mm, 6 broches;XH 2,54 mm, 6 broches;;non
+J20;1;Bornier 2 x 5,08 mm;Bornier 2 x 5,08 mm;Contact NF du bouton d'arret d'urgence, relie directement a J1;non
+JP1;1;TEST USB;Barrette 1x2 + cavalier;Ferme : tout le 5 V vient de l'USB, pour essais sans 24 V;non
+JP2;1;5V / 3V3;Barrette 1x3 + cavalier;Tension de la molette : 1-2 = 5 V, 2-3 = 3,3 V;non
+PS1;1;K7805-2000R3;Mornsun K7805-2000R3 (ou RECOM R-78B5.0-2.0);Convertisseur 24 V vers 5 V, 2 A;non
+R1, R15;2;330R;330R 1/4 W;;oui (2 sur 20)
+R2, R3, R4, R5, R24, R25;6;47R;47R 1/4 W;;oui (6 sur 20)
+R6, R7, R10, R14, R16, R17, R18, R19;8;1k;1k 1/4 W;;oui (8 sur 20)
+R8, R9;2;4k7;4k7 1/4 W;;oui (2 sur 20)
+R11;1;100R;100R 1/4 W;Filtre courant moteur;oui (1 sur 20)
+R12, R13, R20, R21, R22, R23;6;10k;10k 1/4 W;;oui (6 sur 20)
+RN1, RN2, RN3, RN4;4;8x10k;Bourns 4609X-101-103LF;;non
+U1;1;WeAct STM32G474CEU6;WeAct STM32G474CEU6 Long V1.0;Carte WeAct STM32G474 longue, sur 2 barrettes femelles 1x24;non
+U2;1;TMC6300 (module SparkFun);ROB-21867 (brochage SparkFun obligatoire);Driver moteur 3 phases, 2 a 11 V MAX, sur barrettes femelles 1x8;non
+U3, U4, U8, U9;4;74HC165N;SN74HC165N;;non
+U5;1;74HCT367N;CD74HCT367E ou CD74HCT365E (DIP-16);3,3 V vers 5 V : anneau LED et registre des voyants;non
+U6;1;TPIC6C595N;TPIC6C595N (DIP-16);Commande des voyants 24 V (registre serie + 8 sorties 100 mA, 33 V max);non
+U7;1;LD1117V33;LD1117V33 (TO-220);3,3 V dedie aux deux ecrans;non
+U1;2;Barrette femelle 1x24 pas 2,54;;Support de la carte WeAct;non
+U2;2;Barrette femelle 1x8 pas 2,54;;Support du module TMC6300;non
+U3, U4, U5, U6, U8, U9;6;Support DIP-16;;Toutes les puces ont 16 broches;non
+JP1, JP2;2;Cavalier 2,54;;"JP1 : essais USB seulement ; JP2 : tension molette";non
+cables;26;Boitiers XH 2,54 femelles + 94 contacts a sertir;2 broches x6, 3 broches x7, 4 broches x6, 5 broches x5, 6 broches x2;Cote cables. Sans J11, J17, J18 et J19 (facultatifs) : 22 boitiers et 76 contacts;non

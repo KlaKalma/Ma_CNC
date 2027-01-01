@@ -1,0 +1,10 @@
+partdown 3
+part "Bague du potentiomètre" {
+  material "Zinc" (density: 7100 kg/m3)
+  color "#c3c7ca"
+  bought
+  designation ""
+  sketch profil on xz { p = polygon([[10.95 mm, 0.8 mm], [14.5 mm, 0.8 mm], [14.5 mm, 2.6 mm], [12.6 mm, 4.4 mm], [10.95 mm, 4.4 mm]]) }
+  bague = revolve(profil, axis: y)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

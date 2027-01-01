@@ -1,0 +1,12 @@
+partdown 3
+part "Écrou M3 et rondelle" {
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#d2d5d8"
+  bought
+  designation "ISO 4032 M3 + ISO 7089 M3"
+  sketch rondelle_plan on xy { r = circle(d: 7 mm) - circle(d: 3.2 mm) }
+  rondelle = extrude(rondelle_plan, 0.5 mm)
+  sketch ecrou_plan on xy(0.5 mm) { e = ngon(6, across: 5.5 mm) - circle(d: 3.1 mm) }
+  ecrou = extrude(ecrou_plan, 2.4 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

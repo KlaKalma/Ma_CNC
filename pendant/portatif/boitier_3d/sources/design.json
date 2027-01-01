@@ -1,0 +1,30 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-29T20:44:04.485Z"
+ },
+ "title": "Pendant CNC portatif",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Vérifier gabarit",
+   "about": "Contrôler les découpes à échelle 1"
+  },
+  {
+   "title": "Régler le filetage",
+   "about": "Imprimer une réglette d'avant-trous M3"
+  }
+ ],
+ "safetyCheck": {
+  "risks": [
+   "injury"
+  ],
+  "outcome": "declined",
+  "at": "2026-12-30T10:38:17.643Z"
+ }
+}

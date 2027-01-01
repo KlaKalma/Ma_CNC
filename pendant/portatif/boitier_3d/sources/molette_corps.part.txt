@@ -1,0 +1,41 @@
+partdown 3
+part "Socle de la molette Ø60" {
+  // Sizes from the maker's drawing, 4-terminal version.
+  material "6061-T6"
+  color "#c9cccf"
+  mass 70 g
+  bought
+  designation "Molette CNC Ø60, 100 imp/tr, 5 V, 4 bornes"
+  sketch flasque_plan on xy { c = circle(d: 60 mm) }
+  flasque = extrude(flasque_plan, 5.6 mm)
+  bord = chamfer(edges(flasque.end, flasque.sides), 0.4 mm)
+  // Fixed mark at twelve o'clock.
+  sketch repere_plan on xy { r = rect(1.2 mm, 1.6 mm, center: [0, 29.6 mm]) }
+  repere = cut(repere_plan)
+  sketch corps_plan on xy { c = circle(d: 42.5 mm) }
+  corps = extrude(corps_plan, 6 mm, down: true)
+  color corps "#24272a"
+  // Four screw terminals: A, B, 0V, VCC, read from behind.
+  sketch bornier_plan on xy(-6 mm) { b = rect(32.4 mm, 9.4 mm) }
+  bornier = extrude(bornier_plan, 4 mm, down: true)
+  color bornier "#24272a"
+  vis = hole(bornier.end, at: row(from: [-11.7 mm, 0], to: [11.7 mm, 0], count: 4), d: 5.6 mm, depth: 1.6 mm)
+  sketch entrees_plan on xz(4.8 mm) { e = repeat(rect(3.2 mm, 2.4 mm, center: [0, -7.7 mm]), at: row(from: [-11.7 mm, 0], to: [11.7 mm, 0], count: 4)) }
+  entrees = cut(entrees_plan, depth: 7 mm)
+  sketch lettres on corps.end {
+    a = text("A", height: 2 mm, font: bold, at: [-11.7 mm, 6 mm], align: center)
+    b = text("B", height: 2 mm, font: bold, at: [-3.9 mm, 6 mm], align: center)
+    zero = text("0V", height: 2 mm, font: bold, at: [3.9 mm, 6 mm], align: center)
+    vcc = text("VCC", height: 2 mm, font: bold, at: [11.7 mm, 6 mm], align: center)
+  }
+  marquage = extrude(lettres, 0.1 mm)
+  color marquage "#f2f1ec"
+  // Three M3 studs with washer and nut behind the panel.
+  sketch goujons_plan on xy { g = repeat(circle(d: 3 mm), at: ring(center: [0, 0], d: 50.5 mm, count: 3, start: 90 deg)) }
+  goujons = extrude(goujons_plan, 10 mm, down: true)
+  sketch pivot_plan on xy(5.6 mm) { c = circle(d: 20 mm) }
+  pivot = extrude(pivot_plan, 0.2 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame goujon = place(origin: [0, 25.25 mm, 0], z: [0, 0, 1])
+  frame ecrous = spin(place(origin: [0, 25.25 mm, -4 mm], z: [0, 0, -1]), count: 3, about: z)
+}

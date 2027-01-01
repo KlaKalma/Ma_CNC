@@ -1,0 +1,31 @@
+partdown 3
+part "Fils de l'écran" {
+  // Seven thin wires. They come from behind into the display's seven pin holes, run under the tongue to the hollow stem, down through the motor, out on each side of the angle chip, through the sensor board's two slots, then to one side.
+  // z = 0 is the chip side of the sensor board, as for the stem. The display and these wires never turn.
+  material "Cuivre isolé" (density: 5000 kg/m3)
+  color "#3f7fbf"
+  bought
+  designation "7 fils rigides à wrapper AWG 30, Ø0,5 mm isolant compris, 35 cm chacun"
+  // VCC
+  fil0 = tube(along: [[18 mm, 0.9 mm, -6.45 mm], [11.5 mm, 0.9 mm, -6.45 mm], [11.5 mm, 0.9 mm, 1.2 mm], [5 mm, 0.9 mm, 1.2 mm], [3.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 2.02 mm], [0.4 mm, 0.9 mm, 30.2 mm], [2.4 mm, 1 mm, 30.2 mm], [5.4 mm, -13.6 mm, 30.2 mm], [5.4 mm, -22.4 mm, 30.2 mm], [7.62 mm, -25 mm, 30.2 mm], [7.62 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil0 "#d23b2f"
+  // GND
+  fil1 = tube(along: [[18 mm, 0.3 mm, -6.45 mm], [11.5 mm, 0.3 mm, -6.45 mm], [11.5 mm, 0.3 mm, 1.2 mm], [5 mm, 0.3 mm, 1.2 mm], [3.4 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 2.02 mm], [1 mm, 0.3 mm, 30.2 mm], [1.9 mm, 0.05 mm, 30.2 mm], [3.6 mm, -13.6 mm, 30.2 mm], [3.6 mm, -22.4 mm, 30.2 mm], [5.08 mm, -25 mm, 30.2 mm], [5.08 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil1 "#1d1f21"
+  // SCL
+  fil2 = tube(along: [[18 mm, -0.3 mm, -6.45 mm], [11.5 mm, -0.3 mm, -6.45 mm], [11.5 mm, -0.3 mm, 1.2 mm], [5 mm, -0.3 mm, 1.2 mm], [3.4 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 2.02 mm], [1 mm, -0.3 mm, 30.2 mm], [1.8 mm, -13.6 mm, 30.2 mm], [1.8 mm, -22.4 mm, 30.2 mm], [2.54 mm, -25 mm, 30.2 mm], [2.54 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil2 "#2f7fd0"
+  // SDA
+  fil3 = tube(along: [[18 mm, -0.9 mm, -6.45 mm], [11.5 mm, -0.9 mm, -6.45 mm], [11.5 mm, -0.9 mm, 1.2 mm], [5 mm, -0.9 mm, 1.2 mm], [3.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 2.02 mm], [0.4 mm, -0.9 mm, 30.2 mm], [0, -13.6 mm, 30.2 mm], [0, -25 mm, 30.2 mm], [0, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil3 "#e2c12b"
+  // RST
+  fil4 = tube(along: [[18 mm, 0.3 mm, -7.95 mm], [-11.5 mm, 0.3 mm, -7.95 mm], [-11.5 mm, 0.3 mm, 1.2 mm], [-5 mm, 0.3 mm, 1.2 mm], [-3.4 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 2.02 mm], [-1 mm, 0.3 mm, 30.2 mm], [-1.9 mm, 0.05 mm, 30.2 mm], [-5.4 mm, -13.6 mm, 30.2 mm], [-5.4 mm, -22.4 mm, 30.2 mm], [-7.62 mm, -25 mm, 30.2 mm], [-7.62 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil4 "#2f9e4f"
+  // CS
+  fil5 = tube(along: [[18 mm, -0.3 mm, -7.95 mm], [-11.5 mm, -0.3 mm, -7.95 mm], [-11.5 mm, -0.3 mm, 1.2 mm], [-5 mm, -0.3 mm, 1.2 mm], [-3.4 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 2.02 mm], [-1 mm, -0.3 mm, 30.2 mm], [-3.6 mm, -13.6 mm, 30.2 mm], [-3.6 mm, -22.4 mm, 30.2 mm], [-5.08 mm, -25 mm, 30.2 mm], [-5.08 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil5 "#e9e7e0"
+  // DC
+  fil6 = tube(along: [[18 mm, -0.9 mm, -7.95 mm], [-11.5 mm, -0.9 mm, -7.95 mm], [-11.5 mm, -0.9 mm, 1.2 mm], [-5 mm, -0.9 mm, 1.2 mm], [-3.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 2.02 mm], [-0.4 mm, -0.9 mm, 30.2 mm], [-1.8 mm, -13.6 mm, 30.2 mm], [-1.8 mm, -22.4 mm, 30.2 mm], [-2.54 mm, -25 mm, 30.2 mm], [-2.54 mm, -25 mm, 33.3 mm]], d: 0.5 mm, bend: 0.35 mm)
+  color fil6 "#e07a24"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

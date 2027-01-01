@@ -1,0 +1,7 @@
+# Fichiers propres a chaque PC
+.mcp.json
+.history/
+~*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache

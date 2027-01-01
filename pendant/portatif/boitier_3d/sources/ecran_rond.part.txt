@@ -1,0 +1,34 @@
+partdown 3
+part "Écran rond 1,28 pouce, deux coins coupés" {
+  // Sizes from the module's drawing: board Ø38 and 46 mm tall, tongue 23 wide with two 2.6 mm holes and seven pins, panel 35.6, picture 32.4, 3 mm thick in all.
+  // why: the cut is an arc that takes off the two bottom corners only, about 6 × 2 mm each. The seven pins, both holes and the whole tongue stay.
+  // rough: the small parts on the board's back are still to be checked on a photo of the back.
+  material "FR4" (density: 1850 kg/m3)
+  color "#1d3f8f"
+  mass 8 g
+  bought
+  designation "Module GC9A01 1,28 pouce 240×240 SPI, 7 broches"
+  // This one number sets the size of the crown, the halo and the hole in the face. At 27.5 the arc just clears the last pin's pad.
+  param coupe = 27.5 mm in 27.5..29.4 mm "Rayon de coupe des deux coins"
+  let y_br = -25 mm
+  sketch carte_plan on xy(-1.4 mm) { c = (circle(d: 38 mm) + rect(23 mm, 27 mm, center: [0, -13.5 mm])) & circle(r: coupe) - repeat(circle(d: 2.6 mm), at: [[-9.7 mm, -20.6 mm], [9.7 mm, -20.6 mm]]) - repeat(circle(d: 1 mm), at: row(from: [-7.62 mm, y_br], to: [7.62 mm, y_br], count: 7)) }
+  carte = extrude(carte_plan, 1.6 mm, down: true)
+  sketch verre_plan on xy(-1.4 mm) { v = circle(d: 35.6 mm) + polygon([[-10.6 mm, -14.3 mm], [-6.3 mm, -19.1 mm], [6.3 mm, -19.1 mm], [10.6 mm, -14.3 mm]]) }
+  verre = extrude(verre_plan, 1.4 mm)
+  color verre "#0b0d10"
+  sketch nappe_plan on xy(-1.4 mm) { n = rect(12.6 mm, 1.8 mm, center: [0, -20.1 mm]) }
+  nappe = extrude(nappe_plan, 1 mm)
+  color nappe "#2a2f6b"
+  // Pads in front, and the solder that stays when the wires come in from behind.
+  sketch pastilles on xy(-1.4 mm) { p = repeat(circle(d: 1.7 mm) - circle(d: 1 mm), at: row(from: [-7.62 mm, y_br], to: [7.62 mm, y_br], count: 7)) }
+  pads = extrude(pastilles, 0.1 mm)
+  color pads "#c9ccd0"
+  sketch joints_plan on xy(-3 mm) { j = repeat(circle(d: 1.6 mm) - circle(d: 0.7 mm), at: row(from: [-7.62 mm, y_br], to: [7.62 mm, y_br], count: 7)) }
+  soudures = extrude(joints_plan, 0.5 mm, down: true)
+  color soudures "#c9ccd0"
+  // Small parts: within 1 mm of the back.
+  sketch puces on xy(-3 mm) { a = rect(3 mm, 3 mm, center: [-7 mm, -10 mm]) + repeat(rect(1.6 mm, 0.9 mm), at: row(from: [-5.4 mm, -12.6 mm], to: [5.4 mm, -12.6 mm], count: 5)) + rect(2 mm, 1.3 mm, center: [7.6 mm, -9 mm]) }
+  composants = extrude(puces, 1 mm, down: true)
+  color composants "#1b1d1f"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

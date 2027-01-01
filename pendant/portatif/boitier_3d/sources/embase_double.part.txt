@@ -1,0 +1,30 @@
+partdown 3
+part "Embase double, 2NO" {
+  // rough: after their photo. Black base with its yellow locking lever, and two black contact blocks.
+  material "PA66" (density: 1140 kg/m3)
+  color "#1d1f21"
+  mass 34 g
+  bought
+  designation ""
+  param ep = 4 mm in 1..6 mm "Épaisseur de la façade"
+  param arriere = 50 mm in 42..56 mm "Encombrement sous la face"
+  // Knurled ring nut that clamps the panel.
+  sketch ecrou_plan on xy(-ep) { c = circle(d: 28.6 mm) - spin(circle(d: 1.6 mm, center: [14.5 mm, 0]), count: 30) - circle(d: 22 mm) - rect(3.2 mm, 13 mm, center: [0, 6.3 mm]) }
+  ecrou = extrude(ecrou_plan, 5 mm, down: true)
+  sketch socle_plan on xy(-ep - 5 mm) { c = rect(30 mm, 40 mm, corner: 1.5 mm) - circle(d: 22 mm) - rect(3.2 mm, 13 mm, center: [0, 6.3 mm]) }
+  socle = extrude(socle_plan, 5 mm, down: true)
+  sketch plaque_plan on xy(-ep - 9.6 mm) { c = rect(30 mm, 40 mm, corner: 1.5 mm) }
+  plaque = extrude(plaque_plan, 6 mm, down: true)
+  sketch blocs_plan on xy(-ep - 15 mm) { b = rect(10 mm, 39 mm, center: [-9.6 mm, 0], corner: 0.8 mm) + rect(10 mm, 39 mm, center: [9.6 mm, 0], corner: 0.8 mm) }
+  blocs = extrude(blocs_plan, arriere - ep - 15 mm, down: true)
+  // Wire entries, at both ends of each block, parallel to the face.
+  sketch entrees_plan on xz(21 mm) { e = repeat(circle(d: 3.6 mm), at: [[-9.6 mm, 8 mm - arriere], [9.6 mm, 8 mm - arriere]]) }
+  entrees = cut(entrees_plan, depth: 42 mm)
+  // Yellow lever that unlocks the head.
+  sketch levier_plan on xy(-ep - 10.4 mm) { l = rect(20 mm, 1.8 mm, center: [0, -20.6 mm], corner: 0.6 mm) + rect(8 mm, 1.8 mm, center: [6 mm, 20.6 mm], corner: 0.6 mm) }
+  levier = extrude(levier_plan, 3.4 mm, down: true)
+  color levier "#f2c318"
+  puits = hole(blocs.end, at: [[-9.6 mm, 14.5 mm], [-9.6 mm, -14.5 mm], [9.6 mm, 14.5 mm], [9.6 mm, -14.5 mm]], d: 6 mm, depth: 4 mm)
+  color puits.floor "#c9cdd1"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Tête bleue" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#2f6fd0"
+  bought
+  designation ""
+  // Translucent lens, slightly domed, that lights up from behind.
+  sketch profil on xz { p = path([0, 0], line([10.2 mm, 0]), line([10.2 mm, 4.6 mm]), arc([0, 6 mm], radius: 38 mm, way: ccw)) }
+  lentille = revolve(profil, axis: y)
+  bord = fillet(edges(near: [10.2 mm, 0, 4.6 mm]), 0.7 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Fusible réarmable" {
+  material "Epoxy" (density: 1900 kg/m3)
+  color "#e2b13a"
+  bought
+  designation "PTC 0,75 A 60 V, RXEF075"
+  sketch plan on xz(-1.5 mm) { c = circle(d: 9.8 mm, center: [0, 8 mm]) + rect(6 mm, 4 mm, center: [0, 3.4 mm]) }
+  disque = extrude(plan, 3 mm)
+  sketch p_plan on xy { p = rect(0.8 mm, 0.8 mm, center: [-2.4 mm, 0]) + rect(0.8 mm, 0.8 mm, center: [2.4 mm, 0]) }
+  pattes = extrude(p_plan, 2.4 mm)
+  color pattes "#cfd3d6"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

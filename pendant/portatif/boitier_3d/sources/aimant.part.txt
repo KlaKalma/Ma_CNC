@@ -1,0 +1,15 @@
+partdown 3
+part "Aimant Ø5 × 3" {
+  // The red dot marks the north face.
+  material "NdFeB N42" (density: 7500 kg/m3)
+  color "#c6cacf"
+  bought
+  designation "Aimant néodyme disque Ø5 × 3 mm, N42"
+  sketch plan on xy { c = circle(d: 5 mm) }
+  corps = extrude(plan, 3 mm, down: true)
+  bord = fillet(edges(corps, convex), 0.3 mm)
+  sketch nord_plan on xy { n = circle(d: 1.6 mm) }
+  nord = extrude(nord_plan, 0.02 mm)
+  color nord "#d23b2f"
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

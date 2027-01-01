@@ -1,0 +1,21 @@
+partdown 3
+part "Corps de touche Ø12" {
+  // rough: usual sizes of 12 mm momentary buttons. To be measured on the ones that are bought.
+  material "Brass and plastic" (density: 3500 kg/m3)
+  color "#24272a"
+  mass 7 g
+  bought
+  designation "Poussoir momentané Ø12 mm à visser, 1NO, tête plate, avec écrou"
+  param ep = 4 mm in 1..6 mm "Épaisseur serrée"
+  param arriere = 24 mm in 16..30 mm "Encombrement sous la face"
+  sketch collerette_plan on xy { c = circle(d: 14 mm) }
+  collerette = extrude(collerette_plan, 1.8 mm)
+  bord = chamfer(edges(collerette.end, collerette.sides), 0.5 mm)
+  sketch fut_plan on xy { c = circle(d: 11.8 mm) }
+  fut = extrude(fut_plan, arriere - 5 mm, down: true)
+  sketch pattes_plan on xy(5 mm - arriere) { p = rect(0.6 mm, 2.4 mm, center: [-2.8 mm, 0]) + rect(0.6 mm, 2.4 mm, center: [2.8 mm, 0]) }
+  pattes = extrude(pattes_plan, 5 mm, down: true)
+  color pattes "#d5d8da"
+  poche = hole(collerette.end, at: [0, 0], d: 9.6 mm, depth: 6 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

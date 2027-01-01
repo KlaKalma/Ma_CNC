@@ -1,0 +1,11 @@
+partdown 3
+part "Tête de touche" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#f2efe6"
+  bought
+  designation ""
+  sketch plan on xy(-2 mm) { c = circle(d: 9.2 mm) }
+  tete = extrude(plan, 5.6 mm)
+  bord = chamfer(edges(tete.end, tete.sides), 0.6 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

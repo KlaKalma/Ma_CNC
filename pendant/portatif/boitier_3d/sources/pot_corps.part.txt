@@ -1,0 +1,30 @@
+partdown 3
+part "Potentiomètre LA42DWQ-22" {
+  // rough: overall 65 long and 30 wide from sellers' pages. The split in front of and behind the panel is estimated.
+  material "Zinc and plastic" (density: 1600 kg/m3)
+  color "#b9bdc1"
+  mass 55 g
+  bought
+  designation "LA42DWQ-22, 2 à 10 kΩ"
+  param ep = 4 mm in 1..6 mm "Épaisseur de la façade"
+  param arriere = 46 mm in 38..52 mm "Encombrement sous la face"
+  sketch fut_plan on xy(4 mm) { c = circle(d: 21.8 mm) }
+  fut = extrude(fut_plan, 18 mm, down: true)
+  sketch ecrou_plan on xy(-ep) { c = turn(ngon(6, across: 28 mm), 30 deg) }
+  ecrou = extrude(ecrou_plan, 5 mm, down: true)
+  // Black housing with its three screw terminals.
+  sketch boitier_plan on xy(-ep - 6 mm) { c = rect(29 mm, 29 mm, corner: 3 mm) }
+  boitier = extrude(boitier_plan, arriere - ep - 14 mm, down: true)
+  sketch bornier_plan on xy(-ep - 6 mm) { c = rect(26 mm, 11 mm, center: [0, -7 mm], corner: 1 mm) }
+  bornier = extrude(bornier_plan, arriere - ep - 6 mm, down: true)
+  vis = hole(bornier.end, at: [[-8 mm, 7 mm], [0, 7 mm], [8 mm, 7 mm]], d: 5.6 mm, depth: 2.5 mm)
+  // Wire entries on the lower side, parallel to the face.
+  sketch entrees_plan on xz(12.6 mm) { e = repeat(circle(d: 3.4 mm), at: [[-8 mm, 4.5 mm - arriere], [0, 4.5 mm - arriere], [8 mm, 4.5 mm - arriere]]) }
+  entrees = cut(entrees_plan, depth: 9 mm)
+  color boitier "#24272a"
+  color bornier "#24272a"
+  color ecrou "#c9ccce"
+  sketch axe_plan on xy(3.6 mm) { c = circle(d: 6 mm) }
+  axe = extrude(axe_plan, 9 mm)
+  frame pose = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
